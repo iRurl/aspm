@@ -1,38 +1,55 @@
-# BuQue（补阙）0.1.8 二次开发源码工程
+# BuQue（补阙）0.1.8 二次开发纯净源码工程
 
-> 本分支（`buque`）存放补阙（BuQue）平台的二开源码；仓库 `main` 分支为 DefectDojo 汉化版本，两者互不影响。
-> 基于原发行包反编译重建，许可：原软件 Apache-2.0 + Commons Clause（允许内部自用修改，禁止转售或对外收费 SaaS/实施交付）。
-
-## 本分支已完成的二开内容
-
-1. **前端全面使用标准 Vue 3 `.vue` 单文件组件重写**（Vue 3 + `<script setup>` + Element Plus + vue-router 4 + axios），代码可人工编写维护；UI 按原版视觉风格（顶栏 4 个模块 + 左侧分组菜单 + 暗色/亮色双主题）重构。
-2. **移除系统信息的产品授权模块**：删除后端授权导入接口与权限项，前端登录页、系统信息页与角色权限均不再包含产品授权。
-3. **自定义接入能力**：支持自定义工具类型 CRUD、工具实例不受内置类型限制；内置通用 REST 适配器 `custom-api`（可视化配置接口 URL、认证、分页、返回路径），并支持 JS 脚本做数据清理加工（Rhino 引擎）。
-4. **Python 脚本适配器模块**：内置脚本库管理与在线调试（实时查看返回与 `print` 日志），支持编写 Python 代码对接第三方工具，内置默安 IAST 拉取模板（`moan-iast`）与通用模板。
+> 本分支（`buque`）为**纯净的源码工程**：后端是标准 Maven 工程（`pom.xml`），前端是标准 npm/Vite 工程（`package.json`），所有第三方依赖均从公共仓库在线下载，**构建时完全不需要任何原版的预编译 `vuln-platform.jar` 或 dist 产物**。
+> 仓库 `main` 分支为另一套 DefectDojo 汉化版本，互不影响。
 
 ## 目录结构
 
-- `backend/`：后端 Java 源码工程（Spring Boot 3.2.12，Flyway SQL 到 `V126`，`lib/rhino` 脚本引擎依赖，`deploy/Dockerfile` 含 python3 环境，`build.sh` 一键编译重打包）。
-- `frontend/`：Vue 3 源码前端工程（`npm run build` 构建到 `dist/`）。
-
-## 构建与部署
-
-### 后端
-需要 JDK 17 与原版 `vuln-platform.jar`（其 `BOOT-INF/lib` 提供依赖）：
-```bash
-cd backend
-ORIG_JAR=/path/to/原始/vuln-platform.jar JAVA_HOME=/path/to/jdk17 ./build.sh
-# 输出 backend/dist/vuln-platform.jar
+```
+├── backend/            # 后端 Maven 源码工程（pom.xml + src/main/java + src/main/resources）
+│   ├── pom.xml         # 精确版本依赖清单与 Spring Boot 打包配置（含 Rhino JS 引擎）
+│   └── src/            # Java 源码 + 配置 + Flyway 数据库迁移 SQL（V1 ~ V126）
+├── frontend/           # 前端 Vue 3 源码工程（package.json + Vite + 全部 .vue 源码页面）
+└── Dockerfile          # 全栈纯净多阶段构建 Dockerfile（前端构建 + 后端 Maven 构建 + 运行环境）
 ```
 
-### 前端
+## 一键全栈 Docker 构建（推荐，零原版文件依赖）
+
+在本仓库根目录执行：
+```bash
+docker build -t buque:custom .
+```
+随后在原发行包 `docker-compose.yml` 中把 `app` 服务的 `build` 改为本仓库构建出的镜像（或直接将 `app.image` 设为 `buque:custom`、移除 `app.build` 后执行 `docker compose up -d`）。数据库迁移会自动执行。
+
+## 本地分开构建
+
+### 后端（Maven）
+需要 JDK 17、Maven 3.9+：
+```bash
+cd backend
+mvn clean package -DskipTests
+# 产物：backend/target/vuln-platform.jar
+```
+（若本机访问默认 Maven Central 出现 TLS 握手失败或慢，可加 `-s settings.xml` 配置阿里云公共镜像 `https://maven.aliyun.com/repository/public`，详见 `backend/README.md`。）
+
+### 前端（npm / Vite）
+需要 Node.js 18/20+：
 ```bash
 cd frontend
 npm install
-npm run build     # 产物 frontend/dist
+npm run build
+# 产物：frontend/dist（纯静态文件）
 ```
 
-### Docker 部署
-将 `backend/deploy/Dockerfile` 替换原发行包的 `Dockerfile`（它额外安装了 `python3` 供 Python 适配器执行脚本），放入重打包的后端 JAR 和前端 `dist`，执行 `docker compose up -d --build`。
+后端通过环境变量 `VULN_UI_STATIC_DIR=/绝对路径/frontend/dist` 指定静态目录即可提供前端页面。
 
-详细开发说明分别见 `backend/README.md` 与 `frontend/README.md`。
+## 已完成的二开功能
+
+1. **前端全量 Vue 3 SFC 源码重写**：42 个路由页面与共享组件均为可人工编写的 `.vue` 文件，UI 按原版暗色/亮色视觉体系重构。
+2. **移除产品授权模块**：去除后端授权接口与权限项、前端产品授权展示。
+3. **自定义接入工具与 API 拉取**：自定义工具类型 CRUD、通用 `custom-api` 适配器（可视化配置接口、认证、分页、解析路径），支持 Rhino JS 列表/字段清洗脚本。
+4. **Python 脚本适配器模块**：支持编写 Python 脚本对接第三方工具（内置默安 IAST 模板），带脚本库 CRUD 与在线调试接口（运行测试不入库、返回 print 调试日志），运行时需安装 `python3`。
+
+## 许可说明
+
+原软件许可为 Apache-2.0 + Commons Clause：允许修改与内部自用部署，禁止将软件或衍生作品作为独立产品转售或对外提供收费 SaaS/实施交付。
