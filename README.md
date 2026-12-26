@@ -1,5 +1,9 @@
 # BuQue（补阙）0.1.8 二次开发纯净源码工程
 
+## 文档导航
+
+- **[API 接口使用手册](docs/API-Manual.md)**：覆盖 34 个控制器、287 个 REST 接口的完整清单与参数/权限说明，包含会话 Token 与 API Key 鉴权、分页与错误格式、curl/Python 调用示例、`custom-api` 自定义接口拉取、`python-script` 与脚本库（含默安 IAST 模板）、JS 清洗脚本以及外部系统批量推送/门禁接口的端到端集成示例。在线接口文档也可直接访问运行服务的 `/swagger-ui.html`（OpenAPI JSON 路径 `/api-docs`）。
+
 ## 用 Docker Compose 部署（通过 .env 配置端口和数据库）
 
 服务器装好 Docker 与 Docker Compose 后，进入目录直接启动（端口、数据库连接、admin 初始密码都在 `.env` 里配置）：
