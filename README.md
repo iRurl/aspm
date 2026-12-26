@@ -1,8 +1,8 @@
 # BuQue（补阙）0.1.8 二次开发纯净源码工程
 
-## 用 Docker Compose 部署（新机器直接跑）
+## 用 Docker Compose 部署（通过 .env 配置端口和数据库）
 
-服务器装好 Docker 与 Docker Compose 后，三条命令即可启动整个项目（数据库 + 后端 + 前端，从纯源码构建）：
+服务器装好 Docker 与 Docker Compose 后，进入目录直接启动（端口、数据库连接、admin 初始密码都在 `.env` 里配置）：
 
 ```bash
 git clone -b buque https://github.com/iRurl/aspm.git
@@ -10,21 +10,64 @@ cd aspm
 docker compose up -d --build
 ```
 
-启动完成后：
-- 访问地址：`http://<服务器IP>:8080`
-- 管理员账号：`admin`
-- 初始密码：`Admin@2026`（由 `init-admin` 一次性任务自动初始化，初始化前会等待应用健康检查通过；只有第一次会设置该密码，之后重启或重复执行 `docker compose up -d` 不会覆盖你后来改过的密码）
+### `.env` 配置说明
+
+仓库自带 `.env` 模板，默认使用内置 PostgreSQL，端口 `8080`，初始账号 `admin`、初始密码 `Admin@2026`。
+
+```dotenv
+# 宿主机访问端口
+HTTP_PORT=8080
+
+# 内置 PostgreSQL 开关：embedded 启动内置库；连接外部库时留空（COMPOSE_PROFILES=）
+COMPOSE_PROFILES=embedded
+
+# 数据库连接
+DB_JDBC_URL=jdbc:postgresql://postgres:5432/vuln_mgmt
+DB_USER=vuln
+DB_PASSWORD=buque_db_pass_2026
+DB_DRIVER=org.postgresql.Driver
+
+# 首次部署写入的 admin 初始密码（只执行一次，后续重启不会覆盖你改过的密码）
+ADMIN_PASSWORD=Admin@2026
+```
+
+### 连接外部自建 PostgreSQL 或 GaussDB
+
+编辑 `.env`，把 `COMPOSE_PROFILES=` 留空（不再启动内置 PostgreSQL 容器），并把数据库连接改为自建库地址：
+
+**自建 PostgreSQL 示例：**
+```dotenv
+HTTP_PORT=8080
+COMPOSE_PROFILES=
+DB_JDBC_URL=jdbc:postgresql://192.168.1.100:5432/vuln_mgmt
+DB_USER=vuln
+DB_PASSWORD=你的数据库密码
+DB_DRIVER=org.postgresql.Driver
+ADMIN_PASSWORD=Admin@2026
+```
+
+**自建 GaussDB（openGauss / GaussDB for openGauss，兼容 PostgreSQL 协议）示例：**
+```dotenv
+HTTP_PORT=8080
+COMPOSE_PROFILES=
+DB_JDBC_URL=jdbc:postgresql://192.168.1.101:8000/vuln_mgmt
+DB_USER=vuln
+DB_PASSWORD=你的数据库密码
+DB_DRIVER=org.postgresql.Driver
+ADMIN_PASSWORD=Admin@2026
+```
+
+关于 GaussDB 的说明：
+- 应用默认使用 `org.postgresql.Driver` 连接（兼容 PostgreSQL 协议的 openGauss / GaussDB），并在编排中固定了 `PostgreSQLDialect` 方言以保证 Hibernate 正常映射；数据源 URL 由 `.env` 的 `DB_JDBC_URL` 完全控制，不带 PG 专有 `options=` 参数。
+- 请为 GaussDB 建一个 UTF-8 编码的空数据库（如 `vuln_mgmt`）以及有建表权限的账号；首次启动由 Flyway 自动执行全部建表迁移（V1–V126）。若你的 GaussDB 实例需专用华为 JDBC 驱动，可把驱动 jar 放进 `backend/` 并在 `pom.xml` 添加对应依赖、把 `DB_DRIVER` 改为 `com.huawei.gaussdb.jdbc.Driver`（URL 前缀相应改为 `jdbc:gaussdb://`）。
+- 首次初始化 admin 密码使用后端自身的 BCrypt 加密写入（不依赖数据库 `pgcrypto` 扩展），所以 PG 和 GaussDB 都能通用；标记文件保存在挂载卷 `./data/uploads/.admin-init-done` 中，重启或重新部署不会覆盖后来修改的密码。
 
 常用命令：
 ```bash
-docker compose logs -f app      # 查看应用日志
-docker compose restart app      # 重启应用
-docker compose down             # 停止服务（业务数据保留在 ./data 目录）
+docker compose logs -f app      # 查看日志
+docker compose down             # 停止服务（保留 ./data 与数据库）
+docker compose up -d --build    # 重新构建并启动
 ```
-
-可选配置：
-- 修改端口：编辑 `docker-compose.yml` 中 `app.ports` 的 `"8080:8080"`（左边改成宿主机想要的端口）。
-- 可选启动 SonarQube（社区版占用内存较大，默认不启动）：`docker compose --profile sonarqube up -d --build`（端口 9000）。
 
 ---
 

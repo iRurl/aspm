@@ -1,17 +1,19 @@
 services:
   postgres:
+    # 内置 PostgreSQL；在 .env 中设置 COMPOSE_PROFILES=（留空）则不启动此容器，直接连接外部自建库
     image: postgres:16-alpine
     container_name: buque-postgres
+    profiles: ["embedded"]
     restart: unless-stopped
     environment:
       POSTGRES_DB: vuln_mgmt
-      POSTGRES_USER: vuln
-      POSTGRES_PASSWORD: buque_db_pass_2026
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U vuln -d vuln_mgmt"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
       interval: 5s
       timeout: 5s
       retries: 24
@@ -23,41 +25,28 @@ services:
     image: buque:custom
     container_name: buque-app
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     ports:
-      - "8080:8080"
+      - "${HTTP_PORT}:8080"
     environment:
       SPRING_PROFILES_ACTIVE: test
       TZ: Asia/Shanghai
-      VULN_PG_HOST: postgres
-      VULN_PG_PORT: "5432"
-      VULN_PG_DB: vuln_mgmt
-      VULN_PG_USER: vuln
-      VULN_PG_PASSWORD: buque_db_pass_2026
-      VULN_UI_URL: http://127.0.0.1:8080
+      # 通过 Spring Boot 环境变量直接指定数据源，支持外部 PostgreSQL 或 GaussDB
+      SPRING_DATASOURCE_URL: ${DB_JDBC_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: ${DB_DRIVER}
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      VULN_UI_URL: http://127.0.0.1:${HTTP_PORT}
       VULN_UI_STATIC_DIR: /app/frontend
       VULN_STORAGE_DIR: /app/data/uploads
       PYTHON_BIN: /usr/bin/python3
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_PASSWORD}
       VULN_LICENSE_AES_KEY: buque-local-license-key-change-in-prod
       VULN_UPDATE_HMAC_KEY: buque-local-update-key-change-in-prod
       JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai -Xms512m -Xmx1536m"
     volumes:
       - ./data/uploads:/app/data/uploads
-
-  # 一次性初始化服务：等应用健康（数据库表与 admin 用户已由 Flyway 创建）后执行，
-  # 仅首次把 admin 密码设为 Admin@2026；之后重复执行不会覆盖已修改的密码。
-  init-admin:
-    image: postgres:16-alpine
-    container_name: buque-init-admin
-    restart: "no"
-    depends_on:
-      app:
-        condition: service_healthy
-    environment:
-      PGPASSWORD: buque_db_pass_2026
-    command: ["psql", "-h", "postgres", "-U", "vuln", "-d", "vuln_mgmt", "-v", "ON_ERROR_STOP=1", "-c", "CREATE TABLE IF NOT EXISTS app_deploy_flag (name VARCHAR(64) PRIMARY KEY); CREATE EXTENSION IF NOT EXISTS pgcrypto; WITH ins AS (INSERT INTO app_deploy_flag(name) VALUES ('admin_init_done') ON CONFLICT (name) DO NOTHING RETURNING name) UPDATE sys_user SET password_hash = crypt('Admin@2026', gen_salt('bf', 10)), must_change_password = false, password_changed_at = NOW(), updated_at = NOW() WHERE username = 'admin' AND EXISTS (SELECT 1 FROM ins);"]
+    # 内置模式下 app 可能在 postgres 就绪前先启动，restart: unless-stopped 会自动重试直至连接成功
 
   sonarqube:
     image: sonarqube:community
