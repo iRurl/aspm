@@ -4,6 +4,7 @@ from typing import NamedTuple
 from django.core.exceptions import PermissionDenied
 from django.db.models import QuerySet
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
 from rest_framework.decorators import action
@@ -32,7 +33,7 @@ class AcceptedRisk(NamedTuple):
 class AcceptedRiskSerializer(serializers.Serializer):
     vulnerability_id = serializers.CharField(
         max_length=50,
-        label="Vulnerability Id",
+        label=_("Vulnerability Id"),
         help_text="An id of a vulnerability in a security advisory associated with this finding. Can be a Common Vulnerabilities and Exposure (CVE) or from other sources.")
     justification = serializers.CharField(help_text="Justification for accepting findings with this vulnerability id")
     accepted_by = serializers.CharField(max_length=200, help_text="Name or email of person who accepts the risk")

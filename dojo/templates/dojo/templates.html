@@ -110,14 +110,14 @@
                                     <td nowrap="nowrap">
                                         <a href="{% url 'add_finding_from_template' tid finding.id %}"
                                            class="btn btn-success btn-sm">
-                                            Use This Template
+                                            {% trans "Use This Template" %}
                                         </a>
                                     </td>
                                 {% elif apply_template %}
                                     <td nowrap="nowrap">
                                         <a href="{% url 'choose_finding_template_options' finding.id fid %}"
                                            class="btn btn-success btn-sm">
-                                            Use This Template
+                                            {% trans "Use This Template" %}
                                         </a>
                                     </td>
                                 {% else %}
@@ -146,7 +146,7 @@
                     {% include "dojo/paging_snippet.html" with page=templates page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No finding templates found.</p>
+                <p class="text-center">{% trans "No finding templates found." %}</p>
             {% endif %}
         </div>
     </div>

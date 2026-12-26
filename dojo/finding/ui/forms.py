@@ -127,7 +127,7 @@ class EditFindingGroupForm(forms.ModelForm):
         self.fields["push_to_jira"].required = False
         self.fields["push_to_jira"].help_text = "Checking this will overwrite content of your JIRA issue, or create one."
 
-        self.fields["push_to_jira"].label = "Push to JIRA"
+        self.fields["push_to_jira"].label = _("Push to JIRA")
 
         if hasattr(self.instance, "has_jira_issue") and self.instance.has_jira_issue:
             jira_url = jira_services.get_url(self.instance)
@@ -1103,7 +1103,7 @@ class DeleteFindingForm(forms.ModelForm):
                             widget=forms.widgets.HiddenInput())
     push_to_jira = forms.BooleanField(
         required=False,
-        label="Push to JIRA",
+        label=_("Push to JIRA"),
         help_text="Checking this will close or reassign the linked JIRA issue when this finding is deleted.",
     )
 

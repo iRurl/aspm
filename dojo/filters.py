@@ -805,7 +805,7 @@ class FindingTagFilter(DojoFilter):
         to_field_name="name",
         queryset=Product.tags.tag_model.objects.all().order_by("name"),
         help_text="Filter Findings by the selected Product tags (OR logic)",
-        label="Product Tags",
+        label=_("Product Tags"),
     )
 
     test__engagement__product__tags_and = ModelMultipleChoiceFilter(
@@ -1315,11 +1315,11 @@ class PercentageFilter(NumberFilter):
 
 
 class MetricsEndpointFilterHelper(FilterSet):
-    start_date = DateFilter(field_name="date", label="Start Date", lookup_expr=("gt"))
-    end_date = DateFilter(field_name="date", label="End Date", lookup_expr=("lt"))
+    start_date = DateFilter(field_name="date", label=_("Start Date"), lookup_expr=("gt"))
+    end_date = DateFilter(field_name="date", label=_("End Date"), lookup_expr=("lt"))
     date = MetricsDateRangeFilter()
     finding__test__engagement__version = CharFilter(lookup_expr="icontains", label="Engagement Version")
-    finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label="Severity")
+    finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label=_("Severity"))
     endpoint__host = CharFilter(lookup_expr="icontains", label="Endpoint Host")
     finding_title = CharFilter(lookup_expr="icontains", label="Finding Title")
     tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
@@ -1332,7 +1332,7 @@ class MetricsEndpointFilter(MetricsEndpointFilterHelper):
         label=labels.ORG_FILTERS_LABEL)
     finding__test__engagement = ModelMultipleChoiceFilter(
         queryset=Engagement.objects.none(),
-        label="Engagement")
+        label=_("Engagement"))
     endpoint__tags = ModelMultipleChoiceFilter(
         field_name="endpoint__tags__name",
         to_field_name="name",
@@ -1432,7 +1432,7 @@ class MetricsEndpointFilterWithoutObjectLookups(MetricsEndpointFilterHelper, Fin
     finding__test__engagement = CharFilter(
         field_name="finding__test__engagement",
         lookup_expr="iexact",
-        label="Engagement Name",
+        label=_("Engagement Name"),
         help_text="Search for Engagement names that are an exact match")
     finding__test__engagement_contains = CharFilter(
         field_name="finding__test__engagement",
@@ -1595,7 +1595,7 @@ class EndpointReportFilter(DojoFilter):
     path = CharFilter(lookup_expr="icontains")
     query = CharFilter(lookup_expr="icontains")
     fragment = CharFilter(lookup_expr="icontains")
-    finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label="Severity")
+    finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label=_("Severity"))
     finding__mitigated = ReportBooleanFilter(label="Finding Mitigated")
 
     tags = ModelMultipleChoiceFilter(

@@ -23,7 +23,7 @@
             <div class="panel-heading tight">
                 <div class="clearfix">
                     <h3 class="pull-left">
-                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>Risk Acceptance</small>
+                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>{% trans "Risk Acceptance" %}</small>
                     </h3>
                 </div>
             </div>
@@ -46,7 +46,7 @@
             <div class="panel-heading tight">
                 <div class="clearfix">
                     <h3 class="pull-left">
-                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>Risk Acceptance <small>added by {{ risk_acceptance.owner.get_full_name }}, Updated {{ risk_acceptance.updated|naturaltime|default_if_none:"" }}, Created {{ risk_acceptance.created|naturaltime|default_if_none:"" }}</small>
+                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>{% trans "Risk Acceptance" %} <small>added by {{ risk_acceptance.owner.get_full_name }}, Updated {{ risk_acceptance.updated|naturaltime|default_if_none:"" }}, Created {{ risk_acceptance.created|naturaltime|default_if_none:"" }}</small>
                     </h3>
 
                     <div class="dropdown pull-right">
@@ -65,23 +65,23 @@
                 <table class="table-striped table table-condensed table-hover centered">
                     <tr>
                         <th>Date</th>
-                        <th>Accepted By</th>
+                        <th>{% trans "Accepted By" %}</th>
                         <th>Name</th>
                         <th>Decision</th>
                         <!-- <th>Decision Details</th> -->
                         <th>Expiration</th>
-                        <th>Expiration handled</th>
+                        <th>{% trans "Expiration handled" %}</th>
                         <th>Findings</th>
                         <th>Proof</th>
                         <th>Reactivate
                             <i class="fa-solid fa-circle-question has-popover" data-content="Reactivate findings when risk acceptance expires?">
                             </i>
                         </th>
-                        <th>Restart SLA
+                        <th>{% trans "Restart SLA" %}
                             <i class="fa-solid fa-circle-question has-popover" data-content="Restart SLA for findings when risk acceptance expires?">
                             </i>
                         </th>
-                        <th>Restore Verified
+                        <th>{% trans "Restore Verified" %}
                             <i class="fa-solid fa-circle-question has-popover" data-content="Mark reactivated findings Verified when risk acceptance expires?">
                             </i>
                         </th>
@@ -124,7 +124,7 @@
 
         <div class="panel panel-default table-responsive">
             <div class="panel-heading">
-                <h3><i class="fa-solid fa-check-to-slot dd-card-icon" aria-hidden="true"></i>Decision & Recommendation</h3>
+                <h3><i class="fa-solid fa-check-to-slot dd-card-icon" aria-hidden="true"></i>{% trans "Decision & Recommendation" %}</h3>
             </div>
             <table class="table table-condensed">
                 <thead>
@@ -157,7 +157,7 @@
 
     <div id="risk_acceptance" class="panel panel-default table-responsive">
         <div class="panel-heading">
-            <h3><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>Findings Accepted</h3>
+            <h3><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>{% trans "Findings Accepted" %}</h3>
         </div>
         {% if accepted_findings %}
             <table id="open_findings" class="table table-condensed table-striped">
@@ -209,7 +209,7 @@
             </div>
         {% else %}
             <div class="panel-body">
-                <p><b>No findings associated with this Risk Acceptance.</b></p>
+                <p><b>{% trans "No findings associated with this Risk Acceptance." %}</b></p>
             </div>
         {% endif %}
     </div>
@@ -217,12 +217,12 @@
     {% if engagement|has_object_permission:"edit" %}
         <div class="panel panel-default">
             <div class="panel-heading">
-                <h3><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>Accept Additional Findings</h3>
+                <h3><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>{% trans "Accept Additional Findings" %}</h3>
             </div>
             <br/>
             <form method="post" class="">{% csrf_token %}
                 <div class="show_add_findings_form" style="padding: 1em;">
-                    <div class="text-start"><b>Add findings as accepted:</b></div>
+                    <div class="text-start"><b>{% trans "Add findings as accepted:" %}</b></div>
                     {{ add_findings_form.as_p }}
                 </div>
                 <div class="panel-body">
@@ -239,13 +239,13 @@
 
     <div class="panel panel-default table-responsive">
         <div class="panel-heading">
-            <h3><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>Uploaded Proof</h3>
+            <h3><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>{% trans "Uploaded Proof" %}</h3>
         </div>
         <table id="doc" class="tablesorter-bootstrap table table-condensed table-striped">
             <thead>
             <tr>
-                <th>Current File</th>
-                <th>Date Added</th>
+                <th>{% trans "Current File" %}</th>
+                <th>{% trans "Date Added" %}</th>
                 <th>Actions</th>
             </thead>
             <tbody>
@@ -262,7 +262,7 @@
                             <form id="replace_risk_file" enctype="multipart/form-data" method="post">
                                 {% csrf_token %}
                                 <label class="btn btn-sm btn-primary">
-                                    Replace File
+                                    {% trans "Replace File" %}
                                     <input accept="application/pdf,image/*" id="id_path" name="path" type="file"/>
                                 </label>
                                 <input type="hidden" name="replace_file" value="Replace File"/>
@@ -324,7 +324,7 @@
                 </tbody>
             </table>
         {% else %}
-            <p class="text-center">No notes saved.</p>
+            <p class="text-center">{% trans "No notes saved." %}</p>
         {% endif %}
         <hr/>
         <form class="" method="post">{% csrf_token %}

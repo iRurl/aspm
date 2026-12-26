@@ -1,28 +1,28 @@
-# Security
+# 安全
 
-No technology is perfect, and OWASP DefectDojo believes that working with skilled security researchers across the globe is crucial in identifying weaknesses in any technology. If you believe you've found a security issue in our product, we encourage you to notify us. We welcome working with you to resolve the issue promptly.
+没有哪项技术是完美的，OWASP DefectDojo 认为，与全球各地资深安全研究员合作，对于发现任何技术中的薄弱环节至关重要。如果你认为在我们的产品中发现了安全问题，欢迎通知我们。我们乐于与你合作，及时解决该问题。
 
-## Disclosure Policy and Process
+## 披露政策与流程
 
-* Let us know by submitting the finding through HackerOne's [disclosure submission program](https://hackerone.com/defectdojo/reports/new) as soon as possible upon discovery of a potential security issue.
-* Once we've assessed your HackerOne report, a maintainer will create a GitHub "security advisory", which basically will allow the reporter and the DefectDojo team to work on the issue in a confidential manner, to avoid any premature disclosure. We will invite you as a collaborator to it and any needed trusted persons.
-* That "security advisory" will also allow us to have a temporary private fork, to work on the fix in confidentiality.
-* Once a fix is ready, we will coordonate a release.
-* If you've contributed the fix, you will be credited for it.
+* 一旦发现潜在安全问题，请尽快通过 HackerOne 的[披露提交计划](https://hackerone.com/defectdojo/reports/new)提交，以告知我们。
+* 在我们评估了你的 HackerOne 报告后，维护者会创建一个 GitHub“安全公告”，让报告者与 DefectDojo 团队能够以保密方式协作处理该问题，避免过早公开。我们会邀请你以及任何必要的可信人员作为协作者参与其中。
+* 该“安全公告”还使我们能够建立一个临时的私有 fork，在保密状态下开发修复方案。
+* 修复就绪后，我们将协调发布。
+* 如果你提供了修复，我们会在致谢中署名。
 
-> Make a good faith effort to avoid privacy violations, destruction of data, and interruption or degradation of our service. Only interact with accounts you own or with explicit permission of the account holder.
+> 请善意行事，避免侵犯隐私、破坏数据以及中断或降低我们的服务质量。仅与你自己的账户或获得账户持有人明确许可的账户进行交互。
 
-## Exclusions
+## 排除范围
 
-While researching, we'd like to ask you to refrain from:
+在研究过程中，请你避免以下行为：
 
-* Denial of service
-* Spamming
-* Social engineering (including phishing) of DefectDojo staff or contractors
-* Any physical attempts against DefectDojo property or cloud hosted environments
+* 拒绝服务
+* 发送垃圾信息
+* 针对 DefectDojo 员工或承包商的社会工程学（包括钓鱼）
+* 针对 DefectDojo 资产或云端托管环境的任何物理接触尝试
 
-## Safe Harbor
+## 安全港
 
-Any activities conducted in a manner consistent with this policy will be considered authorized conduct and we will not initiate legal action against you. If legal action is initiated by a third party against you in connection with activities conducted under this policy, we will take steps to make it known that your actions were conducted in compliance with this policy.
+凡按照本政策进行的活动，均视为获授权行为，我们不会对你提起法律诉讼。如果第三方因你依据本政策开展的活动而对你提起法律诉讼，我们将采取措施说明你的行为符合本政策。
 
-Thank you for helping keep DefectDojo and our users safe!
+感谢你帮助保障 DefectDojo 及其用户的安全！

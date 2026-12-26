@@ -1,102 +1,102 @@
-# Running with Docker Compose
+# 使用 Docker Compose 运行
 
-The docker-compose.yml file in this repository is fully functional to evaluate DefectDojo in your local environment.
+本仓库中的 docker-compose.yml 文件可直接在本地环境中评估 DefectDojo，功能完整。
 
-Although Docker Compose is one of the supported installation methods to deploy a containerized DefectDojo in a production environment, the docker-compose.yml file is not intended for production use without first customizing it to your particular situation.
+尽管 Docker Compose 是在生产环境中部署容器化 DefectDojo 的受支持安装方式之一，但 docker-compose.yml 文件未经针对具体情况的定制，并不适用于生产环境。
 
-[Running in Production](https://docs.defectdojo.com/get_started/open_source/running-in-production/) gives advice on which adjustments are useful for performance and operational reliability.
+[生产环境运行](https://docs.defectdojo.com/get_started/open_source/running-in-production/) 就如何调整以获得更好的性能与运维可靠性给出了建议。
 
-[Configuration](https://docs.defectdojo.com/get_started/open_source/configuration/) explains the different ways to adjust settings and environment variables.
+[配置](https://docs.defectdojo.com/get_started/open_source/configuration/) 说明了调整设置与环境变量的不同方式。
 
-Docker images for `linux/amd64` are published to https://hub.docker.com/u/defectdojo. Expiremental builds for `linux/arm64` are available since 2.45.0.
+`linux/amd64` 的 Docker 镜像发布在 https://hub.docker.com/u/defectdojo。`linux/arm64` 的实验性构建自 2.45.0 起提供。
 
 
-# Prerequisites
+# 前置条件
 
-*  Docker version
-    *  Installing with docker compose requires at least Docker 19.03.0 and Docker Compose 1.28.0. See "Checking Docker versions" below for version errors during running docker compose.
+*  Docker 版本
+    *  使用 docker compose 安装至少需要 Docker 19.03.0 和 Docker Compose 1.28.0。如果在运行 docker compose 时遇到版本错误，请参阅下文的“检查 Docker 版本”。
 *  BuildKit
-    *  The Dockerfiles require [BuildKit](https://docs.docker.com/build/buildkit/), which is enabled by default since Docker 23.0. If you are on an older version, enable it with `DOCKER_BUILDKIT=1` before building.
-*  Proxies
-    *  If you're behind a corporate proxy check https://docs.docker.com/network/proxy/ .
+    *  Dockerfile 需要 [BuildKit](https://docs.docker.com/build/buildkit/)，自 Docker 23.0 起默认启用。如果你使用的是更早的版本，请在构建前用 `DOCKER_BUILDKIT=1` 启用它。
+*  代理
+    *  如果你位于企业代理之后，请参阅 https://docs.docker.com/network/proxy/ 。
 
 
-# Setup via Docker Compose - Introduction
+# 通过 Docker Compose 安装 - 简介
 
-DefectDojo needs several docker images to run. Two of them depend on DefectDojo code:
+DefectDojo 需要多个 Docker 镜像才能运行。其中有两个依赖 DefectDojo 代码：
 
-*  django service - defectdojo/defectdojo-django image
-*  nginx service - defectdojo/defectdojo-nginx image
+*  django 服务 - defectdojo/defectdojo-django 镜像
+*  nginx 服务 - defectdojo/defectdojo-nginx 镜像
 
-The nginx image is build based on the django image.
+nginx 镜像基于 django 镜像构建。
 
-Before running the application, it's advised to build local images to make sure that you'll be working on images consistent with your current code base.
-When running the application without building images, the application will run based on:
-*  a previously locally built image if it exists in the docker cache
-*  else the images pulled from dockerhub
+在运行应用之前，建议先构建本地镜像，以确保你使用的镜像与当前代码库一致。
+如果未构建镜像就运行应用，应用将基于以下内容运行：
+*  docker 缓存中已有的、此前在本地构建的镜像
+*  否则，从 dockerhub 拉取的镜像
     *  https://hub.docker.com/r/defectdojo/defectdojo-django
     *  https://hub.docker.com/r/defectdojo/defectdojo-nginx
 
 
-# Setup via Docker Compose
+# 通过 Docker Compose 安装
 
-## Commands
+## 命令
 
-Short summary of useful commands:
+常用命令简介：
 
-- `docker compose build` - Build the docker images, it can take additional parameters to be used in the build process, e.g. `docker compose build --no-cache`.
-- `docker compose up` - Start the docker containers in the foreground.
-- `docker compose up -d` - Start the docker containers in the background.
-- `docker compose stop` - Stop the docker containers, it can take additional parameters to be used in the stop process.
-- `docker compose down` - Stop and remove the docker containers, it can take additional parameters to be used in the stop and remove process.
+- `docker compose build` - 构建 Docker 镜像，可在构建过程中传入额外参数，例如 `docker compose build --no-cache`。
+- `docker compose up` - 在前台启动 Docker 容器。
+- `docker compose up -d` - 在后台启动 Docker 容器。
+- `docker compose stop` - 停止 Docker 容器，可在停止过程中传入额外参数。
+- `docker compose down` - 停止并移除 Docker 容器，可在停止和移除过程中传入额外参数。
 
-## Scripts
+## 脚本
 
-2 shell scripts make life easier:
+有 2 个 shell 脚本可以让操作更轻松：
 
-- `./run-unittest.sh` - Utility script to aid in running a specific unit test class.
-- `./run-integration-tests.sh` - Utility script to aid in running a specific integration test.
+- `./run-unittest.sh` - 用于运行指定单元测试类的实用脚本。
+- `./run-integration-tests.sh` - 用于运行指定集成测试的实用脚本。
 
 
-# Setup via Docker Compose - Building and running the application
+# 通过 Docker Compose 安装 - 构建并运行应用
 
-## Building images
+## 构建镜像
 
-To build images and put them in your local docker cache, run:
+要构建镜像并放入本地 docker 缓存，请运行：
 
 ```zsh
 docker compose build
 ```
 
-To build a single image, run:
+要构建单个镜像，请运行：
 
 ```zsh
 docker compose build uwsgi
 ```
-or
+或
 
 ```
 docker compose build nginx
 ```
 
-> **_NOTE:_**  It's possible to add extra fixtures in folder "/docker/extra_fixtures".
+> **_注意：_**  可以在文件夹 "/docker/extra_fixtures" 中添加额外的 fixtures。
 
-## Run with Docker Compose in release mode
-To run the application based on previously built image (or based on the published images if none was locally built, see [Image registry](#image-registry)), run:
+## 以发布模式使用 Docker Compose 运行
+要基于此前构建的镜像（如果本地未构建过，则基于已发布的镜像，见[镜像仓库](#image-registry)）运行应用，请执行：
 
 ```zsh
 docker/setEnv.sh release
 docker compose up
 ```
 
-This will run the application based on docker-compose.yml only.
+这将仅根据 docker-compose.yml 运行应用。
 
-In this setup, you need to rebuild django and/or nginx images after each code change and restart the containers.
+在这种配置下，每次改动代码后都需要重新构建 django 和/或 nginx 镜像，并重启容器。
 
 
-## Run with Docker Compose in development mode with hot-reloading
+## 以支持热重载的开发模式使用 Docker Compose 运行
 
-For development, use:
+开发时请使用：
 
 ```zsh
 docker/setEnv.sh dev
@@ -104,70 +104,69 @@ docker compose build
 docker compose up
 ```
 
-This will run the application based on merged configurations from docker-compose.yml and docker-compose.override.dev.yml.
+这将基于 docker-compose.yml 与 docker-compose.override.dev.yml 合并后的配置运行应用。
 
-*  Volumes are mounted to synchronize between the host and the containers :
-    *  static resources (nginx container)
-    *  python code (uwsgi and celeryworker containers).
+*  挂载卷以在主机与容器之间同步：
+    *  静态资源（nginx 容器）
+    *  python 代码（uwsgi 和 celeryworker 容器）。
 
-*  The `--py-autoreload 1` parameter in entrypoint-uwsgi-dev.sh will make uwsgi handle python hot-reloading for the **uwsgi** container.
-*  Hot-reloading for the **celeryworker** container is implemented via `watchmedo` from the `watchdog` package.
-*  Changes in `.html` and `.tpl` files will also trigger a roload.
+*  entrypoint-uwsgi-dev.sh 中的 `--py-autoreload 1` 参数使 uwsgi 为 **uwsgi** 容器处理 python 热重载。
+*  **celeryworker** 容器的热重载通过 `watchdog` 包中的 `watchmedo` 实现。
+*  `.html` 和 `.tpl` 文件的改动也会触发重新加载。
 
 ```
 docker compose restart celeryworker
 ```
 
-*  The postgres port is forwarded to the host so that you can access your database from outside the container.
+*  postgres 端口被转发到主机，以便你从容器外部访问数据库。
 
-To update changes in static resources, served by nginx, just refresh the browser with ctrl + F5.
+要更新由 nginx 提供的静态资源，只需按 ctrl + F5 刷新浏览器即可。
 
 
-*Notes about volume permissions*
+*关于卷权限的说明*
 
-*If you run into permission issues with the mounted volumes, a way to fix this is changing `USER 1001` in Dockerfile.django to match your user uid and then rebuild the images. Get your user id with*
+*如果在挂载卷时遇到权限问题，一种解决方法是修改 Dockerfile.django 中的 `USER 1001`，使其与你的用户 uid 一致，然后重新构建镜像。使用以下命令获取你的用户 ID：*
 
 ```
 id -u
 ```
 
-## Run with Docker Compose in development mode with debugpy (remote debug)
+## 以支持 debugpy（远程调试）的开发模式使用 Docker Compose 运行
 
-Some users have found value in using debugpy. A short guide to setting this up can be found [here](https://testdriven.io/blog/django-debugging-vs-code/)
+一些用户发现使用 debugpy 很有价值。关于如何配置的简短指南见[此处](https://testdriven.io/blog/django-debugging-vs-code/)
 
-## Access the application
-Navigate to <http://localhost:8080> where you can log in with username admin.
-To find out the admin password, check the very beginning of the console
-output of the initializer container by running:
+## 访问应用
+访问 <http://localhost:8080>，你可以使用用户名 admin 登录。
+要查看管理员密码，请运行以下命令，查看 initializer 容器控制台输出的最开头部分：
 
 ```zsh
 docker compose logs initializer | grep "Admin password:"
 ```
 
-Make sure you write down the first password generated as you'll need it when re-starting the application.
+请务必记下生成的第一组密码，因为重启应用时会用到它。
 
-## Option to change the password
-* If you dont have admin password use the below command to change the password.
-* After starting the container and open another tab in the same folder.
+## 修改密码的选项
+* 如果你没有管理员密码，可使用下面的命令修改密码。
+* 启动容器后，在同一目录中再打开一个终端标签页。
 
 ```zsh
 docker compose exec -it uwsgi ./manage.py changepassword admin
 ```
 
-Alternatively, you can run the command below to change the admin password in a single command. Useful for automation.
+或者，你可以运行下面的命令，用一条命令修改管理员密码。适用于自动化场景。
 ```zsh
 docker compose exec uwsgi ./manage.py shell -c 'from django.contrib.auth.models import User; u = User.objects.get(username="admin"); u.set_password("Password123!"); u.save()'
 ```
 
-# Logging
-For docker compose release mode the log level is INFO. In the other modes the log level is DEBUG. Logging is configured in `settings.dist.py` and can be tuned using a `local_settings.py`, see [template for local_settings.py](../dojo/settings/template-local_settings)). For example the deduplication logger can be set to DEBUG in a local_settings.py file:
+# 日志
+对于 docker compose 发布模式，日志级别为 INFO；其他模式下为 DEBUG。日志在 `settings.dist.py` 中配置，可通过 `local_settings.py` 进行调整，见 [template for local_settings.py](../dojo/settings/template-local_settings))。例如，可以在 local_settings.py 文件中将去重日志记录器设为 DEBUG：
 
 
 ```
 LOGGING['loggers']['dojo.specific-loggers.deduplication']['level'] = 'DEBUG'
 ```
 
-Or you can modify `settings.dist.py` directly, but this adds the risk of having conflicts when `settings.dist.py` gets updated upstream.
+或者直接修改 `settings.dist.py`，但这样做会增加上游更新 `settings.dist.py` 时产生冲突的风险。
 
 ```
           'dojo.specific-loggers.deduplication': {
@@ -178,24 +177,24 @@ Or you can modify `settings.dist.py` directly, but this adds the risk of having 
 ```
 
 ## Debug Toolbar
-The [Django Debug Toolbar](https://github.com/jazzband/django-debug-toolbar) can be enabled via the `DD_DJANGO_DEBUG_TOOLBAR_ENABLED` environment variable.
-This toolbar allows you to debug SQL queries, and shows some other interesting information. Do NOT enable this in Production environments.
+[Django Debug Toolbar](https://github.com/jazzband/django-debug-toolbar) 可通过 `DD_DJANGO_DEBUG_TOOLBAR_ENABLED` 环境变量启用。
+该工具栏可用于调试 SQL 查询，并显示其他一些有用信息。切勿在生产环境中启用它。
 
 
-# Explicit Versioning
-## Disable the database initialization
-The initializer container can be disabled by exporting: `export DD_INITIALIZE=false`.
+# 显式版本控制
+## 禁用数据库初始化
+可通过导出 `export DD_INITIALIZE=false` 来禁用 initializer 容器。
 
-This will ensure that the database remains unchanged when re-running the application, keeping your previous settings and admin password.
+这样在重新运行应用时数据库将保持不变，保留你此前的设置和管理员密码。
 
-## Versioning
-In order to use a specific version when building the images and running the containers, set the environment with
-*  For the nginx image: `NGINX_VERSION=x.y.z`
-*  For the django image: `DJANGO_VERSION=x.y.z`
+## 版本控制
+要在构建镜像和运行容器时使用特定版本，请设置环境：
+*  对于 nginx 镜像：`NGINX_VERSION=x.y.z`
+*  对于 django 镜像：`DJANGO_VERSION=x.y.z`
 
-Building will tag the images with "x.y.z", then you can run the application based on a specific tagged images.
+构建时会将镜像标记为 "x.y.z"，随后即可基于特定标签的镜像运行应用。
 
-*  Tagged images can be seen with:
+*  查看已打标签的镜像：
 
 ```
 $ docker compose images
@@ -211,7 +210,7 @@ defectdojo/defectdojo-nginx    1.0.0               bc9c5f7bb4e5        About an 
 ...
 ```
 
-*  This will show on which tagged images the containers are running:
+*  查看容器正在运行哪些带标签的镜像：
 
 ```
 $ docker compose ps
@@ -227,170 +226,163 @@ aedc404d6dee        defectdojo/defectdojo-nginx:1.0.0     "/entrypoint-nginx.sh"
 ...
 ```
 
-## Image registry
-`docker-compose.yml` pulls the DefectDojo images through `registry.defectdojo.com`, run by DefectDojo, Inc.,
-so that our images don't count against your Docker Hub rate limits. No image is stored there: layers come
-straight from Docker Hub. Each pull is logged (time, image, Docker client and IP address). The address is used
-to identify the organization or network and then deleted within three days, and the rest of the record is
-kept for up to 13 months. DefectDojo uses these logs to see which organizations download DefectDojo and may
-reach out to them about its products or to ask for feedback. Details, including how to opt out of contact or
-have your data removed, are in section 1.4 of the [privacy policy](https://defectdojo.com/privacy-policy).
+## 镜像仓库
+`docker-compose.yml` 通过 DefectDojo, Inc. 运营的 `registry.defectdojo.com` 拉取 DefectDojo 镜像，以免占用你的 Docker Hub 拉取配额。该地址不存储任何镜像：镜像层直接来自 Docker Hub。每次拉取都会记录日志（时间、镜像、Docker 客户端和 IP 地址）。IP 地址用于识别组织或网络，并在三天内删除，其余记录最多保留 13 个月。DefectDojo 利用这些日志了解哪些组织下载了 DefectDojo，并可能就产品联系他们或征求反馈。详情（包括如何退订联系或删除你的数据）见[隐私政策](https://defectdojo.com/privacy-policy)第 1.4 节。
 
-To pull straight from Docker Hub, or from your own mirror, set `DD_IMAGE_REGISTRY` before running Docker
-Compose (in your shell or in `.env`):
+要直接从 Docker Hub 或你自己的镜像仓库拉取，请在运行 Docker Compose 之前设置 `DD_IMAGE_REGISTRY`（在 shell 中或在 `.env` 文件中）：
 
 ```zsh
 export DD_IMAGE_REGISTRY=docker.io            # Docker Hub
 export DD_IMAGE_REGISTRY=mirror.example.com   # or your own registry mirror
 ```
 
-Images you build locally are tagged with the same name, so building and running works the same either way.
+你在本地构建的镜像使用相同名称打标签，因此无论采用哪种方式，构建和运行都完全一致。
 
-## Clean up Docker Compose
+## 清理 Docker Compose
 
-Removes all containers
+移除所有容器
 
 ```zsh
 docker compose down
 ```
 
-Removes all containers, networks and the database volume
+移除所有容器、网络以及数据库卷
 
 ```zsh
 docker compose down --volumes
 ```
 
-# Run with Docker Compose using https
+# 使用 https 通过 Docker Compose 运行
 
-## Use your own credentials
-To secure the application by https, follow those steps
-*  Generate a private key without password
-*  Generate a CSR (Certificate Signing Request)
-*  Have the CSR signed by a certificate authority
-*  Place the private key and the certificate under the nginx folder
-*  copy your secrets into ../nginx/nginx_TLS.conf:
+## 使用你自己的证书
+要使用 https 保护应用，请按以下步骤操作
+*  生成无密码的私钥
+*  生成 CSR（证书签名请求）
+*  由证书颁发机构对 CSR 进行签名
+*  将私钥和证书放在 nginx 文件夹下
+*  将你的密钥复制到 ../nginx/nginx_TLS.conf：
 ```
         server_name                 your.servername.com;
         ssl_certificate             /etc/nginx/ssl/nginx.crt
         ssl_certificate_key        /etc/nginx/ssl/nginx.key;
 ```
-*set the GENERATE_TLS_CERTIFICATE != True in the docker-compose.override.https.yml
-* Protect your private key from other users:
+*在 docker-compose.override.https.yml 中将 GENERATE_TLS_CERTIFICATE 设为 != True
+* 防止其他用户访问你的私钥：
 ```
 chmod 400 nginx/*.key
 ```
 
-* Run defectDojo with:
+* 使用以下命令运行 defectDojo：
 ```
 rm -f docker-compose.override.yml
 ln -s docker-compose.override.https.yml docker-compose.override.yml
 docker compose up
 ```
 
-## Create credentials on the fly
-* You can generate a Certificate on the fly (without valid domainname etc.)
+## 即时生成证书
+* 你可以即时生成证书（无需有效域名等）
 
-* Run defectDojo with:
+* 使用以下命令运行 defectDojo：
 ```
 rm -f docker-compose.override.yml
 ln -s docker-compose.override.https.yml docker-compose.override.yml
 docker compose up
 ```
 
-The default https port is 8443.
+默认的 https 端口是 8443。
 
-To change the port:
-- update `nginx.conf`
-- update `docker-compose.override.https.yml` or set DD_TLS_PORT in the environment)
-- restart the application
+要更改端口：
+- 更新 `nginx.conf`
+- 更新 `docker-compose.override.https.yml` 或在环境中设置 DD_TLS_PORT
+- 重启应用
 
-NB: some third party software may require to change the exposed port in Dockerfile.nginx as they use docker compose declarations to discover which ports to map when publishing the application.
-
-
-# Run the tests with Docker Compose
-The unit-tests are under `dojo/unittests`
-
-The integration-tests are under `tests`
+注意：某些第三方软件可能需要更改 Dockerfile.nginx 中暴露的端口，因为它们在发布应用时依赖 docker compose 的声明来发现要映射的端口。
 
 
-## Running the unit tests
+# 通过 Docker Compose 运行测试
+单元测试位于 `dojo/unittests`
 
-### All tests
-This will run all unit-tests and leave the uwsgi container up:
+集成测试位于 `tests`
+
+
+## 运行单元测试
+
+### 全部测试
+这将运行所有单元测试，并保持 uwsgi 容器运行：
 
 ```
 docker/setEnv.sh unit_tests
 docker compose up
 ```
 
-### Limited tests
-If you want to enter the container to run more tests or a single test case, leave setEnv in normal or dev mode:
+### 部分测试
+如果你想进入容器运行更多测试或单个测试用例，请将 setEnv 保持在 normal 或 dev 模式：
 ```
 docker/setEnv.sh dev
 docker compose up
 ```
-Then
+然后
 ```
 docker exec -it uwsgi /bin/bash
 ```
-You're now inside the container.
-Rerun all the tests:
+你现在已进入容器内部。
+重新运行所有测试：
 
 ```
 python manage.py test unittests --keepdb
 ```
 
-Run all the tests from a python file. Example:
+运行某个 python 文件中的所有测试。示例：
 
 ```
 python manage.py test unittests.tools.test_dependency_check_parser --keepdb
 ```
 
-Run a single test. Example:
+运行单个测试。示例：
 
 ```
 python manage.py test unittests.tools.test_dependency_check_parser.TestDependencyCheckParser.test_parse_file_with_no_vulnerabilities_has_no_findings --keepdb
 ```
 
-For docker compose stack, there is a convenience script (`run-unittest.sh`) capable of running a single test class.
-You will need to provide a test case (`--test-case`). Example:
+对于 docker compose 技术栈，有一个便捷脚本（`run-unittest.sh`）可运行单个测试类。
+你需要提供一个测试用例（`--test-case`）。示例：
 
 ```
 ./run-unittest.sh --test-case unittests.tools.test_stackhawk_parser.TestStackHawkParser
 ```
 
-## Running the integration tests
-This will run all integration-tests and leave the containers up:
+## 运行集成测试
+这将运行所有集成测试，并保持容器运行：
 
 ```
 docker/setEnv.sh integration_tests
 docker compose up
 ```
 
-NB: the first time you run it, initializing the database may be too long for the tests to succeed. In that case, you'll need to wait for the initializer container to end, then re-run `docker compose up`
+注意：首次运行时，数据库初始化耗时可能过长，导致测试无法成功。此时需要等待 initializer 容器结束，然后重新运行 `docker compose up`
 
-Check the logs with:
+查看日志：
 ```
 docker compose logs -f integration-tests
 ```
 
-### Running a single integration test from dev mode
+### 在开发模式下运行单个集成测试
 
-If your dev stack is already running (`docker/setEnv.sh dev && docker compose up`), you can run a single integration test without switching environments.
-The dev override includes an `integration-tests` service behind a Docker Compose profile, so it won't start during normal `docker compose up`.
+如果你的开发栈已经在运行（`docker/setEnv.sh dev && docker compose up`），无需切换环境即可运行单个集成测试。
+dev override 中包含一个位于 Docker Compose profile 之后的 `integration-tests` 服务，因此在正常的 `docker compose up` 期间不会启动。
 
-Make sure the dev containers are up and healthy before running the test:
+运行测试前，请确保开发容器已启动且状态健康：
 
 ```
 ./run-integration-test-dev.sh tests/finding_test.py
 ```
 
-This spins up the integration test runner container against your running dev stack and tears it down when done.
-Note that test data is created in your dev database — the integration tests attempt to clean up after themselves.
+这会针对你正在运行的开发栈启动集成测试运行容器，并在完成后将其销毁。
+请注意，测试数据会写入你的开发数据库——集成测试会尝试自行清理。
 
-# Checking Docker versions
+# 检查 Docker 版本
 
-Run the following to determine the versions for docker and docker compose:
+运行以下命令以确定 docker 和 docker compose 的版本：
 
 ```zsh
 $ docker version
@@ -418,7 +410,6 @@ CPython version: 2.7.13
 OpenSSL version: OpenSSL 1.0.1t  3 May 2016
 ```
 
-In this case, both docker (version 17.09.0-ce) and docker compose (1.18.0) need to be updated.
+在这种情况下，docker（版本 17.09.0-ce）和 docker compose（1.18.0）都需要更新。
 
-Follow [Docker's documentation](https://docs.docker.com/install/) for your OS to get the latest version of Docker. For the docker command, most OSes have a built-in update mechanism like "apt upgrade".
-
+按照[Docker 官方文档](https://docs.docker.com/install/)为你的操作系统安装最新版 Docker。对于 docker 命令，大多数操作系统都有内置更新机制，例如 "apt upgrade"。

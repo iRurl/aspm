@@ -3,7 +3,7 @@
 <div data-multiple='true' class="panel panel-available-widget" >
     <div class="panel-heading tight" title="{% trans 'Click and drag to move' %}" data-toggle="tooltip">
         <div class="clearfix">
-            <h5 class="pull-left"><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Vulnerable Endpoints</h5>
+            <h5 class="pull-left"><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% trans "Vulnerable Endpoints" %}</h5>
             <span class="fa-solid fa-arrows-up-down-left-right pull-right icon"></span>
         </div>
     </div>
@@ -33,11 +33,11 @@
                     <tr>
                         {% if V3_FEATURE_LOCATIONS %}
                             <th>Endpoint</th>
-                            <th nowrap="nowrap">Open Findings</th>
+                            <th nowrap="nowrap">{% trans "Open Findings" %}</th>
                         {% else %}
                             <th>Endpoint</th>
                             <th>Product</th>
-                            <th nowrap="nowrap">Open Findings</th>
+                            <th nowrap="nowrap">{% trans "Open Findings" %}</th>
                         {% endif %}
                     </tr>
                     <tbody>

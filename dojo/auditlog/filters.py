@@ -1,6 +1,7 @@
 """Audit-log UI filters for the action_history page."""
 from auditlog.models import LogEntry
 from django.db.models import JSONField, Q
+from django.utils.translation import gettext_lazy as _
 from django_filters import (
     CharFilter,
     ModelChoiceFilter,
@@ -68,7 +69,7 @@ class PgHistoryFilter(DojoFilter):
     user = ModelChoiceFilter(
         field_name="user",
         queryset=Dojo_User.objects.none(),
-        label="User",
+        label=_("User"),
         empty_label="All Users",
     )
 

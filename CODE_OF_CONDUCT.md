@@ -1,19 +1,19 @@
-# Code of Conduct
+# 行为准则
 
-DefectDojo is an [OWASP Flagship project](https://owasp.org/www-project-defectdojo/). Everyone who takes part in the project, in this repository, GitHub Discussions, the community Slack, or at events, agrees to follow the [OWASP Code of Conduct](https://policy.owasp.org/operational/code-of-conduct).
+DefectDojo 是 [OWASP 旗舰项目](https://owasp.org/www-project-defectdojo/)。凡参与本项目的任何人，无论是本仓库、GitHub 讨论区、社区 Slack 还是各类活动，均须遵守 [OWASP 行为准则](https://policy.owasp.org/operational/code-of-conduct)。
 
-In short: treat people with respect, assume good intent, keep criticism about the work and not the person, and do not harass or discriminate against anyone.
+简而言之：尊重他人，善意推定，批评针对工作而非个人，不得骚扰或歧视任何人。
 
-## Reporting a problem
+## 问题举报
 
-If someone's behavior in a DefectDojo space makes you uncomfortable or breaks the Code of Conduct, contact the project leaders privately:
+如果某人在 DefectDojo 社区中的行为令您不适或违反了行为准则，请私下联系项目负责人：
 
 * [Aaron Weaver](mailto:aaron.weaver@owasp.org)
 * [Matt Tesauro](mailto:matt.tesauro@owasp.org)
 * [Greg Anderson](mailto:greg.anderson@owasp.org)
 
-Reports are kept confidential. If a report involves one of the project leaders, contact the others, or use the reporting routes in the OWASP Code of Conduct.
+举报内容将严格保密。如果举报涉及某位项目负责人，请联系其他负责人，或使用 OWASP 行为准则中列出的举报渠道。
 
-Maintainers may edit or remove comments, issues, and pull requests that break the Code of Conduct, and may block people who repeatedly do so.
+维护者可编辑或删除违反行为准则的评论、议题和拉取请求，并可封禁屡次违规者。
 
-Security vulnerabilities are not conduct issues. Please report them as described in [SECURITY.md](SECURITY.md).
+安全漏洞不属于行为问题，请按 [SECURITY.md](SECURITY.md) 所述方式报告。

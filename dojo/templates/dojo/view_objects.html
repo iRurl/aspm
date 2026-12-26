@@ -15,7 +15,7 @@
     <div class="panel panel-default">
         <div class="panel-heading">
             <div class="clearfix">
-                <h3 class="pull-left"><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>Tracked Files, Paths and Artifacts</h3>
+                <h3 class="pull-left"><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>{% trans "Tracked Files, Paths and Artifacts" %}</h3>
                 {% if product|has_object_permission:"add" %}
                 <div id="test-pulldown" class="dropdown pull-right">
                     <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
@@ -26,7 +26,7 @@
                     <ul class="dropdown-menu dropdown-menu-right" role="menu" aria-labelledby="dropdownMenu1">
                         <li role="presentation">
                             <a href="{% url 'new_object' product.id %}">
-                                <i class="fa-solid fa-pen-to-square"></i> Add Tracked Files
+                                <i class="fa-solid fa-pen-to-square"></i> {% trans "Add Tracked Files" %}
                             </a>
                         </li>
                     </ul>
@@ -38,7 +38,7 @@
             <table class="table-striped table table-condensed table-hover left">
                 <tr>
                     <th>Object</th>
-                    <th>Object Type</th>
+                    <th>{% trans "Object Type" %}</th>
                     <th>Name</th>
                     <th>Action</th>
                     <th>Details</th>

@@ -21,7 +21,7 @@
         {% if include_executive_summary %}
             <div class="row">
                 <div class="col-lg-12">
-                    <h3 id="executive">Executive Summary</h3>
+                    <h3 id="executive">{% trans "Executive Summary" %}</h3>
                     <p>
                         This report represents a security audit performed by the {{ team_name }} team.
                         It contains confidential information about the state of your network and applications.
@@ -66,7 +66,7 @@
                                         {% endif %}
                                         {% if eng.test_strategy %}
                                             <p>
-                                                The test strategy for this engagement can be viewed at
+                                                {% trans "The test strategy for this engagement can be viewed at" %}
                                                 <a href="{{ eng.test_strategy }}">{{ eng.test_strategy }}</a><br/><br/>
                                             </p>
                                         {% endif %}
@@ -86,7 +86,7 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h4>
-                                Engagement Finding Count
+                                {% trans "Engagement Finding Count" %}
                             </h4>
                         </div>
                         <div class="panel-body">
@@ -98,7 +98,7 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h4>
-                                Opened bug count by month
+                                {% trans "Opened bug count by month" %}
                             </h4>
                         </div>
                         <!-- /.panel-heading -->
@@ -151,12 +151,12 @@
                                         {% if finding.risk_acceptance_set.all %}
                                             <th>Acceptance</th>
                                         {% endif %}
-                                        <th>Date discovered</th>
+                                        <th>{% trans "Date discovered" %}</th>
                                         <th>Age</th>
                                         <th>Reporter</th>
                                         {% if finding.mitigated %}
-                                            <th>Date Mitigated</th>
-                                            <th>Mitigated By</th>
+                                            <th>{% trans "Date Mitigated" %}</th>
+                                            <th>{% trans "Mitigated By" %}</th>
                                         {% endif %}
                                         {% if finding.cwe > 0 %}
                                             <th>CWE</th>
@@ -241,12 +241,12 @@
                         {% endif %}
                         
                         {% if finding.steps_to_reproduce %}
-                            <h6>Steps to Reproduce</h6>
+                            <h6>{% trans "Steps to Reproduce" %}</h6>
                             <div class="report-field">{{ finding.steps_to_reproduce|markdown_render }}</div>
                         {% endif %}
 
                         {% if finding.severity_justification %}
-                            <h6>Severity Justification</h6>
+                            <h6>{% trans "Severity Justification" %}</h6>
                             <div class="report-field">{{ finding.severity_justification|markdown_render }}</div>
                         {% endif %}
 
@@ -270,7 +270,7 @@
                                                     <th>User</th>
                                                     <th>Date</th>
                                                         {% if notes_with_type > 0 %}
-                                                            <th>Note Type</th>
+                                                            <th>{% trans "Note Type" %}</th>
                                                         {% endif %}
                                                     <th>Note</th>
                                                 </tr>

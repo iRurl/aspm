@@ -21,7 +21,7 @@
                                 aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{% url 'new_regulation' %}">
-                                            <i class="fa-solid fa-plus"></i> Add regulation
+                                            <i class="fa-solid fa-plus"></i> {% trans "Add regulation" %}
                                         </a>
                                     </li>
                             </ul>
@@ -84,7 +84,7 @@
                     {% include "dojo/paging_snippet.html" with page=confs page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No tool type configurations found.</p>
+                <p class="text-center">{% trans "No tool type configurations found." %}</p>
             {% endif %}
         </div>
     </div>

@@ -1,25 +1,25 @@
-On April 5th, 2018, OWASP clarified their sponsorship requirements to note that time, software, or any other quantifiable contribution can be counted towards the $1000 threshold outlined by the [OWASP Global Policy](https://owasp.org/www-policy/operational/project-sponsorship).
+2018 年 4 月 5 日，OWASP 澄清了其赞助要求，指出时间、软件或任何其他可量化的贡献均可计入 [OWASP 全球政策](https://owasp.org/www-policy/operational/project-sponsorship) 中规定的 1000 美元门槛。
 
-Below is our sponsorship guidelines to provide further clarification specific to our project for non-monetary contributions:
+以下为我们针对非资金贡献的赞助指南，进一步说明适用于本项目的具体规则：
 
-**Maintainers**
+**维护者**
 
-As a maintainer, you invest a significant number of hours reviewing code, contributing code, validating architecture, and helping the community. With the time you contribute, maintainers are entitled to name a sponsor, whether it be your employer or yourself, as long as you have written permission to have the entity's logo displayed on the wiki and on our github repository. Should your relationship end with the entity you have designated (i.e. change of jobs) the entity will be grandfathered for calendar year at the time of your change.
+作为维护者，你会投入大量时间审查代码、贡献代码、验证架构并帮助社区。凭你所投入的时间，维护者有权指定一位赞助方（可以是你的雇主或你本人），只要你有书面许可允许该实体的 logo 展示在 wiki 和我们的 github 仓库中。如果你与所指定实体的关系终止（例如更换工作），该实体在你变更所属的自然年内仍可继续保留该资格。
 
-**Contributors**
+**贡献者**
 
-Contributors who earn 100 Sponsorship Points in a calendar year will qualify for sponsorship status. Sponsorship Points are available in the following forms. 
+在一个自然年内获得 100 赞助积分的贡献者将获得赞助资格。赞助积分可通过以下形式获得。
 
-For reporting a bug that is verified, the contributor will receive 10 point. 
+报告经核实的问题（bug），贡献者可获得 10 积分。
 
-For merged pull requests, points will be awarded as follows:
+对于已合并的拉取请求，积分按如下规则授予：
 
-1 - 10 lines = 1 Point
+1 - 10 行 = 1 积分
 
-11 - 20 lines = 2 Points
+11 - 20 行 = 2 积分
 
-21- 30 lines = 3 Points
+21- 30 行 = 3 积分
 
-Etc, etc
+依此类推
 	
-Issues will also be labeled with points. When a fix is merged, the contributor will receive the corresponding points, and the points associated with the line rewards above.
+问题（issue）也会标注相应积分。当修复被合并时，贡献者将获得相应积分，以及上述按行数奖励对应的积分。

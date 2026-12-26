@@ -10,7 +10,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>Note Type List
+                        <i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>{% trans "Note Type List" %}
                         <div class="dropdown pull-right">
                             <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             {% if "dojo.add_note_type"|has_configuration_permission:request %}
@@ -23,7 +23,7 @@
                                 aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{% url 'add_note_type' %}">
-                                            <i class="fa-solid fa-plus"></i> Add Note Type
+                                            <i class="fa-solid fa-plus"></i> {% trans "Add Note Type" %}
                                         </a>
                                     </li>
                             </ul>
@@ -86,17 +86,17 @@
                                             <div class="btn-group" role="group">
                                                 <a class="btn btn-sm btn-warning"
                                                    href="{% url 'edit_note_type' nt.id %}">
-                                                    <i class="fa-solid fa-file"></i> Edit Note Type
+                                                    <i class="fa-solid fa-file"></i> {% trans "Edit Note Type" %}
                                                 </a>
                                                 {% if nt.is_active %}
                                                 <a class="btn btn-sm btn-danger"
                                                    href="{% url 'disable_note_type' nt.id %}">
-                                                    <i class="fa-solid fa-xmark"></i> Disable Note Type
+                                                    <i class="fa-solid fa-xmark"></i> {% trans "Disable Note Type" %}
                                                 </a>
                                                 {% else %}
                                                 <a class="btn btn-sm btn-success"
                                                    href="{% url 'enable_note_type' nt.id %}">
-                                                    <i class="fa-solid fa-check"></i> Enable Note Type
+                                                    <i class="fa-solid fa-check"></i> {% trans "Enable Note Type" %}
                                                 </a>
                                                 {% endif %}
                                             </div>
@@ -113,7 +113,7 @@
                     {% include "dojo/paging_snippet.html" with page=nts page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No Note types found.</p>
+                <p class="text-center">{% trans "No Note types found." %}</p>
             {% endif %}
         </div>
     </div>

@@ -3,11 +3,11 @@
     {{ block.super }}
     <h3> Delete {{ survey }} Questionnaire</h3>
     <p>
-        Deleting this Questionnaire will remove any answers associated with it. These relationships are listed below:
+        {% trans "Deleting this Questionnaire will remove any answers associated with it. These relationships are listed below:" %}
     </p>
     <div class="danger-zone panel panel-danger">
         <div class="panel-heading">
-            <h3><i class="fa-solid fa-triangle-exclamation dd-card-icon" aria-hidden="true"></i>Danger Zone</h3>
+            <h3><i class="fa-solid fa-triangle-exclamation dd-card-icon" aria-hidden="true"></i>{% trans "Danger Zone" %}</h3>
         </div>
         {% if questions and survey.completed %}
             <form class="form form-read-only" method="post">{% csrf_token %}
@@ -16,19 +16,19 @@
                 {% endfor %}
             </form>
         {% else %}
-            <p>No answers found.</p>
+            <p>{% trans "No answers found." %}</p>
         {% endif %}
         {% if rels|length > 1 %}
             <ul class="left">{{ rels|unordered_list }}</ul>
         {% else %}
-            <p>No relationships found.</p>
+            <p>{% trans "No relationships found." %}</p>
         {% endif %}
         <form class="" method="post">
             {% csrf_token %}
             {{ form }}
 
             <div class="form-group">
-                <button class="btn btn-danger" type="submit" name="delete_name" value="delete_questionnaire">Delete Questionnaire
+                <button class="btn btn-danger" type="submit" name="delete_name" value="delete_questionnaire">{% trans "Delete Questionnaire" %}
                 </button>
             </div>
         </form>

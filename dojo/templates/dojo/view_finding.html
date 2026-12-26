@@ -54,19 +54,19 @@
                             {% if finding|has_object_permission:"edit" %}
                                 <li role="presentation">
                                     <a href="{% url 'edit_finding' finding.id %}">
-                                        <i class="fa-solid fa-pen-to-square"></i> Edit Finding
+                                        <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Finding" %}
                                     </a>
                                 </li>
                                 <li>
                                     <a class="" href="{% url 'copy_finding' finding.id %}?return_url={{ request.get_full_path|urlencode }}"/>
-                                    <i class="fa-solid fa-copy"></i> Copy Finding
+                                    <i class="fa-solid fa-copy"></i> {% trans "Copy Finding" %}
                                     </a>
                                 </li>
                             {% endif %}
                             {% if finding|has_object_permission:"edit" %}
                                 <li role="presentation">
                                     <a href="{% url 'manage_files' oid=finding.id obj_type='Finding' %}">
-                                        <i class="fa-solid fa-file-image-o"></i> Manage Files
+                                        <i class="fa-solid fa-file-image-o"></i> {% trans "Manage Files" %}
                                     </a>
                                 </li>
                                 <li role="separator" class="divider"></li>
@@ -75,13 +75,13 @@
                                 {% if finding|has_object_permission:"edit" and clear_peer_review %}
                                     <li role="presentation">
                                         <a href="{% url 'clear_finding_review' finding.id %}">
-                                            <i class="icon-user-check"></i> Clear Review
+                                            <i class="icon-user-check"></i> {% trans "Clear Review" %}
                                         </a>
                                     </li>
                                 {% elif not finding.under_review %}
                                     <li role="presentation">
                                         <a href="{% url 'request_finding_review' finding.id %}">
-                                            <i class="icon-user-check"></i> Request Peer Review
+                                            <i class="icon-user-check"></i> {% trans "Request Peer Review" %}
                                         </a>
                                     </li>
                                 {% endif %}
@@ -89,7 +89,7 @@
                             {% if finding|has_object_permission:"edit" %}
                                 <li role="presentation">
                                     <a href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                        <i class="fa-solid fa-clock"></i> Touch Finding
+                                        <i class="fa-solid fa-clock"></i> {% trans "Touch Finding" %}
                                     </a>
                                     <form method="post" action="{% url 'touch_finding' finding.id %}">{% csrf_token %}</form>
                                 </li>
@@ -98,7 +98,7 @@
                             {% if "add"|has_global_permission %}
                                 <li role="presentation">
                                     <a href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                        <i class="fa-solid fa-copy"></i> Make Finding a Template
+                                        <i class="fa-solid fa-copy"></i> {% trans "Make Finding a Template" %}
                                     </a>
                                     <form method="post" action="{% url 'mktemplate' finding.id %}">{% csrf_token %}</form>
                                 </li>
@@ -107,7 +107,7 @@
                             {% if finding|has_object_permission:"edit" %}
                                 <li role="presentation">
                                     <a href="{% url 'find_template_to_apply' finding.id %}">
-                                        <i class="fa-solid fa-copy"></i> Apply Template to Finding
+                                        <i class="fa-solid fa-copy"></i> {% trans "Apply Template to Finding" %}
                                     </a>
                                 </li>
                             {% endif %}
@@ -124,7 +124,7 @@
                                 {% if finding.mitigated %}
                                     <li role="presentation">
                                         <a href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                            <i class="fa-solid fa-bug"></i> Open Finding
+                                            <i class="fa-solid fa-bug"></i> {% trans "Open Finding" %}
                                         </a>
                                         <form method="post" action="{% url 'reopen_finding' finding.id %}">{% csrf_token %}</form>
                                     </li>
@@ -132,13 +132,13 @@
                                 {% if not finding.verified %}
                                     <li role="presentation">
                                         <a href="{% url 'verify_finding' finding.id %}">
-                                            <i class="fa-solid fa-circle-check"></i> Verify Finding
+                                            <i class="fa-solid fa-circle-check"></i> {% trans "Verify Finding" %}
                                         </a>
                                     </li>
                                 {% endif %}
                                 <li role="presentation">
                                     <a href="{% url 'close_finding' finding.id %}">
-                                        <i class="fa-solid fa-fire-extinguisher"></i> Close Finding
+                                        <i class="fa-solid fa-fire-extinguisher"></i> {% trans "Close Finding" %}
                                     </a>
                                 </li>
                                 {% endif %}
@@ -147,7 +147,7 @@
                                 {% if finding.risk_accepted %}
                                     <li role="presentation">
                                     <a href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                        <i class="fa-solid fa-circle-exclamation"></i> Unaccept Risk
+                                        <i class="fa-solid fa-circle-exclamation"></i> {% trans "Unaccept Risk" %}
                                     </a>
                                     <form method="post" action="{% url 'risk_unaccept_finding' finding.id %}">{% csrf_token %}<input type="hidden" name="return_url" value="{{ request.get_full_path }}"></form>
                                     </li>
@@ -156,7 +156,7 @@
                                         {% if finding.test.engagement.product.enable_simple_risk_acceptance %}
                                             <li role="presentation">
                                                 <a href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                                    <i class="fa-solid fa-circle-exclamation"></i> Accept Risk
+                                                    <i class="fa-solid fa-circle-exclamation"></i> {% trans "Accept Risk" %}
                                                 </a>
                                                 <form method="post" action="{% url 'simple_risk_accept_finding' finding.id %}">{% csrf_token %}<input type="hidden" name="return_url" value="{{ request.get_full_path }}"></form>
                                             </li>
@@ -164,7 +164,7 @@
                                         {% if finding.test.engagement.product.enable_full_risk_acceptance %}
                                         <li role="presentation">
                                             <a href ="{% url 'add_risk_acceptance' finding.test.engagement.id finding.id %}?return_url={{ request.get_full_path|urlencode }}">
-                                                <i class="fa-solid fa-circle-exclamation"></i> Add Risk Acceptance...
+                                                <i class="fa-solid fa-circle-exclamation"></i> {% trans "Add Risk Acceptance..." %}
                                             </a>
                                         </li>
                                         {% endif %}
@@ -173,14 +173,14 @@
                             {% endif %}
                             <li role="presentation">
                                 <a href="{% url 'action_history' finding|content_type finding.id %}">
-                                    <i class="fa-solid fa-clock-rotate-left"></i> View History
+                                    <i class="fa-solid fa-clock-rotate-left"></i> {% trans "View History" %}
                                 </a>
                             </li>
                             {% if finding|has_object_permission:"delete" %}
                                 <li role="separator" class="divider"></li>
                                 <li role="presentation">
                                     <a class="text-danger delete-finding" href="#">
-                                        <i class="fa-solid fa-trash"></i> Delete Finding
+                                        <i class="fa-solid fa-trash"></i> {% trans "Delete Finding" %}
                                     </a>
                                 </li>
                                 <form id="delete-finding-form" method="post" action="{% url 'delete_finding' finding.id %}">
@@ -206,11 +206,11 @@
                         <th class="bg-warning" colspan="7">
                             <span class="text-danger">
                                 <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-                                Alert: This Finding is under review and may not be 100% accurate.
+                                {% trans "Alert: This Finding is under review and may not be 100% accurate." %}
                             </span>
                             {% if finding|has_object_permission:"edit" and clear_peer_review %}
                                 [<a title="{% trans 'Clear Review' %}" class="text-primary" style="display: inline !important;"
-                                    href="{% url 'clear_finding_review' finding.id %}">Clear Review</a>]
+                                    href="{% url 'clear_finding_review' finding.id %}">{% trans "Clear Review" %}</a>]
                             {% endif %}
                         </th>
                     </tr>
@@ -220,11 +220,11 @@
                         <th class="bg-warning" colspan="7">
                             <span class="text-danger">
                                 <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-                                Alert: Please review this finding to verify if the defect is remediated.
+                                {% trans "Alert: Please review this finding to verify if the defect is remediated." %}
                             </span>
                             [<a title="{% trans 'Review Finding for Closure' %}" class="text-primary"
                                 style="display: inline !important;"
-                                href="{% url 'defect_finding_review' finding.id %}">Review Finding for Closure</a>]
+                                href="{% url 'defect_finding_review' finding.id %}">{% trans "Review Finding for Closure" %}</a>]
                         </th>
                     </tr>
                 {% endif %}
@@ -236,11 +236,11 @@
                         <th>SLA</th>
                         {% endif %}
                         {% if finding.scanner_confidence %}
-                        <th>Scanner Confidence</th>
+                        <th>{% trans "Scanner Confidence" %}</th>
                         {% endif %}
                         <th>Status</th>
                         {% if finding.risk_acceptance_set.all %}
-                            <th>Risk Acceptance</th>
+                            <th>{% trans "Risk Acceptance" %}</th>
                         {% endif %}
                         {% if finding.duplicate_finding_in_product %}
                         <th>Original</th>
@@ -248,39 +248,39 @@
                         {% if duplicate_cluster and not finding.duplicate %}
                             <th title="{% trans 'Findings that are marked as duplicate of this finding' %}">Duplicates</th>
                         {% elif duplicate_cluster and finding.duplicate %}
-                            <th title="{% trans 'Findings that are also marked as duplicates of the same original finding' %}">Duplicate Cluster</th>
+                            <th title="{% trans 'Findings that are also marked as duplicates of the same original finding' %}">{% trans "Duplicate Cluster" %}</th>
                         {% endif %}
                         <th>Type</th>
-                        <th>Date discovered</th>
+                        <th>{% trans "Date discovered" %}</th>
                         <th>Age</th>
                         {% if finding.publish_date %}
-                            <th>Vuln Publish date</th>
+                            <th>{% trans "Vuln Publish date" %}</th>
                         {% endif %}
                         {% if finding.planned_remediation_date %}
-                            <th>Planned Remediation</th>
+                            <th>{% trans "Planned Remediation" %}</th>
                         {% endif%}
                         {% if finding.planned_remediation_version %}
                             <th>{% trans "Planned Remediation version" %}</th>
                         {% endif %}
                         <th>Reporter</th>
                         {% if finding.mitigated %}
-                            <th>Date Mitigated</th>
-                            <th>Mitigated By</th>
+                            <th>{% trans "Date Mitigated" %}</th>
+                            <th>{% trans "Mitigated By" %}</th>
                         {% endif %}
                         <th>CWE</th>
-                        <th>Vulnerability Id</th>
+                        <th>{% trans "Vulnerability Id" %}</th>
                         {% if finding.epss_score != None or finding.epss_percentile != None %}
                             {% if finding.epss_score != None and finding.epss_percentile != None %}
                                 <th>EPSS Score / Percentile</th>
                             {% elif finding.epss_score != None and finding.epss_percentile == None %}
-                                <th>EPSS Score</th>
+                                <th>{% trans "EPSS Score" %}</th>
                             {% elif finding.epss_score == None and finding.epss_percentile != None %}
-                                <th>EPSS Percentile</th>
+                                <th>{% trans "EPSS Percentile" %}</th>
                             {% endif %}
                         {% endif %}
-                        <th>Found by</th>
+                        <th>{% trans "Found by" %}</th>
                         {% if finding.vuln_id_from_tool %}
-                            <th>Vuln ID from tool</th>
+                            <th>{% trans "Vuln ID from tool" %}</th>
                         {% endif %}
                     {% endblock header_head %}
                 </tr>
@@ -369,7 +369,7 @@
                                     {% if duplicate_cluster|length > 5 %}
                                         <li>
                                             <a href="#duplicate_cluster" onclick="$('#duplicate_tree_toggle').click()">
-                                            <i class="fa-solid fa-bug"></i>... more below ...</i>
+                                            <i class="fa-solid fa-bug"></i>{% trans "... more below ..." %}</i>
                                             </a>
                                         </li>
                                     {% endif %}
@@ -455,7 +455,7 @@
     <div class="panel panel-default">
         <table id="additional_finding_references" class="table-striped table table-condensed table-hover centered">
             <tr>
-                <th>Additional Vulnerability Ids</th>
+                <th>{% trans "Additional Vulnerability Ids" %}</th>
             </tr>
             <tr>
                 <td class="text-end">
@@ -480,7 +480,7 @@
     <div class="panel panel-default">
         <table id="additional_finding_cwes" class="table-striped table table-condensed table-hover centered">
             <tr>
-                <th>Additional CWEs</th>
+                <th>{% trans "Additional CWEs" %}</th>
             </tr>
             <tr>
                 <td class="text-right">
@@ -503,9 +503,9 @@
         <div class="panel panel-default">
             <table id="sast_source" class="table-striped table table-condensed table-hover centered">
                 <tr>
-                    <th>Source Filepath</th>
-                    <th>Source Line Number</th>
-                    <th>Source Object</th>
+                    <th>{% trans "Source Filepath" %}</th>
+                    <th>{% trans "Source Line Number" %}</th>
+                    <th>{% trans "Source Object" %}</th>
                 </tr>
                 <tr>
                     <td>
@@ -529,9 +529,9 @@
         <div class="panel panel-default">
             <table id="sast_sink" class="table-striped table table-condensed table-hover centered">
                 <tr>
-                    <th>Sink Filepath</th>
-                    <th>Sink Line Number</th>
-                    <th>Sink Object</th>
+                    <th>{% trans "Sink Filepath" %}</th>
+                    <th>{% trans "Sink Line Number" %}</th>
+                    <th>{% trans "Sink Object" %}</th>
                 </tr>
                 <tr>
                     <td>
@@ -563,26 +563,26 @@
                 <th>Location</th>
                 {% endif %}
                 {% if finding.line %}
-                <th>Line Number</th>
+                <th>{% trans "Line Number" %}</th>
                 {% endif %}
                 {% if finding.nb_occurences > 1 %}
-                <th>Nb occurences</th>
+                <th>{% trans "Nb occurences" %}</th>
                 {% endif %}
                 {% if finding.component_name %}
-                <th>Component Name</th>
+                <th>{% trans "Component Name" %}</th>
                 {% endif %}
                 {% if finding.component_version %}
-                <th>Component Version</th>
+                <th>{% trans "Component Version" %}</th>
                 {% endif %}
                 {% if finding.fix_available %}
-                <th>Fix Available</th>
+                <th>{% trans "Fix Available" %}</th>
                 {% endif %}
                 {% if finding.fix_version %}
-                <th>Fixed Version</th>
+                <th>{% trans "Fixed Version" %}</th>
                 {% endif %}
                 {% if finding.has_jira_configured or finding.jira_issue %}
                 <th>JIRA</th>
-                <th>JIRA Change</th>
+                <th>{% trans "JIRA Change" %}</th>
                 {% endif %}
                 {% if finding.github_conf_new or finding.github_issue %}
                 <th>GitHub</th>
@@ -714,7 +714,7 @@
         <div class="panel panel-default">
             <table id="error_notes" class="table-striped table table-condensed table-hover">
                 <tr>
-                    <th>Injected Parameter(s)</th>
+                    <th>{% trans "Injected Parameter(s)" %}</th>
                     {% if finding.payload %}
                     <th>Payload</th>
                     {% endif %}
@@ -900,7 +900,7 @@
             <div class="btn-group me-2" role="group" aria-label="{% trans 'Second group' %}">
                 <button class="btn btn-sm btn-primary dropdown-toggle" type="button" id="dropdownMenu2"
                         data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" aria-label="{% trans 'Bulk Edit' %}">
-                    Bulk Edit
+                    {% trans "Bulk Edit" %}
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenu1" id="bulk_edit">
@@ -915,11 +915,11 @@
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_false_p_location" name="bulk_status" type="radio" value="FalsePositive"/>
-                                    <span>False Positive</span>
+                                    <span>{% trans "False Positive" %}</span>
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_out_of_scope_location" name="bulk_status" type="radio" value="OutOfScope"/>
-                                    <span>Out of scope</span>
+                                    <span>{% trans "Out of scope" %}</span>
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_mitigated_location" name="bulk_status" type="radio" value="Mitigated"/>
@@ -927,7 +927,7 @@
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_risk_accepted_location" name="bulk_status" type="radio" value="RiskAccepted"/>
-                                    <span>Risk Accepted</span>
+                                    <span>{% trans "Risk Accepted" %}</span>
                                 </label>
                             {% else %}
                                 {% comment %} TODO: Delete this after the move to Locations {% endcomment %}
@@ -937,11 +937,11 @@
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_false_p" label="false_positive" name="false_positive" type="checkbox"/>
-                                    <span>False Positive</span>
+                                    <span>{% trans "False Positive" %}</span>
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_out_of_scope" label="out_of_scope" name="out_of_scope" type="checkbox"/>
-                                    <span>Out of scope</span>
+                                    <span>{% trans "Out of scope" %}</span>
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_mitigated" label="mitigated" name="mitigated" type="checkbox"/>
@@ -949,7 +949,7 @@
                                 </label>
                                 <label style="font-size: 80%; font-weight: normal; display: block">
                                     <input id="id_bulk_risk_accepted" label="risk_accepted" name="risk_accepted" type="checkbox"/>
-                                    <span>Risk Accepted</span>
+                                    <span>{% trans "Risk Accepted" %}</span>
                                 </label>
                             {% endif %}
                             <br/>
@@ -1071,7 +1071,7 @@
 
         <div class="panel panel-default" id="steps">
             <div class="panel-heading">
-                <h4><i class="fa-solid fa-list-ol dd-card-icon" aria-hidden="true"></i>Steps To Reproduce <span class="pull-right"><a data-toggle="collapse" href="#vuln_reproduce"><i
+                <h4><i class="fa-solid fa-list-ol dd-card-icon" aria-hidden="true"></i>{% trans "Steps To Reproduce" %} <span class="pull-right"><a data-toggle="collapse" href="#vuln_reproduce"><i
                         class="fa-solid fa-chevron-{% if finding.steps_to_reproduce %}up{%else%}down{%endif%}"></i></a></span></h4>
             </div>
             <div id="vuln_reproduce" class="panel-body collapse {% if finding.steps_to_reproduce %}in{%endif%}">
@@ -1081,7 +1081,7 @@
 
         <div class="panel panel-default">
             <div class="panel-heading">
-                <h4><i class="fa-solid fa-gauge-high dd-card-icon" aria-hidden="true"></i>Severity Justification <span class="pull-right"><a data-toggle="collapse" href="#sev_just"><i
+                <h4><i class="fa-solid fa-gauge-high dd-card-icon" aria-hidden="true"></i>{% trans "Severity Justification" %} <span class="pull-right"><a data-toggle="collapse" href="#sev_just"><i
                         class="fa-solid fa-chevron-{% if finding.severity_justification %}up{%else%}down{%endif%}"></i></a></span></h4>
             </div>
             <div id="sev_just" class="panel-body collapse {% if finding.severity_justification %}in{%endif%}">
@@ -1109,7 +1109,7 @@
     </div>
 
     <div class="protip">
-       <i class="fa-solid fa-lightbulb"></i> <strong>ProTip!</strong> Type <kbd>e</kbd> to edit any finding, <kbd>p</kbd> and <kbd>n</kbd> to navigate to the previous or next finding, <kbd>v</kbd> to verify, and <kbd>c</kbd> to close the finding.
+       <i class="fa-solid fa-lightbulb"></i> <strong>ProTip!</strong> Type <kbd>e</kbd> {% trans "to edit any finding," %} <kbd>p</kbd> and <kbd>n</kbd> {% trans "to navigate to the previous or next finding," %} <kbd>v</kbd> {% trans "to verify, and" %} <kbd>c</kbd> {% trans "to close the finding." %}
     </div>
 </div>
 {% endblock %}

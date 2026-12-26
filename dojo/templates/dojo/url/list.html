@@ -34,7 +34,7 @@
                                     aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{% url 'add_endpoint_to_product' product_tab.product.id %}">
-                                            <i class="fa-solid fa-plus"></i> New Endpoint
+                                            <i class="fa-solid fa-plus"></i> {% trans "New Endpoint" %}
                                         </a>
                                     </li>
                                 </ul>
@@ -56,7 +56,7 @@
                             <button class="btn btn-sm btn-primary"
                                     type="submit"
                                     id="remedy_endpoint"
-                                    title="{% trans 'Mitigate Endpoints' %}">Bulk Mitigate</button>
+                                    title="{% trans 'Mitigate Endpoints' %}">{% trans "Bulk Mitigate" %}</button>
                         {% endif %}
                         {% if not product_tab or product_tab and product_tab.product|has_object_permission:"delete" %}
                             <button type="button"
@@ -97,9 +97,9 @@
                             {% else %}
                                 <th>Endpoint</th>
                             {% endif %}
-                            {% if not product_tab %}<th class="text-center" nowrap="nowrap">Active (Total) Products</th>{% endif %}
+                            {% if not product_tab %}<th class="text-center" nowrap="nowrap">{% trans "Active (Total) Products" %}</th>{% endif %}
                             <th class="text-center" nowrap="nowrap">{% dojo_sort request 'Active (Total) Findings' 'active_findings' field='ordering' %}</th>
-                            <th class="text-center" nowrap="nowrap">Overall Status</th>
+                            <th class="text-center" nowrap="nowrap">{% trans "Overall Status" %}</th>
                         </tr>
                         {% for location in locations %}
                             <tr>
@@ -159,11 +159,11 @@
             {% else %}
                 {% if host_view %}
                     <div id="no_hosts">
-                        <p class="text-center">No hosts found.</p>
+                        <p class="text-center">{% trans "No hosts found." %}</p>
                     </div>
                 {% else %}
                     <div id="no_endpoints">
-                        <p class="text-center">No endpoints found.</p>
+                        <p class="text-center">{% trans "No endpoints found." %}</p>
                     </div>
                 {% endif %}
             {% endif %}

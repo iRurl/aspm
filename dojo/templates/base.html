@@ -944,11 +944,11 @@
             <!-- Session Timeout Dialog -->
             <dialog id="sessionTimeoutDialog" class="modal" aria-labelledby="sessionTimeoutTitle">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="sessionTimeoutTitle">Session Expiring Soon</h4>
+                    <h4 class="modal-title" id="sessionTimeoutTitle">{% trans "Session Expiring Soon" %}</h4>
                     <button onclick="this.closest('dialog').close()" class="close">&times;</button>
                 </div>
                 <div class="modal-body">
-                    Your session is about to expire due to inactivity.
+                    {% trans "Your session is about to expire due to inactivity." %}
                 </div>
                 <div class="modal-footer">
                     <button onclick="this.closest('dialog').close()" class="btn btn-primary">Close</button>
@@ -967,11 +967,11 @@
                         </p>
                         <p class="mt-2">{% dojo_version %} ({% dojo_current_hash %})</p>
                         <p>
-                            Detailed DefectDojo documentation can be found in our <a href="{% dojo_docs_url %}" class="text-dd-interactive-700 hover:underline">GitHub Pages</a>.
+                            {% trans "Detailed DefectDojo documentation can be found in our" %} <a href="{% dojo_docs_url %}" class="text-dd-interactive-700 hover:underline">{% trans "GitHub Pages" %}</a>.
                         </p>
                         <p>
-                            DefectDojo is licensed under the <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/LICENSE.md" class="text-dd-interactive-700 hover:underline">3-Clause BSD License</a>.
-                            | <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/NOTICE" class="text-dd-interactive-700 hover:underline">Dependencies Notice.</a>
+                            {% trans "DefectDojo is licensed under the" %} <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/LICENSE.md" class="text-dd-interactive-700 hover:underline">{% trans "3-Clause BSD License" %}</a>.
+                            | <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/NOTICE" class="text-dd-interactive-700 hover:underline">{% trans "Dependencies Notice." %}</a>
                         </p>
                         <p>&copy; 2015-{% now "Y" %} DefectDojo, Inc. All rights reserved. DefectDojo is trademark of DefectDojo, Inc.</p>
                     </div>

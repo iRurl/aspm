@@ -3,7 +3,7 @@
 {% load display_tags %}
 {% block content %}
     {{ block.super }}
-    <h3> Add Tests</h3>
+    <h3> {% trans "Add Tests" %}</h3>
 	<p>
 		<a href="https://docs.defectdojo.com/import_data/import_scan_files/os__import_scan_ui/">Documentation</a>
 	</p>
@@ -15,7 +15,7 @@
         <h4> JIRA </h4>
         <hr>
 		<div class="form-group">
-			<label class="col-sm-2 control-label" for="id_jira_issue">JIRA URL
+			<label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
 				<i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this product or engagement">
 				</i>
 			</label>
@@ -41,7 +41,7 @@
 	<p>Upload your third party tool scan results and all the findings
 	    will be imported automatically.</p>
 
-	<p>DefectDojo accepts:</p>
+	<p>{% trans "DefectDojo accepts:" %}</p>
     <ul>
 {% for k, v in scan_types %}  
     <li><b>{{ k }}</b> - {{ v }}</li>

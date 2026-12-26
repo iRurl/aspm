@@ -15,7 +15,7 @@
                 </div>
                 <div style="display: inline-block;">
                     <select data-placeholder="{% trans 'All users' %}" multiple id="lead" name="lead" class="chosen-select">
-                        <option value="0">All users</option>
+                        <option value="0">{% trans "All users" %}</option>
                         <option value="-1">Unassigned</option>
                         {% for u in users %}
                             <option value="{{ u.id }}">{{ u.username }}</option>

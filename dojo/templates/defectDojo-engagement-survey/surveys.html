@@ -9,7 +9,7 @@
             <th>Assignee</th>
             <th>Responder</th>
             <th>Status</th>
-            <th>Completion Date</th>
+            <th>{% trans "Completion Date" %}</th>
         </tr>
         </thead>
         {% for survey in surveys %}
@@ -22,41 +22,41 @@
                                 {% if not survey.completed %}
                                 <li role="presentation">
                                     <a class="" href="/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}/answer">
-                                    <i class="fa-solid fa-pen-to-square"></i> Answer Questionnaire</a>
+                                    <i class="fa-solid fa-pen-to-square"></i> {% trans "Answer Questionnaire" %}</a>
                                 </li>
                                 {% else %}
                                 <li role="presentation">
                                     <a class="" href="/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}">
-                                        <i class="fa-solid fa-rectangle-list"></i> View Responses</a>
+                                        <i class="fa-solid fa-rectangle-list"></i> {% trans "View Responses" %}</a>
                                 </li>
                                 <li role="presentation">
                                     <a class="" href="/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}/answer">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit Responses</a>
+                                    <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Responses" %}</a>
                                 </li>
                                 {% endif %}
                                 {% if survey.engagement|has_object_permission:"edit" %}
                                 <li role="presentation"
                                     ><a class="" href="/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}/assign">
-                                        <i class="fa-solid fa-plus"></i> Assign User</a>
+                                        <i class="fa-solid fa-plus"></i> {% trans "Assign User" %}</a>
                                 </li>
                                 {% endif %}
                                 {% if survey.engagement|has_object_permission:"edit" %}
                                 <li role="presentation">
                                     <a class="" href="/empty_questionnaire/{{ survey.id }}/existing_engagement">
-                                        <i class="fa-solid fa-link"></i> Link to a Different Engagement
+                                        <i class="fa-solid fa-link"></i> {% trans "Link to a Different Engagement" %}
                                     </a>
                                 </li>
                                 {% endif %}
                                 <li>
                                     <a class="" href="#"
                                     onclick="openShareModal('/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}/answer'); return false;">
-                                    <i class="fa-solid fa-share"></i> Share Questionnaire</a>
+                                    <i class="fa-solid fa-share"></i> {% trans "Share Questionnaire" %}</a>
                                 </li>
                                 {% if survey.engagement|has_object_permission:"edit" %}
                                 <li class="divider"></li>
                                 <li role="presentation">
                                     <a class="text-danger" href="/engagement/{{ survey.engagement.id }}/questionnaire/{{ survey.id }}/delete">
-                                    <i class="fa-solid fa-trash"></i> Delete Questionnaire</a>
+                                    <i class="fa-solid fa-trash"></i> {% trans "Delete Questionnaire" %}</a>
                                 </li>
                                 {% endif %}
                             </ul>
@@ -91,6 +91,6 @@
     </table>
 {% else %}
     <div class="panel-body">
-        <p>No Questionnaires found.</p>
+        <p>{% trans "No Questionnaires found." %}</p>
     </div>
 {% endif %}

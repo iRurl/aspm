@@ -1,129 +1,127 @@
-We greatly appreciate all of our
-[contributors](https://github.com/DefectDojo/django-DefectDojo/graphs/contributors).
+我们非常感谢所有
+[贡献者](https://github.com/DefectDojo/django-DefectDojo/graphs/contributors)。
 
-We would also like to highlight the contributions from Michael Dong and Fatimah
-Zohra who contributed to DefectDojo before it was open source.
+我们还要特别感谢 Michael Dong 和 Fatimah
+Zohra，他们在 DefectDojo 开源之前就为其做出了贡献。
 
-# Submitting an Issue
+# 提交问题
 
-## For Bugs
+## 报告缺陷
 
-Before submitting, please ensure that you are using the latests code by performing a `git pull`.
+提交之前，请先执行 `git pull`，确保你使用的是最新代码。
 
-Please include your operating system name, your operating system version number (16.04, 18.6, etc), and the dojo install type you are using (setup.bash, docker, k8s, etc).
+请附上你的操作系统名称、操作系统版本号（如 16.04、18.6 等），以及你所使用的 DefectDojo 安装方式（setup.bash、docker、k8s 等）。
 
-Bugs that do not have this information will be closed.
+缺少上述信息的缺陷报告将被关闭。
 
-# Contributing to DefectDojo
+# 为 DefectDojo 做贡献
 
-Here are a few things to keep in mind when making changes to DefectDojo.
+修改 DefectDojo 时，请留意以下几点。
 
-## Submission Pre-Approval
+## 提交前预先审批
 
-We don't want to waste your time, so if you're unsure whether your hypothetical enhancement meets the criteria for approval, please file an issue to get pre-approval before beginning work on a PR. If approved, we will add the
-`enhancement-approved` label to your issue and you can begin building it out.
+我们不想浪费你的时间，因此如果你不确定拟议的改进是否符合批准标准，请在开始编写 PR 之前先提交一个 issue 以获得预先批准。如获批准，我们会为你的 issue 添加
+`enhancement-approved` 标签，然后你就可以开始实现了。
 
-Below are some representative examples of what we will and won't support going forward. If you have suggestions or other
-feedback, please let us know in the `#02-help` channel in the [DefectDojo Community Slack](https://defectdojocommunity.slack.com/join/shared_invite/zt-3l9028wlf-ezDB29D_MIh9ShXdesCHZA#/shared-invite/email).
+以下是我们今后会支持和不会支持的一些代表性示例。如果你有建议或其他反馈，欢迎在 [DefectDojo 社区 Slack](https://defectdojocommunity.slack.com/join/shared_invite/zt-3l9028wlf-ezDB29D_MIh9ShXdesCHZA#/shared-invite/email) 的 `#02-help` 频道中告诉我们。
 
-**Acceptable examples:**
+**可接受的示例：**
 
-* New parser for a currently unsupported tool
-* Bug fix for an existing parser or other core feature
-* Resolving a security vulnerability
-* Adding or improving tests
+* 为当前尚不支持的工具新增解析器
+* 修复现有解析器或其他核心功能的缺陷
+* 解决安全漏洞
+* 添加或改进测试
 
-**Examples where pre-approval is recommended:**
+**建议先获得预先审批的示例：**
 
-* A new text field to enhance the data that can be collected about a Finding
-* Better filtering/sorting capabilities
-* Minor changes that make the existing UI more intuitive
+* 为补充发现项可采集的数据而新增文本字段
+* 改进筛选/排序能力
+* 让现有界面更直观的细微改动
 
-**Examples that will not be approved:**
+**不会获批的示例：**
 
-* API routes to support a new 3rd party integration
-* A new model to support a new Finding field or other functionality
-* A new page in the UI to collect additional metadata
+* 为支持新的第三方集成而新增 API 路由
+* 为支持新的发现项字段或其他功能而新增模型
+* 在界面中新增用于收集额外元数据的页面
 
-## Writing a New Parser
+## 编写新解析器
 
-Please see [the parser guide](https://docs.defectdojo.com/get_started/contributing/how-to-write-a-parser/) for guidance on how to write a parser.
+关于如何编写解析器，请参阅[解析器指南](https://docs.defectdojo.com/get_started/contributing/how-to-write-a-parser/)。
 
-## Modifying DefectDojo and Testing
+## 修改 DefectDojo 与测试
 
-Please use [these test scripts](../tests) to test your changes. These are the scripts we run in our [integration tests](DOCKER.md#run-the-tests-with-docker).
+请使用[这些测试脚本](../tests)来测试你的改动。这些脚本也是我们在[集成测试](DOCKER.md#run-the-tests-with-docker)中运行的脚本。
 
-For changes that require additional settings, you can now use local_settings.py file. See the logging section below for more information.
+对于需要额外设置的改动，现在可以使用 local_settings.py 文件。更多信息请参阅下方的日志章节。
 
-## Updating Performance Test Query Counts
+## 更新性能测试的查询次数
 
-The importer performance tests in `unittests/test_importers_performance.py` assert on expected database query and async task counts. If your changes affect import behavior (e.g., adding queries or changing celery task usage), these counts may need to be updated.
+`unittests/test_importers_performance.py` 中的导入器性能测试会断言预期的数据库查询次数和异步任务次数。如果你的改动影响了导入行为（例如增加查询或改变 celery 任务的使用方式），可能需要更新这些次数。
 
-Run the update script to refresh expected counts:
+运行更新脚本以刷新预期次数：
 
 ```bash
 python3 scripts/update_performance_test_counts.py
 ```
 
-The script runs both `TestDojoImporterPerformanceSmall` (v2 endpoints) and `TestDojoImporterPerformanceSmallLocations` (v3 locations), captures actual counts, and updates the test file when they differ from expectations.
+该脚本会同时运行 `TestDojoImporterPerformanceSmall`（v2 端点）和 `TestDojoImporterPerformanceSmallLocations`（v3 位置），采集实际次数，并在与预期不符时更新测试文件。
 
-To verify all tests pass after updating:
+更新后验证所有测试是否通过：
 
 ```bash
 python3 scripts/update_performance_test_counts.py --verify
 ```
 
-## Python3 Version
-For compatibility reasons, the code in dev branch should be python3.13 compliant.
+## Python3 版本
+出于兼容性考虑，dev 分支中的代码应符合 python3.13 规范。
 
-## Database migrations
-When changes are made to the database model, a database migration is needed. This migration can be generated using something like
-`docker compose exec uwsgi bash -c "python manage.py makemigrations"`.
-This will result in a new file in the `dojo/db_migrations` folder that can be committed to `git`
-When making downstream database model changes in your fork of Defect Dojo please be aware of the risks of getting out of sync with our upstream migrations.
-It requiers proper knowledge of [Django Migrations](https://docs.djangoproject.com/en/5.0/topics/migrations/) to reconcile the migrations before you can upgrade to a newer version of Defect Dojo.
+## 数据库迁移
+当数据库模型发生变更时，需要执行数据库迁移。可以使用类似
+`docker compose exec uwsgi bash -c "python manage.py makemigrations"` 的命令生成迁移。
+这会在 `dojo/db_migrations` 文件夹中生成一个新文件，可提交至 `git`
+如果你在 Defect Dojo 的 fork 中进行下游数据库模型变更，请注意与上游迁移不同步的风险。
+在升级到较新版本的 Defect Dojo 之前，需要具备 [Django Migrations](https://docs.djangoproject.com/en/5.0/topics/migrations/) 的相关知识来协调这些迁移。
 
-### Linear Migration History
+### 线性迁移历史
 
-DefectDojo uses [django-linear-migrations](https://github.com/adamchainz/django-linear-migrations) to maintain a linear migration history and avoid merge migration conflicts.
+DefectDojo 使用 [django-linear-migrations](https://github.com/adamchainz/django-linear-migrations) 来维护线性的迁移历史，避免合并迁移冲突。
 
-**What this means for you:**
-- When you run `makemigrations`, a `max_migration.txt` file is automatically updated in `dojo/db_migrations/`
-- This file tracks the latest migration and must be committed along with your migration file
-- If you're working on a feature branch and migrations are added to `dev` branch, you may encounter a merge conflict in `max_migration.txt`
+**这对你的影响：**
+- 运行 `makemigrations` 时，`dojo/db_migrations/` 中的 `max_migration.txt` 文件会自动更新
+- 该文件记录最新的迁移，必须与你的迁移文件一并提交
+- 如果你在特性分支上工作，而 `dev` 分支新增了迁移，可能会遇到 `max_migration.txt` 的合并冲突
 
-**Resolving migration conflicts:**
+**解决迁移冲突：**
 
-If you encounter a conflict in `dojo/db_migrations/max_migration.txt` during a rebase or merge, rename the migrations and update max_migrations.txt to contain the name of the latest migration of your branch. You can also try to use the `python manage.py rebase_migration dojo` inside the `uwsgi` container, but that requires some hassling with selective container startup and branch switching.
+如果在 rebase 或合并过程中遇到 `dojo/db_migrations/max_migration.txt` 冲突，请重命名迁移文件，并更新 max_migrations.txt 使其包含你分支中最新迁移的名称。也可以尝试在 `uwsgi` 容器内运行 `python manage.py rebase_migration dojo`，但这需要费些周折地选择性启动容器并切换分支。
 
-## Submitting Pull Requests
+## 提交 Pull Request
 
-The following are things to consider before submitting a pull request to
-DefectDojo.
+在向 DefectDojo 提交拉取请求之前，请考虑以下事项。
 
-0. Base your PR against the `dev` branch, unless discussed otherwise with the maintainers
+0. 除非与维护者另有商定，否则 PR 应基于 `dev` 分支
 
-0. Make sure that the install is working properly.
+0. 确保安装能够正常运行。
 
-0. All tests found in [these test scripts](../tests) should be passing.
+0. [这些测试脚本](../tests)中的所有测试都应通过。
 
-0. All submitted code should conform to [__PEP8 standards__][pep8].
+0. 所有提交的代码应符合 [__PEP8 规范__][pep8]。
 
-0. See [flake8 built-in commit hooks] on how to easily check for for pep8 with flake8 before comitting.
+0. 关于如何在提交前用 flake8 轻松检查 pep8，请参阅 [flake8 built-in commit hooks]。
 
-0. Pull requests should be submitted to the `dev` branch. Bug fixes and features both go there.
+0. Pull request 应提交到 `dev` 分支。缺陷修复和新功能都应提交到该分支。
 
-0. In dev branch, the code should be python 3.13 compliant.
+0. 在 dev 分支中，代码应符合 python 3.13 规范。
 
 [dojo_settings]: /dojo/settings/settings.dist.py "DefectDojo settings file"
 [pep8]: https://www.python.org/dev/peps/pep-0008/ "PEP8"
 [flake8 built-in commit hooks]: https://flake8.pycqa.org/en/latest/user/using-hooks.html#built-in-hook-integration
 
 
-## Code Review Process
+## 代码审查流程
 
-During the review process, one or more reviewers may provide feedback on your changes.
-Requested changes from reviewers should stay within the scope of the PR.
-Please do not resolve comments without any discussion. If you decide not to make a suggested change,
-make sure to leave a brief reply as a response so that everyone
-is on the same page. The reviewer can then resolve the comment if the reasoning is acceptable.
+在审查过程中，一位或多位审查者可能会对你的改动提出反馈。
+审查者要求修改的内容应保持在 PR 的范围内。
+请勿在未经讨论的情况下直接解决评论。如果你决定不采纳某项建议修改，
+请务必简短回复说明原因，以便大家达成一致。如果理由可以被接受，
+审查者便可解决该评论。

@@ -405,7 +405,7 @@
     {% if system_settings.enable_finding_sla %}
     <div class="panel panel-default panel-default-secondary">
     <div class="panel-heading">
-      <h3 class="panel-title"><span class="fa-solid fa-calendar-check fa-fw dd-card-icon" aria-hidden="true"></span>Service Level Agreement</h3>
+      <h3 class="panel-title"><span class="fa-solid fa-calendar-check fa-fw dd-card-icon" aria-hidden="true"></span>{% trans "Service Level Agreement" %}</h3>
     </div><div class="panel-body">
         <p>{{ sla.name }}</p>
         <p>{{ sla.description }}</p>
@@ -419,7 +419,7 @@
               {% if sla.enforce_critical %}
                 {{ sla.critical }} days to remediate
               {% else %}
-                <em class="text-muted">Not Enforced</em>
+                <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
@@ -429,7 +429,7 @@
               {% if sla.enforce_high %}
                 {{ sla.high }} days to remediate
               {% else %}
-                <em class="text-muted">Not Enforced</em>
+                <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
@@ -439,7 +439,7 @@
               {% if sla.enforce_medium %}
                 {{ sla.medium }} days to remediate
               {% else %}
-                <em class="text-muted">Not Enforced</em>
+                <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
@@ -449,7 +449,7 @@
               {% if sla.enforce_low %}
                 {{ sla.low }} days to remediate
               {% else %}
-                <em class="text-muted">Not Enforced</em>
+                <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>

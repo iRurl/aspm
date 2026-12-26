@@ -27,7 +27,7 @@
                                       {% else %}
                                         <a href="{% url 'add_product_endpoint' %}">
                                       {% endif %}
-                                            <i class="fa-solid fa-plus"></i> New Endpoint
+                                            <i class="fa-solid fa-plus"></i> {% trans "New Endpoint" %}
                                         </a>
                                     </li>
                             </ul>
@@ -49,7 +49,7 @@
                         {% csrf_token %}
                         {% if not product_tab or product_tab and product_tab.product|has_object_permission:"edit" %}
 						<button class="btn btn-sm btn-primary" type="submit" id="remedy_endpoint" title="{% trans 'Mitigate Endpoints' %}">
-                Bulk Mitigate
+                {% trans "Bulk Mitigate" %}
             </button>
                         {% endif %}
                         {% if not product_tab or product_tab and product_tab.product|has_object_permission:"delete" %}
@@ -148,9 +148,9 @@
                 </div>
             {% else %}
                 {% if host_view %}
-                  <div id="no_hosts"><p class="text-center">No hosts found.</p></div>
+                  <div id="no_hosts"><p class="text-center">{% trans "No hosts found." %}</p></div>
                 {% else %}
-                  <div id="no_endpoints"><p class="text-center">No endpoints found.</p></div>
+                  <div id="no_endpoints"><p class="text-center">{% trans "No endpoints found." %}</p></div>
                 {% endif %}
             {% endif %}
         </div>

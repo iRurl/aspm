@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.db.models import Exists, OuterRef, Q
+from django.utils.translation import gettext_lazy as _
 from django_filters import (
     BooleanFilter,
     CharFilter,
@@ -114,13 +115,13 @@ class ApiFindingFilter(DojoFilter):
     reviewers = NumberInFilter(method="filter_reviewers")
     sast_source_line = NumberInFilter(field_name="sast_source_line", lookup_expr="in")
     sonarqube_issue = NumberInFilter(field_name="sonarqube_issue", lookup_expr="in")
-    test__test_type = NumberInFilter(field_name="test__test_type", lookup_expr="in", label="Test Type")
+    test__test_type = NumberInFilter(field_name="test__test_type", lookup_expr="in", label=_("Test Type"))
     test__engagement = NumberInFilter(field_name="test__engagement", lookup_expr="in")
     test__engagement__product = NumberInFilter(field_name="test__engagement__product", lookup_expr="in")
     test__engagement__product__prod_type = NumberInFilter(field_name="test__engagement__product__prod_type", lookup_expr="in")
     # Short names for the three filters above. A Finding has no engagement / product / prod_type field, so
     # without these django-filter dropped ?engagement=<id> silently and listed every finding the caller can see.
-    engagement = NumberInFilter(field_name="test__engagement", lookup_expr="in", label="Engagement")
+    engagement = NumberInFilter(field_name="test__engagement", lookup_expr="in", label=_("Engagement"))
     product = NumberInFilter(field_name="test__engagement__product", lookup_expr="in", label=labels.ASSET_LABEL)
     prod_type = NumberInFilter(field_name="test__engagement__product__prod_type", lookup_expr="in", label=labels.ORG_LABEL)
     finding_group = NumberInFilter(method="filter_finding_group")

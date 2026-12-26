@@ -55,18 +55,18 @@
                                 {% if endpoint|has_object_permission:"edit" %}
                                     <li role="presentation">
                                         <a href="{% url 'edit_endpoint' endpoint.id %}">
-                                            <i class="fa-solid fa-pen-to-square"></i> Edit Endpoint
+                                            <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Endpoint" %}
                                         </a>
                                     </li>
                                     <li role="presentation">
                                         <a href="{% url 'add_endpoint_meta_data' endpoint.id %}">
-                                            <i class="fa-solid fa-rectangle-list"></i> Add Metadata
+                                            <i class="fa-solid fa-rectangle-list"></i> {% trans "Add Metadata" %}
                                         </a>
                                     </li>
                                 {% endif %}
                                     <li role="presentation">
                                         <a href="{% url 'action_history' endpoint|content_type endpoint.id %}">
-                                            <i class="fa-solid fa-clock-rotate-left"></i> View History
+                                            <i class="fa-solid fa-clock-rotate-left"></i> {% trans "View History" %}
                                         </a>
                                     </li>
                                     <li role="separator" class="divider"></li>
@@ -79,7 +79,7 @@
                                     <li role="separator" class="divider"></li>
                                     <li role="presentation" class="text-danger">
                                         <a class="text-danger" href="{% url 'delete_endpoint' endpoint.id %}">
-                                            <i class="fa-solid fa-trash"></i> Delete Endpoint
+                                            <i class="fa-solid fa-trash"></i> {% trans "Delete Endpoint" %}
                                         </a>
                                     </li>
                                 {% endif %}
@@ -153,7 +153,7 @@
                                 <i class="fa-solid fa-bug fa-2x"></i>
 
                                 <div class="pull-right inline-block text-end">
-                                    <span>Opened findings count by month</span>
+                                    <span>{% trans "Opened findings count by month" %}</span>
                                 </div>
                             </div>
                         </div>
@@ -195,7 +195,7 @@
                 </table>
             {% else %}
                 <div id="vuln_endpoints" class="panel-body endpoint-panel table-responsive">
-                    No endpoints.
+                    {% trans "No endpoints." %}
                 </div>
             {% endif %}
         {% else %}
@@ -223,7 +223,7 @@
             <div class="col-md-12">
                 <div class="panel panel-default table-responsive">
                     <div class="panel-heading">
-                        <h4><i class="fa-solid fa-circle-info dd-card-icon" aria-hidden="true"></i>Additional Information
+                        <h4><i class="fa-solid fa-circle-info dd-card-icon" aria-hidden="true"></i>{% trans "Additional Information" %}
                             <div class="btn-group pull-right">
                                 <a title="{% trans 'Edit Information' %}" class="btn btn-sm btn-primary"
                                    href="{% url 'edit_endpoint_meta_data' endpoint.id %}">
@@ -253,7 +253,7 @@
 
     <div class="panel panel-default table-responsive">
         <div class="panel-heading">
-            <h4><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>Open Findings</h4>
+            <h4><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>{% trans "Open Findings" %}</h4>
         </div>
     {% if findings %}
     <div class="clearfix pagination-in-panel">
@@ -268,7 +268,7 @@
                     <th class="text-center">EPSS Score / Percentile</th>
                     <th class="text-center">Date</th>
                     <th class="text-center">Age</th>
-                    <th>Found by</th>
+                    <th>{% trans "Found by" %}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -308,7 +308,7 @@
         {% include "dojo/paging_snippet.html" with page=findings page_size=True %}
     </div>
     {% else %}
-        <p class="text-center">No findings found.</p>
+        <p class="text-center">{% trans "No findings found." %}</p>
     {% endif %}
     </div>
 {% endblock %}

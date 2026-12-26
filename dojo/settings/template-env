@@ -52,7 +52,7 @@ DD_WHITENOISE=True
 # DD_OS_MESSAGE_ENABLED=True
 
 # Change the default language set
-# DD_LANG=en-us
+# DD_LANG=zh-hans
 
 # Security team name, used for outgoing emails
 # DD_TEAM_NAME=Security

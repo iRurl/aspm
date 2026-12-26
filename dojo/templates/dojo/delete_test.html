@@ -8,19 +8,19 @@
     </p>
     <div class="danger-zone panel panel-danger">
         <div class="panel-heading">
-            <h3><i class="fa-solid fa-triangle-exclamation dd-card-icon" aria-hidden="true"></i>Danger Zone</h3>
+            <h3><i class="fa-solid fa-triangle-exclamation dd-card-icon" aria-hidden="true"></i>{% trans "Danger Zone" %}</h3>
         </div>
         {% if rels|length > 1 %}
             <ul class="left">{{ rels|unordered_list }}</ul>
         {% else %}
-            <p>No relationships found.</p>
+            <p>{% trans "No relationships found." %}</p>
         {% endif %}
         <form class="" method="post">
             {% csrf_token %}
             {{ form }}
 
             <div class="form-group">
-                <button class="btn btn-danger" type="submit" name="delete_name" value="delete_test">Delete Test</button>
+                <button class="btn btn-danger" type="submit" name="delete_name" value="delete_test">{% trans "Delete Test" %}</button>
             </div>
         </form>
     </div>

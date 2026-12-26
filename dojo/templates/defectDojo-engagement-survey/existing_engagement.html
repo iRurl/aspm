@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     {{ block.super }}
-	<h3>Link Questionnaire to Existing Engagement</h3>
+	<h3>{% trans "Link Questionnaire to Existing Engagement" %}</h3>
     <br />
 	<form class="" method="post">
 		{% csrf_token %}

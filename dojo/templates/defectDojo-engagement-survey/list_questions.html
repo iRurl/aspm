@@ -56,7 +56,7 @@
                         <div class="panel-heading"><i class="fa-solid fa-bolt dd-card-icon" aria-hidden="true"></i>Actions</div>
                         <div class="panel-body centered">
                             <a class="btn btn-sm btn-secondary" href="{% url 'create_question' %}">
-                                Create Question
+                                {% trans "Create Question" %}
                             </a>
                         </div>
                     {% endif %}
@@ -73,7 +73,7 @@
                         {% endfor %}
                         <div class="centered">
                             <input type="submit" class="btn btn-secondary inline top" label="submit" value="Apply"/><br/><br/>
-                            <a href="{% url 'questions' %}"> [Clear Filters] </a>
+                            <a href="{% url 'questions' %}"> {% trans "[Clear Filters]" %} </a>
                         </div>
                     </form>
                 {% endif %}

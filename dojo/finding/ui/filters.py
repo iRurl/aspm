@@ -77,14 +77,14 @@ labels = get_labels()
 
 class FindingFilterHelper(FilterSet):
     title = CharFilter(lookup_expr="icontains")
-    date = DateRangeFilter(field_name="date", label="Date Discovered")
+    date = DateRangeFilter(field_name="date", label=_("Date Discovered"))
     on = DateFilter(field_name="date", lookup_expr="exact", label="Discovered On")
     before = DateFilter(field_name="date", lookup_expr="lt", label="Discovered Before")
     after = DateFilter(field_name="date", lookup_expr="gt", label="Discovered After")
     last_reviewed = DateRangeFilter()
     last_status_update = DateRangeFilter()
     cwe = MultipleChoiceFilter(choices=[])
-    vulnerability_id = CharFilter(method=vulnerability_id_filter, label="Vulnerability Id")
+    vulnerability_id = CharFilter(method=vulnerability_id_filter, label=_("Vulnerability Id"))
     severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES)
     duplicate = ReportBooleanFilter()
     is_mitigated = ReportBooleanFilter()
@@ -100,14 +100,14 @@ class FindingFilterHelper(FilterSet):
     file_path = CharFilter(lookup_expr="icontains")
     param = CharFilter(lookup_expr="icontains")
     payload = CharFilter(lookup_expr="icontains")
-    test__test_type = ModelMultipleChoiceFilter(queryset=Test_Type.objects.all(), label="Test Type")
+    test__test_type = ModelMultipleChoiceFilter(queryset=Test_Type.objects.all(), label=_("Test Type"))
     service = CharFilter(lookup_expr="icontains")
     test__engagement__version = CharFilter(lookup_expr="icontains", label="Engagement Version")
     test__version = CharFilter(lookup_expr="icontains", label="Test Version")
-    risk_acceptance = ReportRiskAcceptanceFilter(label="Risk Accepted")
+    risk_acceptance = ReportRiskAcceptanceFilter(label=_("Risk Accepted"))
     effort_for_fixing = MultipleChoiceFilter(choices=EFFORT_FOR_FIXING_CHOICES)
     test_import_finding_action__test_import = NumberFilter(widget=HiddenInput())
-    status = FindingStatusFilter(label="Status")
+    status = FindingStatusFilter(label=_("Status"))
     test__engagement__product__lifecycle = MultipleChoiceFilter(
         field_name="test__engagement__product__lifecycle__value",
         choices=lifecycle_value_choices,
@@ -195,7 +195,7 @@ class FindingFilterHelper(FilterSet):
             "the lower bound input empty will filter only on the upper bound -- filtering on "
             '"less than or equal").'
         ))
-    epss_percentile = PercentageFilter(field_name="epss_percentile", label="EPSS percentile")
+    epss_percentile = PercentageFilter(field_name="epss_percentile", label=_("EPSS percentile"))
     epss_percentile_range = PercentageRangeFilter(
         field_name="epss_percentile",
         label="EPSS percentile range",
@@ -362,7 +362,7 @@ class FindingFilterWithoutObjectLookups(FindingFilterHelper, FindingTagStringFil
     test__engagement__name = CharFilter(
         field_name="test__engagement__name",
         lookup_expr="iexact",
-        label="Engagement Name",
+        label=_("Engagement Name"),
         help_text="Search for Engagement names that are an exact match")
     test__engagement__name_contains = CharFilter(
         field_name="test__engagement__name",
@@ -383,7 +383,7 @@ class FindingFilterWithoutObjectLookups(FindingFilterHelper, FindingTagStringFil
     finding_group__name = CharFilter(
         field_name="finding_group__name",
         lookup_expr="iexact",
-        label="Finding Group Name",
+        label=_("Finding Group Name"),
         help_text="Search for Finding Group names that are an exact match")
     finding_group__name_contains = CharFilter(
         field_name="finding_group__name",
@@ -458,10 +458,10 @@ class FindingFilter(FindingFilterHelper, FindingTagFilter):
         label=labels.ASSET_FILTERS_LABEL)
     test__engagement = ModelMultipleChoiceFilter(
         queryset=Engagement.objects.none(),
-        label="Engagement")
+        label=_("Engagement"))
     test = ModelMultipleChoiceFilter(
         queryset=Test.objects.none(),
-        label="Test")
+        label=_("Test"))
 
     finding_group = ModelMultipleChoiceFilter(
         queryset=Finding_Group.objects.none(),
@@ -560,7 +560,7 @@ class FindingFilter(FindingFilterHelper, FindingTagFilter):
 
 
 class FindingGroupsFilter(FilterSet):
-    name = CharFilter(lookup_expr="icontains", label="Name")
+    name = CharFilter(lookup_expr="icontains", label=_("Name"))
     severity = ChoiceFilter(
         choices=[
             ("Low", "Low"),
@@ -570,7 +570,7 @@ class FindingGroupsFilter(FilterSet):
         ],
         label="Min Severity",
     )
-    engagement = ModelMultipleChoiceFilter(queryset=Engagement.objects.none(), label="Engagement")
+    engagement = ModelMultipleChoiceFilter(queryset=Engagement.objects.none(), label=_("Engagement"))
     product = ModelMultipleChoiceFilter(queryset=Product.objects.none(), label=labels.ASSET_LABEL)
 
     class Meta:
@@ -600,7 +600,7 @@ class AcceptedFindingFilter(FindingFilter):
             label="Risk Acceptance Owner")
     risk_acceptance = ModelMultipleChoiceFilter(
         queryset=Risk_Acceptance.objects.none(),
-        label="Accepted By")
+        label=_("Accepted By"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -634,7 +634,7 @@ class AcceptedFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookup
 
 class SimilarFindingHelper(FilterSet):
     hash_code = MultipleChoiceFilter()
-    vulnerability_ids = CharFilter(method=custom_vulnerability_id_filter, label="Vulnerability Ids")
+    vulnerability_ids = CharFilter(method=custom_vulnerability_id_filter, label=_("Vulnerability Ids"))
 
     def update_data(self, data: dict, *args: list, **kwargs: dict):
         # if filterset is bound, use initial values as defaults
@@ -775,10 +775,10 @@ class TemplateFindingFilter(DojoFilter):
 
 
 class MetricsFindingFilter(FindingFilter):
-    start_date = DateFilter(field_name="date", label="Start Date", lookup_expr=("gt"))
-    end_date = DateFilter(field_name="date", label="End Date", lookup_expr=("lt"))
+    start_date = DateFilter(field_name="date", label=_("Start Date"), lookup_expr=("gt"))
+    end_date = DateFilter(field_name="date", label=_("End Date"), lookup_expr=("lt"))
     date = MetricsDateRangeFilter()
-    vulnerability_id = CharFilter(method=vulnerability_id_filter, label="Vulnerability Id")
+    vulnerability_id = CharFilter(method=vulnerability_id_filter, label=_("Vulnerability Id"))
 
     not_tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
@@ -805,10 +805,10 @@ class MetricsFindingFilter(FindingFilter):
 
 
 class MetricsFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookups):
-    start_date = DateFilter(field_name="date", label="Start Date", lookup_expr=("gt"))
-    end_date = DateFilter(field_name="date", label="End Date", lookup_expr=("lt"))
+    start_date = DateFilter(field_name="date", label=_("Start Date"), lookup_expr=("gt"))
+    end_date = DateFilter(field_name="date", label=_("End Date"), lookup_expr=("lt"))
     date = MetricsDateRangeFilter()
-    vulnerability_id = CharFilter(method=vulnerability_id_filter, label="Vulnerability Id")
+    vulnerability_id = CharFilter(method=vulnerability_id_filter, label=_("Vulnerability Id"))
 
     not_tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
@@ -835,16 +835,16 @@ class MetricsFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookups
 
 
 class ReportFindingFilterHelper(FilterSet):
-    title = CharFilter(lookup_expr="icontains", label="Name")
-    date = DateFromToRangeFilter(field_name="date", label="Date Discovered")
+    title = CharFilter(lookup_expr="icontains", label=_("Name"))
+    date = DateFromToRangeFilter(field_name="date", label=_("Date Discovered"))
     date_recent = DateRangeFilter(field_name="date", label="Relative Date")
     severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES)
     active = ReportBooleanFilter()
     is_mitigated = ReportBooleanFilter()
     mitigated = DateRangeFilter(label="Mitigated Date")
     verified = ReportBooleanFilter()
-    false_p = ReportBooleanFilter(label="False Positive")
-    risk_acceptance = ReportRiskAcceptanceFilter(label="Risk Accepted")
+    false_p = ReportBooleanFilter(label=_("False Positive"))
+    risk_acceptance = ReportRiskAcceptanceFilter(label=_("Risk Accepted"))
     duplicate = ReportBooleanFilter()
     out_of_scope = ReportBooleanFilter()
     outside_of_sla = FindingSLAFilter(label="Outside of SLA")
@@ -904,8 +904,8 @@ class ReportFindingFilter(ReportFindingFilterHelper, FindingTagFilter):
         queryset=Product_Type.objects.none(),
         label=labels.ORG_FILTERS_LABEL)
     test__engagement__product__lifecycle = MultipleChoiceFilter(field_name="test__engagement__product__lifecycle__value", choices=lifecycle_value_choices, label=labels.ASSET_LIFECYCLE_LABEL)
-    test__engagement = ModelMultipleChoiceFilter(queryset=Engagement.objects.none(), label="Engagement")
-    test = ModelChoiceFilter(queryset=Test.objects.none(), label="Test")
+    test__engagement = ModelMultipleChoiceFilter(queryset=Engagement.objects.none(), label=_("Engagement"))
+    test = ModelChoiceFilter(queryset=Test.objects.none(), label=_("Test"))
     duplicate_finding = ModelChoiceFilter(queryset=Finding.objects.filter(original_finding__isnull=False).distinct())
 
     def __init__(self, *args, **kwargs):
@@ -1037,7 +1037,7 @@ class ReportFindingFilterWithoutObjectLookups(ReportFindingFilterHelper, Finding
     test__engagement__name = CharFilter(
         field_name="test__engagement__name",
         lookup_expr="iexact",
-        label="Engagement Name",
+        label=_("Engagement Name"),
         help_text="Search for Engagement names that are an exact match")
     test__engagement__name_contains = CharFilter(
         field_name="test__engagement__name",

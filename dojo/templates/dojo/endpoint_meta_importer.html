@@ -3,7 +3,7 @@
 
 {% block content %}
     {{ block.super }}
-    <h3> Endpoint Meta Importer </h3>
+    <h3> {% trans "Endpoint Meta Importer" %} </h3>
     <br/>
     <form class="" action="" enctype="multipart/form-data" method="post">
         {% csrf_token %}
@@ -15,11 +15,11 @@
         </div>
     </form>
     <div class="well">
-        <p>Endpoint Meta Importer is a very simple CSV mapping that can apply meta data to Endpoints in the form of column:row to tags and DojoMeta</p>
-        <p>Allowable meta is totally arbitray such that any column:row pair will be added to endpoints associated to the product </p>
+        <p>{% trans "Endpoint Meta Importer is a very simple CSV mapping that can apply meta data to Endpoints in the form of column:row to tags and DojoMeta" %}</p>
+        <p>{% trans "Allowable meta is totally arbitray such that any column:row pair will be added to endpoints associated to the product" %} </p>
         <p><strong>Note:</strong> The field "hostname" is required as it is used to query/create endpoints.</p>
         
-        <p>Here is an example:</p>
+        <p>{% trans "Here is an example:" %}</p>
         <div class="well">
             <strong>
                 <p><u>hostname, team, public_facing</u></p>        

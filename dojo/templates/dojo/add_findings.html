@@ -10,7 +10,7 @@
 {% block content %}
     {{ block.super }}
     <div>
-        <h3> Add Findings to a Test</h3>
+        <h3> {% trans "Add Findings to a Test" %}</h3>
     </div>
     <div>
         {% if temp %}
@@ -21,7 +21,7 @@
                     <h4> JIRA </h4>
                     <h4>
                     <div class="form-group">
-                        <label class="col-sm-2 control-label" for="id_jira_issue">JIRA URL
+                        <label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
                             <i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this findings product or engagement">
                             </i>
                         </label>
@@ -54,7 +54,7 @@
                     <h4> JIRA </h4>
                     <hr>
                     <div class="form-group">
-                        <label class="col-sm-2 control-label" for="id_jira_issue">JIRA URL
+                        <label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
                             <i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this findings product or engagement">
                             </i>
                         </label>

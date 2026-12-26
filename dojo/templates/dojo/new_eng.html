@@ -13,16 +13,16 @@
         {% include "dojo/form_fields.html" with form=form %}
 
         {%  if jira_project_form %}
-            <h4> JIRA Project</h4>
+            <h4> {% trans "JIRA Project" %}</h4>
             <hr>
             {% include "dojo/form_fields.html" with form=jira_project_form %}
         {% endif %}
 
         {%  if jira_epic_form %}
-                <h4> JIRA Epic</h4>
+                <h4> {% trans "JIRA Epic" %}</h4>
                 <hr>
                 <div class="form-group">
-                    <label class="col-sm-2 control-label" for="id_jira_issue">JIRA URL
+                    <label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
                         <i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this engagement product or engagement">
                         </i>
                     </label>

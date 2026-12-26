@@ -1,7 +1,7 @@
 {% extends "base.html"%}
 {% block content %}
     {{ block.super }}
-     <h3> Add an SLA Configuration </h3>
+     <h3> {% trans "Add an SLA Configuration" %} </h3>
     <form class="" action="{% url 'new_sla_config' %}" method="post">{% csrf_token %}
      {% include "dojo/form_fields.html" with form=form %}
         <div class="form-group">

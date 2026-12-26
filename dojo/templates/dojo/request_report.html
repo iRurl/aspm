@@ -43,7 +43,7 @@
                         To generate a report of all mitigated findings select: Active: Either, Verified: Either,
                         Mitigated: Yes
                     </div>
-                    <div class="dojo-report-heading">Report Options</div>
+                    <div class="dojo-report-heading">{% trans "Report Options" %}</div>
                     <div class="filter-set">
                         {% include "dojo/filter_snippet.html" with form=report_form submit='report' %}
                     </div>
@@ -57,7 +57,7 @@
             {% if findings %}
                 <div class="well">
                     <p>
-                        The findings listed below will be included in the report. Use the filters above to fine tune the results.
+                        {% trans "The findings listed below will be included in the report. Use the filters above to fine tune the results." %}
                     </p>
                 </div>
                 <div class="clearfix">
@@ -105,7 +105,7 @@
                     {% include "dojo/paging_snippet.html" with page=paged_findings %}
                 </div>
             {% else %}
-                <p class="text-center">No findings found.</p>
+                <p class="text-center">{% trans "No findings found." %}</p>
             {% endif %}
         </div>
     </div>

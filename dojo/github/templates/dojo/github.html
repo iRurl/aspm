@@ -8,8 +8,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-code-branch dd-card-icon" aria-hidden="true"></i>GitHub Configuration List
-                        <div class="dropdown pull-right">
+                        <i class="fa-solid fa-code-branch dd-card-icon" aria-hidden="true"></i>{% trans "GitHub Configuration List" %}<div class="dropdown pull-right">
                             {% if "dojo.add_github_conf"|has_configuration_permission:request %}
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
                                     data-toggle="dropdown" aria-expanded="true" aria-label="GitHub configuration options">
@@ -20,8 +19,7 @@
                                 aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{% url 'add_github' %}">
-                                            <i class="fa-solid fa-plus"></i> Add GitHub Configuration
-                                        </a>
+                                            <i class="fa-solid fa-plus"></i>{% trans "Add GitHub Configuration" %}</a>
                                     </li>
                             </ul>
                             {% endif %}
@@ -67,7 +65,7 @@
                     {% include "dojo/paging_snippet.html" with page=confs page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No GitHub configurations found.</p>
+                <p class="text-center">{% trans "No GitHub configurations found." %}</p>
             {% endif %}
         </div>
     </div>

@@ -31,7 +31,7 @@
 
                                 <li role="presentation">
                                     <a href="{% url 'product_findings_report' %}" role="menuitem">
-                                        <i class="fa-solid fa-file-lines"></i> Findings Report
+                                        <i class="fa-solid fa-file-lines"></i> {% trans "Findings Report" %}
                                     </a>
                                 </li>
                             </ul>
@@ -92,36 +92,36 @@
                                           </li>
                                         {% endif %}
                                           <li role="separator" class="divider"></li>
-                                          <li><a href="{% url 'view_engagements' prod.id %}"><i class="fa-solid fa-calendar-days"></i> View Engagements</a></li>
+                                          <li><a href="{% url 'view_engagements' prod.id %}"><i class="fa-solid fa-calendar-days"></i> {% trans "View Engagements" %}</a></li>
                                         {% if prod|has_object_permission:"add" %}
-                                          <li><a href="{% url 'new_eng_for_prod' prod.id %}"><i class="fa-solid fa-plus"></i> Add New Engagement</a></li>
+                                          <li><a href="{% url 'new_eng_for_prod' prod.id %}"><i class="fa-solid fa-plus"></i> {% trans "Add New Engagement" %}</a></li>
                                         {% endif %}
                                           <li role="separator" class="divider"></li>
-                                          <li><a href="{% url 'product_open_findings' prod.id %}"><i class="fa-solid fa-rectangle-list"></i> View Open Findings</a></li>
-                                          <li><a href="{% url 'product_open_findings' prod.id %}?severity=Critical"><i class="fa-solid fa-triangle-exclamation"></i> View Critical Findings</a></li>
-                                          <li><a href="{% url 'product_open_findings' prod.id %}?date=2"><i class="fa-solid fa-calendar-days"></i> View Last 7 Days Findings</a></li>
+                                          <li><a href="{% url 'product_open_findings' prod.id %}"><i class="fa-solid fa-rectangle-list"></i> {% trans "View Open Findings" %}</a></li>
+                                          <li><a href="{% url 'product_open_findings' prod.id %}?severity=Critical"><i class="fa-solid fa-triangle-exclamation"></i> {% trans "View Critical Findings" %}</a></li>
+                                          <li><a href="{% url 'product_open_findings' prod.id %}?date=2"><i class="fa-solid fa-calendar-days"></i> {% trans "View Last 7 Days Findings" %}</a></li>
                                         {% if prod|has_object_permission:"add" %}
-                                          <li><a href="{% url 'ad_hoc_finding' prod.id %}"><i class="fa-solid fa-plus"></i> Add New Finding</a></li>
+                                          <li><a href="{% url 'ad_hoc_finding' prod.id %}"><i class="fa-solid fa-plus"></i> {% trans "Add New Finding" %}</a></li>
                                         {% endif %}
                                           <li role="separator" class="divider"></li>
-                                          <li><a href="{% url 'endpoint' %}?product={{ prod.id }}"><i class="fa-solid fa-rectangle-list"></i> View Locations</a></li>
-                                          <li><a href="{% url 'endpoint_host' %}?product={{ prod.id }}"><i class="fa-solid fa-rectangle-list"></i> View Hosts</a></li>
-                                          <li><a href="{% url 'vulnerable_endpoints' %}?product={{ prod.id }}"><i class="fa-solid fa-sitemap"></i> View Vulnerable Locations</a></li>
-                                          <li><a href="{% url 'vulnerable_endpoint_hosts' %}?product={{ prod.id }}"><i class="fa-solid fa-sitemap"></i> View Vulnerable Hosts</a></li>
-                                          <li><a href="{% url 'product_endpoint_report' prod.id %}"><i class="fa-solid fa-file-lines"></i> Location Report</a></li>
+                                          <li><a href="{% url 'endpoint' %}?product={{ prod.id }}"><i class="fa-solid fa-rectangle-list"></i> {% trans "View Locations" %}</a></li>
+                                          <li><a href="{% url 'endpoint_host' %}?product={{ prod.id }}"><i class="fa-solid fa-rectangle-list"></i> {% trans "View Hosts" %}</a></li>
+                                          <li><a href="{% url 'vulnerable_endpoints' %}?product={{ prod.id }}"><i class="fa-solid fa-sitemap"></i> {% trans "View Vulnerable Locations" %}</a></li>
+                                          <li><a href="{% url 'vulnerable_endpoint_hosts' %}?product={{ prod.id }}"><i class="fa-solid fa-sitemap"></i> {% trans "View Vulnerable Hosts" %}</a></li>
+                                          <li><a href="{% url 'product_endpoint_report' prod.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Location Report" %}</a></li>
                                         {% if prod|has_object_permission:"add" %}
-                                          <li><a href="{% url 'add_endpoint' prod.id %}"><i class="fa-solid fa-plus"></i> Add New Location</a></li>
+                                          <li><a href="{% url 'add_endpoint' prod.id %}"><i class="fa-solid fa-plus"></i> {% trans "Add New Location" %}</a></li>
                                         {% endif %}
                                         {% if prod|has_object_permission:"edit" %}
                                           <li role="separator" class="divider"></li>
                                           <li role="presentation">
                                             <a class="" href="{% url 'add_meta_data' prod.id %}">
-                                                <i class="fa-solid fa-rectangle-list"></i> Add Custom Fields
+                                                <i class="fa-solid fa-rectangle-list"></i> {% trans "Add Custom Fields" %}
                                             </a>
                                           </li>
                                           <li role="presentation">
                                             <a title="{% trans 'Edit Custom Fields' %}" href="{% url 'edit_meta_data' prod.id %}">
-                                              <i class="fa-solid fa-pen-to-square"></i> Edit Custom Fields
+                                              <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Custom Fields" %}
                                             </a>
                                           </li>
                                         {% endif %}
@@ -130,14 +130,14 @@
                                           {% if prod|has_object_permission:"add" %}
                                           <li role="presentation">
                                             <a class="" href="{% url 'new_object' prod.id %}">
-                                              <i class="fa-solid fa-rectangle-list"></i> Add Tracked File
+                                              <i class="fa-solid fa-rectangle-list"></i> {% trans "Add Tracked File" %}
                                             </a>
                                           </li>
                                           {% endif %}
                                           {% if prod|has_object_permission:"view" %}
                                           <li role="presentation">
                                             <a href="{% url 'view_objects' prod.id %}">
-                                              <i class="fa-solid fa-clock-rotate-left"></i> View Tracked Files
+                                              <i class="fa-solid fa-clock-rotate-left"></i> {% trans "View Tracked Files" %}
                                             </a>
                                           </li>
                                           {% endif %}
@@ -163,7 +163,7 @@
                                         <li role="separator" class="divider"></li>
                                         <li role="presentation">
                                           <a href="{% url 'action_history' prod|content_type prod.id %}">
-                                              <i class="fa-solid fa-clock-rotate-left"></i> View History
+                                              <i class="fa-solid fa-clock-rotate-left"></i> {% trans "View History" %}
                                           </a>
                                         </li>
                                         {% if prod|has_object_permission:"delete" %}
@@ -204,7 +204,7 @@
                                     <i class="fa-solid fa-calendar-days happy-green-color has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>Engagements</b>" data-html="true"
                                     data-content="{{ prod.active_engagement_count }} Active,
                                     {{ prod.closed_engagement_count }} Closed<br>
-                                    <b>Last Assessed:</b> {{ prod.last_engagement_date }}"></i>
+                                    <b>{% trans "Last Assessed:" %}</b> {{ prod.last_engagement_date }}"></i>
                                   {% else %}
                                     <i class="fa-solid fa-calendar-days text-danger has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>Engagements</b>" data-html="true"
                                     data-content="No Engagements Exist"></i>
@@ -220,10 +220,10 @@
                                 <td class="text-center">
                                 {% for github_conf in prod.github_confs %}
                                   {% if github_conf.git_conf is not None %}
-                                    <i class="fa-solid fa-bug has-popover" title="<i class='fa-solid fa-bug'></i> <b>GitHub Configuration</b>" data-html="true"
+                                    <i class="fa-solid fa-bug has-popover" title="<i class='fa-solid fa-bug'></i> <b>{% trans "GitHub Configuration" %}</b>" data-html="true"
                                       data-content="<b>GitHub:</b> {{ github_conf.git_conf }}<br/>
-                                      <b>Project Key:</b> {{ github_conf.git_project }}<br/>
-                                      <b>Push Notes:</b> {{ github_conf.push_notes }}">
+                                      <b>{% trans "Project Key:" %}</b> {{ github_conf.git_project }}<br/>
+                                      <b>{% trans "Push Notes:" %}</b> {{ github_conf.push_notes }}">
                                     </i>
                                   {% endif %}
                                 {% endfor %}
@@ -257,7 +257,7 @@
                                   {% endif %}
                                   {% if prod.team_manager %}
                                     {% if prod.team_manager != "0" %}
-                                      {{ prod.team_manager }}, <i>Team Lead</i>
+                                      {{ prod.team_manager }}, <i>{% trans "Team Lead" %}</i>
                                         {% if prod.product_manager or prod.technical_contact %}<br>{% endif %}
                                     {% endif %}
                                   {% endif %}

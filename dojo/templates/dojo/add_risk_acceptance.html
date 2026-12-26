@@ -7,14 +7,14 @@
 {% endblock %}
 {% block content %}
     {{ block.super }}
-    <h3> Risk acceptance</h3>
+    <h3> {% trans "Risk acceptance" %}</h3>
     <div id="risk_acceptance">
         <p>
         </p>
         <p>
             A risk acceptance can consist of compensating control(s) and documentation.
             Documentation can be in the form of an image or PDF file.<br/>
-            Select the findings that apply to this acceptance. These findings will be automatically deactivated.
+            {% trans "Select the findings that apply to this acceptance. These findings will be automatically deactivated." %}
         </p>
         <br/>
         <form id="add_risk_acceptance" enctype="multipart/form-data" class="" method="post">

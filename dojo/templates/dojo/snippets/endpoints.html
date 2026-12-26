@@ -18,8 +18,8 @@
                                 <thead>
                                     <th>Endpoint</th>
                                     <th>Status</th>
-                                    <th>Date Discovered</th>
-                                    <th>Last Modified</th>
+                                    <th>{% trans "Date Discovered" %}</th>
+                                    <th>{% trans "Last Modified" %}</th>
                                 </thead>
                                 <tbody>
                                     {% for endpoint in endpoints %}
@@ -60,11 +60,11 @@
                                     <th>Status</th>
                                     {% if V3_FEATURE_LOCATIONS %}
                                         <th>Auditor</th>
-                                        <th>Audit Time</th>
+                                        <th>{% trans "Audit Time" %}</th>
                                     {% else %}
                                         {% comment %} TODO: Delete this after the move to Locations {% endcomment %}
                                         <th>Mitigator</th>
-                                        <th>Mitigation Time</th>
+                                        <th>{% trans "Mitigation Time" %}</th>
                                     {% endif %}
                                 </thead>
                                 <tbody>
@@ -111,7 +111,7 @@
                                 <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">Version</th>
                             {% endif %}
                             {% if finding.line > 0 %}
-                                <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">Line Number</th>
+                                <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "Line Number" %}</th>
                             {% endif %}
                         </tr>
                         <tr>
@@ -131,7 +131,7 @@
                     </table>
                     <table style="word-wrap: break-word; table-layout: fixed;" class="table-striped table table table-condensed table-hover finding-endpoints">
                         <tr>
-                            <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">File Path</th>
+                            <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "File Path" %}</th>
                         </tr>
                         <tr>
                             <td style="padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{{ finding.file_path }}</td>
@@ -161,13 +161,13 @@
                                         <form class="inline-form" action="#">
                                             <input type="checkbox" label="select_all_vulnerable" name="select_all_vulnerable" id="select_all_vulnerable"/>
                                         </form>
-                                        <span>Select All</span>
+                                        <span>{% trans "Select All" %}</span>
                                     </th>
                                 {% endif %}
                                 <th>Endpoint</th>
                                 <th>Status</th>
-                                <th>Date Discovered</th>
-                                <th>Last Modified</th>
+                                <th>{% trans "Date Discovered" %}</th>
+                                <th>{% trans "Last Modified" %}</th>
                             </thead>
                             <tbody>
                                 {% for endpoint in endpoints %}
@@ -226,18 +226,18 @@
                                         <form class="inline-form" action="#">
                                             <input type="checkbox" label="select_all_mitigated" name="select_all_mitigated" id="select_all_mitigated"/>
                                         </form>
-                                        <span>Select All</span>
+                                        <span>{% trans "Select All" %}</span>
                                     </th>
                                 {% endif %}
                                 <th>Endpoint</th>
                                 <th>Status</th>
                                 {% if V3_FEATURE_LOCATIONS %}
                                     <th>Auditor</th>
-                                    <th>Audit Time</th>
+                                    <th>{% trans "Audit Time" %}</th>
                                 {% else %}
                                     {% comment %} TODO: Delete this after the move to Locations {% endcomment %}
                                     <th>Mitigator</th>
-                                    <th>Mitigation Time</th>
+                                    <th>{% trans "Mitigation Time" %}</th>
                                 {% endif %}
                             </thead>
                             <tbody>

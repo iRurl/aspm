@@ -1,29 +1,29 @@
-# Security
+# 安全
 
-No technology is perfect, and we believe that working with skilled security researchers across the globe is crucial in identifying weaknesses in any technology. If you believe you've found a security issue in DefectDojo, we encourage you to notify us. We welcome working with you to resolve the issue promptly.
+没有哪项技术是完美无缺的，我们相信与全球技术娴熟的安全研究人员合作，对于发现任何技术中的薄弱点至关重要。如果您认为在 DefectDojo 中发现了安全问题，欢迎通知我们，也很乐意与您合作及时解决该问题。
 
-## Disclosure Policy and Process
+## 披露政策与流程
 
-* Let us know by submitting the finding through our HackerOne [disclosure submission program](https://hackerone.com/defectdojo/reports/new) as soon as possible, upon discovery of a potential security issue.
-* Once we've assessed your HackerOne report, a member of our team will create a GitHub "security advisory", which will allow the reporter and the DefectDojo team to work on the issue in a confidential manner. We will invite you as a collaborator to the advisory and any needed trusted persons.
-* That "security advisory" will also allow us to have a temporary private fork, to work on the fix in confidentiality.
-* Once a fix is ready, we will include the fix in our next release and mark that release as a security release.
-* Details on the issue will be embargoed for 30 days to give users an oppurtunity to upgrade, after which we will coordinate disclosure with the researcher(s).
-* If you've contributed the fix, you will be credited for it.
+* 一旦发现潜在安全问题，请尽快通过 HackerOne 的[漏洞提交计划](https://hackerone.com/defectdojo/reports/new)提交发现项告知我们。
+* 在我们评估您的 HackerOne 报告后，团队成员会创建一个 GitHub「安全公告」，以便报告者与 DefectDojo 团队以保密方式协作处理该问题。我们会邀请您以及任何必要的可信赖人员作为公告协作者。
+* 该「安全公告」还允许我们建立临时的私有分支，以保密方式开发修复方案。
+* 修复就绪后，我们会将其纳入下一个版本，并将该版本标记为安全版本。
+* 问题详情将保密 30 天，以便用户有机会升级，之后我们会与研究人员协调公开披露。
+* 如果您贡献了修复方案，我们会在致谢中注明您的贡献。
 
-> Make a good faith effort to avoid privacy violations, destruction of data, and interruption or degradation of our service. Only interact with accounts you own or with explicit permission of the account holder.
+> 请善意行事，避免侵犯隐私、破坏数据以及中断或降低我们的服务质量。仅与您自己拥有的账户互动，或在获得账户持有人明确授权后互动。
 
-## Exclusions
+## 排除范围
 
-While researching, we'd like to ask you to refrain from:
+在研究过程中，请勿进行以下行为：
 
-* Denial of service
-* Spamming
-* Social engineering (including phishing) of DefectDojo staff or contractors
-* Any physical attempts against DefectDojo property or cloud hosted environments
+* 拒绝服务攻击
+* 垃圾信息轰炸
+* 针对 DefectDojo 员工或承包商的社会工程学（包括钓鱼）
+* 针对 DefectDojo 资产或云托管环境的任何物理尝试
 
-## Safe Harbor
+## 安全港
 
-Any activities conducted in a manner consistent with this policy will be considered authorized conduct and we will not initiate legal action against you. If legal action is initiated by a third party against you in connection with activities conducted under this policy, we will take steps to make it known that your actions were conducted in compliance with this policy.
+任何按照本政策进行的活动均视为授权行为，我们不会对您提起法律诉讼。如果第三方因您依据本政策开展的活动而向您提起法律诉讼，我们将采取措施说明您的行为符合本政策。
 
-Thank you for helping keep DefectDojo and our users safe!
+感谢您帮助保障 DefectDojo 及其用户的安全！

@@ -10,7 +10,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-vial dd-card-icon" aria-hidden="true"></i>Test Type List
+                        <i class="fa-solid fa-vial dd-card-icon" aria-hidden="true"></i>{% trans "Test Type List" %}
                         <div class="dropdown pull-right">
                             <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             {% if "dojo.add_test_type"|has_configuration_permission:request %}
@@ -23,7 +23,7 @@
                                 aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{%  url 'add_test_type' %}">
-                                            <i class="fa-solid fa-plus"></i> New Test Type </a>
+                                            <i class="fa-solid fa-plus"></i> {% trans "New Test Type" %} </a>
                                     </li>
                             </ul>
                             {% endif %}
@@ -64,7 +64,7 @@
                     {% include "dojo/paging_snippet.html" with page=tts page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No test types found.</p>
+                <p class="text-center">{% trans "No test types found." %}</p>
             {% endif %}
         </div>
     </div>

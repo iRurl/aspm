@@ -1,85 +1,85 @@
-## :warning: Pre-Approval check :warning:
+## :warning: 预先审批检查 :warning:
 
-We don't want to waste your time, so if you're unsure whether your hypothetical enhancement meets the criteria for approval, please file an issue to get pre-approval before beginning work on a PR.
-Learn more here: https://github.com/DefectDojo/django-DefectDojo/blob/master/readme-docs/CONTRIBUTING.md#submission-pre-approval
+我们不想浪费您的时间，因此如果您不确定拟议的增强功能是否符合审批标准，请在开始编写 PR 之前先提交一个议题以获得预先审批。
+了解更多：https://github.com/DefectDojo/django-DefectDojo/blob/master/readme-docs/CONTRIBUTING.md#提交前预先审批
 
-**Description**
+**描述**
 
-Describe the feature / bug fix implemented by this PR.
-If this is a new parser, [the parser guide](https://docs.defectdojo.com/get_started/contributing/how-to-write-a-parser/) may be worth (re)reading.
+描述此 PR 实现的功能 / 缺陷修复。
+如果是新解析器，建议（重新）阅读[解析器指南](https://docs.defectdojo.com/get_started/contributing/how-to-write-a-parser/)。
 
-**Test results**
+**测试结果**
 
-Ideally you extend the test suite in `tests/` and `dojo/unittests` to cover the changed in this PR.
-Alternatively, describe what you have and haven't tested.
+理想情况下，请在 `tests/` 和 `dojo/unittests` 中扩展测试套件，以覆盖此 PR 的变更。
+或者，说明您已测试和未测试的内容。
 
-**Documentation**
+**文档**
 
-Please update any documentation when needed in the [documentation folder](https://github.com/DefectDojo/django-DefectDojo/tree/dev/docs))
+如有需要，请更新[文档目录](https://github.com/DefectDojo/django-DefectDojo/tree/dev/docs))中的相应文档。
 
-**Checklist**
+**检查清单**
 
-This checklist is for your information.
+此清单供您参考。
 
-- [ ] Make sure to rebase your PR against the very latest `dev`.
-- [ ] Submit all PRs, features and bug fixes alike, against the `dev` branch.
-- [ ] Give a meaningful name to your PR, as it may end up being used in the release notes.
-- [ ] Your code is Ruff compliant (see [ruff.toml](../ruff.toml)).
-- [ ] Your code is python 3.13 compliant.
-- [ ] If this is a new feature and not a bug fix, you've included the proper documentation in the docs at https://github.com/DefectDojo/django-DefectDojo/tree/dev/docs as part of this PR.
-- [ ] Model changes must include the necessary migrations in the dojo/db_migrations folder.
-- [ ] Add applicable tests to the unit tests.
-- [ ] Add the proper label to categorize your PR.
+- [ ] 确保将 PR rebase 到最新的 `dev` 分支之上。
+- [ ] 所有 PR（无论功能还是缺陷修复）均提交到 `dev` 分支。
+- [ ] 为 PR 起一个有意义的名称，因为它可能会出现在发布说明中。
+- [ ] 代码符合 Ruff 规范（见 [ruff.toml](../ruff.toml)）。
+- [ ] 代码兼容 Python 3.13。
+- [ ] 如果是新功能而非缺陷修复，请在此 PR 中包含 https://github.com/DefectDojo/django-DefectDojo/tree/dev/docs 中的相应文档。
+- [ ] 模型变更必须在 dojo/db_migrations 目录中包含必要的迁移文件。
+- [ ] 在单元测试中添加适用的测试。
+- [ ] 添加适当的标签以对 PR 进行分类。
 
-**Extra information**
+**补充信息**
 
-Please clear everything below when submitting your pull request, it's here purely for your information.
+提交拉取请求时，请清除以下所有内容，这些内容仅供您参考。
 
-Moderators: Labels currently accepted for PRs:
-- Import Scans (for new scanners/importers)
+版主：当前 PR 可接受的标签：
+- Import Scans（适用于新扫描器/导入器）
 - enhancement
 - performance
 - feature
 - bugfix
-- maintenance (a.k.a chores)
+- maintenance（即 chores）
 - dependencies
-- New Migration (when the PR introduces a DB migration)
-- settings_changes (when the PR introduces changes or new settings in settings.dist.py)
+- New Migration（当 PR 引入数据库迁移时）
+- settings_changes（当 PR 在 settings.dist.py 中引入变更或新设置时）
 
-# Contributors: Git Tips
-## Rebase on dev branch
-If the dev branch has changed since you started working on it, please rebase your work after the current dev.
+# 贡献者：Git 技巧
+## 在 dev 分支上变基
+如果您开始工作后 `dev` 分支发生了变化，请在当前 `dev` 之后对您的分支进行变基。
 
-On your working branch `mybranch`:
+在您的工作分支 `mybranch` 上：
 ```
 git rebase dev mybranch
 ```
-In case of conflict:
+如发生冲突：
 ```
  git mergetool
  git rebase --continue
  ```
 
-When everything's fine on your local branch, force push to your `myOrigin` remote:
+当本地分支一切正常后，强制推送到您的 `myOrigin` 远端：
 ```
 git push myOrigin --force-with-lease
 ```
 
-To cancel everything:
+取消全部操作：
 ```
 git rebase --abort
 ```
 
 
-## Squashing commits
+## 压缩提交
 ```
 git rebase -i origin/dev
 ```
-- Replace `pick` by `fixup` on the commits you want squashed out
-- Replace `pick` by `reword` on the first commit if you want to change the commit message
-- Save the file and quit your editor
+- 将要压缩掉的提交前的 `pick` 替换为 `fixup`
+- 如果要修改提交信息，将第一个提交前的 `pick` 替换为 `reword`
+- 保存文件并退出编辑器
 
-Force push to your `myOrigin` remote:
+强制推送到您的 `myOrigin` 远端：
 ```
 git push myOrigin --force-with-lease
 ```

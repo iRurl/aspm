@@ -7,7 +7,7 @@
 
 {% if endpoints %}
     <h1>{{ title }}</h1>
-    <h3 id="findings">Endpoint Findings</h3>
+    <h3 id="findings">{% trans "Endpoint Findings" %}</h3>
     <p>
         A total of {{ endpoints|length|apnumber }} endpoint{{ endpoints|length|pluralize }} with findings
         of varying severity are represented in this report.
@@ -53,17 +53,17 @@
                             {% if finding.risk_acceptance_set.all %}
                                 <th>Acceptance</th>
                             {% endif %}
-                            <th>Date discovered</th>
+                            <th>{% trans "Date discovered" %}</th>
                             <th>Age</th>
                             <th>Reporter</th>
                             {% if finding.mitigated %}
-                                <th>Date Mitigated</th>
-                                <th>Mitigated By</th>
+                                <th>{% trans "Date Mitigated" %}</th>
+                                <th>{% trans "Mitigated By" %}</th>
                             {% endif %}
                             {% if finding.cwe > 0 %}
                                 <th>CWE</th>
                             {% endif %}
-                            <th>Dojo ID</th>
+                            <th>{% trans "Dojo ID" %}</th>
                         </tr>
                         <tr>
                             <td>
@@ -138,11 +138,11 @@
             <h6>Impact</h6>
             <pre>{{ finding.impact|markdown_render }}</pre>
             {% if finding.steps_to_reproduce %}
-            <h6>Steps to Reproduce</h6>
+            <h6>{% trans "Steps to Reproduce" %}</h6>
             <pre>{{ finding.steps_to_reproduce|markdown_render }}</pre>
             {% endif %}
             {% if finding.severity_justification %}
-            <h6>Severity Justification</h6>
+            <h6>{% trans "Severity Justification" %}</h6>
             <pre>{{ finding.severity_justification|markdown_render }}</pre>
             {% endif %}
             {% if finding.references %}
@@ -163,7 +163,7 @@
                                     <th>Date</th>
                                     {% with notes_with_type=notes|get_notetype_notes_count %}
                                         {% if notes_with_type > 0 %}
-                                            <th>Note Type</th>
+                                            <th>{% trans "Note Type" %}</th>
                                         {% endif %}
                                     <th>Note</th>
                                 </tr>

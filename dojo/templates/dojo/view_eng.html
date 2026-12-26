@@ -30,23 +30,23 @@
                                 {% if eng|has_object_permission:"edit" %}
                                     <li role="presentation">
                                         <a class="" href="{% url 'edit_engagement' eng.id %}">
-                                        <i class="fa-solid fa-pen-to-square"></i> Edit Engagement
+                                        <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Engagement" %}
                                         </a>
                                     </li>
                                     <li>
                                         <a class="" href="{% url 'copy_engagement' eng.id %}?return_url={{ request.get_full_path|urlencode }}"/>
-                                        <i class="fa-solid fa-copy"></i> Copy Engagement
+                                        <i class="fa-solid fa-copy"></i> {% trans "Copy Engagement" %}
                                         </a>
                                     </li>
                                     <li role="presentation">
                                         {% if eng.active %}
                                             <a class="" href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                            <i class="fa-solid fa-xmark"></i> Close Engagement
+                                            <i class="fa-solid fa-xmark"></i> {% trans "Close Engagement" %}
                                             </a>
                                             <form method="post" action="{% url 'close_engagement' eng.id %}">{% csrf_token %}</form>
                                         {% else %}
                                             <a class="" href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                            <i class="fa-solid fa-rotate-left"></i> Reopen Engagement
+                                            <i class="fa-solid fa-rotate-left"></i> {% trans "Reopen Engagement" %}
                                             </a>
                                             <form method="post" action="{% url 'reopen_engagement' eng.id %}">{% csrf_token %}</form>
                                         {% endif %}
@@ -59,12 +59,12 @@
                                 </li>
                                 <li role="presentation">
                                     <a href="{% url 'engagement_ics' eng.id %}">
-                                    <i class="fa-solid fa-calendar-plus"></i> Add To Calendar
+                                    <i class="fa-solid fa-calendar-plus"></i> {% trans "Add To Calendar" %}
                                     </a>
                                 </li>
                                 <li role="presentation">
                                     <a href="{% url 'action_history' eng|content_type eng.id %}">
-                                    <i class="fa-solid fa-clock-rotate-left"></i> View History
+                                    <i class="fa-solid fa-clock-rotate-left"></i> {% trans "View History" %}
                                     </a>
                                 </li>
                                 {% if eng|has_object_permission:"edit" %}
@@ -74,19 +74,19 @@
                                             <a target="_blank" href="{{ eng.test_strategy }}"><i class="fa-solid fa-file-lines"></i> View Test
                                             Strategy </a>
                                         {% else %}
-                                            <a href="{% url 'edit_engagement' eng.id %}"><i class="fa-solid fa-file-lines"></i> Add a Test Strategy</a>
+                                            <a href="{% url 'edit_engagement' eng.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Add a Test Strategy" %}</a>
                                         {% endif %}
                                     </li>
                                     {% if threat != 'none' %}
                                         <li role="presentation">
-                                            <a href="{% url 'view_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> Download Threat Model</a>
+                                            <a href="{% url 'view_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Download Threat Model" %}</a>
                                         </li>
                                         <li role="presentation">
-                                            <a href="{% url 'upload_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> Upload Threat Model</a>
+                                            <a href="{% url 'upload_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Upload Threat Model" %}</a>
                                         </li>
                                     {% else %}
                                         <li role="presentation">
-                                            <a href="{% url 'upload_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> Upload Threat Model</a>
+                                            <a href="{% url 'upload_threatmodel' eng.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Upload Threat Model" %}</a>
                                         </li>
                                     {% endif %}
                                 {% endif %}
@@ -94,7 +94,7 @@
                                     <li role="separator" class="divider"></li>
                                     <li role="presentation">
                                         <a class="text-danger" href="{% url 'delete_engagement' eng.id %}">
-                                        <i class="fa-solid fa-trash"></i> Delete Engagement
+                                        <i class="fa-solid fa-trash"></i> {% trans "Delete Engagement" %}
                                         </a>
                                     </li>
                                 {% endif %}
@@ -106,7 +106,7 @@
                     {% if eng.description %}
                         {{ eng.description|markdown_render }}
                     {% else %}
-                        <small class="text-muted"><em>There is no description.</em></small>
+                        <small class="text-muted"><em>{% trans "There is no description." %}</em></small>
                     {% endif %}
                 </div>
             </div>
@@ -117,7 +117,7 @@
                             <div class="panel-heading">
                                 <div class="clearfix">
                                     <h4 class="pull-left">
-                                        <i class="fa-solid fa-sliders dd-card-icon" aria-hidden="true"></i>Engagement Presets <small>{{ eng.preset.title|truncatechars_html:60 }}</small>
+                                        <i class="fa-solid fa-sliders dd-card-icon" aria-hidden="true"></i>{% trans "Engagement Presets" %} <small>{{ eng.preset.title|truncatechars_html:60 }}</small>
                                     </h4>
                                     {% if eng.product|has_object_permission:"edit" %}
                                         <div class="dropdown pull-right">
@@ -129,12 +129,12 @@
                                             <ul class="dropdown-menu dropdown-menu-right" role="menu" aria-labelledby="dropdownMenu1">
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'add_engagement_presets' eng.product.id %}">
-                                                    <i class="fa-solid fa-plus"></i> Add Engagement Preset
+                                                    <i class="fa-solid fa-plus"></i> {% trans "Add Engagement Preset" %}
                                                     </a>
                                                 </li>
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'edit_engagement_presets' eng.product.id eng.preset.id %}">
-                                                    <i class="fa-solid fa-pen-to-square"></i> Edit Engagement Preset
+                                                    <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit Engagement Preset" %}
                                                     </a>
                                                 </li>
                                             </ul>
@@ -146,7 +146,7 @@
                                 <table class="tablesorter-bootstrap table table-condensed table-striped">
                                     <thead>
                                         <tr>
-                                            <th>Test Type</th>
+                                            <th>{% trans "Test Type" %}</th>
                                             <th>Network</th>
                                         </tr>
                                     </thead>
@@ -178,12 +178,12 @@
                                 {% if eng.preset.notes %}
                                     <strong>Notes: </strong>{{ eng.preset.notes|markdown_render }}
                                 {% else %}
-                                    <small class="text-muted"><em>No test notes found.</em></small>
+                                    <small class="text-muted"><em>{% trans "No test notes found." %}</em></small>
                                 {% endif %}
                                 {% if eng.preset.scope %}
                                     <strong>Scope: </strong>{{ eng.preset.scope|markdown_render }}
                                 {% else %}
-                                    <small class="text-muted"><em>Testing scope not specified.</em></small>
+                                    <small class="text-muted"><em>{% trans "Testing scope not specified." %}</em></small>
                                 {% endif %}
                             </div>
                         </div>
@@ -208,26 +208,26 @@
                                             {% if eng|has_object_permission:"add" %}
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'add_tests' eng.id %}">
-                                                    <i class="fa-solid fa-plus"></i> Add Tests
+                                                    <i class="fa-solid fa-plus"></i> {% trans "Add Tests" %}
                                                     </a>
                                                 </li>
                                             {% endif %}
                                             {% if eng|has_object_permission:"import" %}
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'import_scan_results' eng.id %}">
-                                                    <i class="fa-solid fa-upload"></i> Import Scan Results
+                                                    <i class="fa-solid fa-upload"></i> {% trans "Import Scan Results" %}
                                                     </a>
                                                 </li>
                                                 <li class="divider"></li>
                                             {% endif %}
                                             <li role="presentation">
                                                 <a href="{% url 'engagement_open_findings' eng.id %}">
-                                                <i class="fa-solid fa-file-lines"></i> View Open Findings
+                                                <i class="fa-solid fa-file-lines"></i> {% trans "View Open Findings" %}
                                                 </a>
                                             </li>
                                             <li role="presentation">
                                                 <a href="{% url 'engagement_all_findings' eng.id %}">
-                                                <i class="fa-solid fa-file-lines"></i> View All Findings
+                                                <i class="fa-solid fa-file-lines"></i> {% trans "View All Findings" %}
                                                 </a>
                                             </li>
                                         </ul>
@@ -251,7 +251,7 @@
                                         <th>Title / Type</th>
                                         <th>Date</th>
                                         <th>Lead</th>
-                                        <th>Total Findings</th>
+                                        <th>{% trans "Total Findings" %}</th>
                                         <th>Active (Verified / Fixable)</th>
                                         <th>Mitigated</th>
                                         <th>Duplicates</th>
@@ -288,26 +288,26 @@
                                                             <li class="divider" role="separator"></li>
                                                             <li role="presentation">
                                                                 <a class="" href="{% url 'add_findings' test.id %}" role="menuitem">
-                                                                <i class="fa-solid fa-plus"></i> Add Finding to Test
+                                                                <i class="fa-solid fa-plus"></i> {% trans "Add Finding to Test" %}
                                                                 </a>
                                                             </li>
                                                             <li role="presentation">
                                                                 <a title="{% trans 'Add Finding from Template' %}" href="{% url 'search' test.id %}" role="menuitem">
-                                                                <span class="icon-add-template"></span> Finding From Template
+                                                                <span class="icon-add-template"></span> {% trans "Finding From Template" %}
                                                                 </a>
                                                             </li>
                                                         {% endif %}
                                                         {% if test|has_object_permission:"import" %}
                                                             <li class="divider"></li>
                                                             <li><a class="" href="{% url 're_import_scan_results' test.id %}" role="menuitem">
-                                                                <i class="fa-solid fa-upload"></i> Re-Upload Scan Results
+                                                                <i class="fa-solid fa-upload"></i> {% trans "Re-Upload Scan Results" %}
                                                                 </a>
                                                             </li>
                                                         {% endif %}
                                                         <li class="divider" role="separator"></li>
                                                         <li role="presentation">
                                                             <a href="{% url 'test_report' test.id %}?title=&active=1&verified=1&false_p=2&duplicate=2" role="menuitem">
-                                                            <i class="fa-solid fa-file-lines"></i> Test Report
+                                                            <i class="fa-solid fa-file-lines"></i> {% trans "Test Report" %}
                                                             </a>
                                                         </li>
                                                         {% if test|has_object_permission:"delete" %}
@@ -368,7 +368,7 @@
                         </div>
                     {% else %}
                         <div class="panel-body">
-                            <small class="text-muted"><em>No Tests found.</em></small>
+                            <small class="text-muted"><em>{% trans "No Tests found." %}</em></small>
                         </div>
                     {% endif %}
                     </div>
@@ -397,7 +397,7 @@
                                             {% block risk_acceptance_header %}
                                             <th></th>
                                             <th>Date</th>
-                                            <th>Accepted By</th>
+                                            <th>{% trans "Accepted By" %}</th>
                                             <th>Name</th>
                                             <th>Decision</th>
                                             <!-- <th>Decision Details</th> -->
@@ -460,7 +460,7 @@
                             </div>
                         {% else %}
                             <div class="panel-body">
-                                <small class="text-muted"><em>No Risk Acceptances found.</em></small>
+                                <small class="text-muted"><em>{% trans "No Risk Acceptances found." %}</em></small>
                             </div>
                         {% endif %}
                     </div>
@@ -469,7 +469,7 @@
             {% block global_risk_acceptances %}{% endblock %}
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h4><i class="fa-solid fa-puzzle-piece dd-card-icon" aria-hidden="true"></i>Additional Features<span class="pull-right"><a name="collapsible" data-toggle="collapse" href="#add_feat">
+                    <h4><i class="fa-solid fa-puzzle-piece dd-card-icon" aria-hidden="true"></i>{% trans "Additional Features" %}<span class="pull-right"><a name="collapsible" data-toggle="collapse" href="#add_feat">
                         <i class="fa-solid fa-chevron-down"></i></a></span>
                     </h4>
                 </div>
@@ -506,8 +506,8 @@
                                                         <th>Configuration</th>
                                                         <th>Authentication</th>
                                                         <th>Authorization</th>
-                                                        <th>Data Input</th>
-                                                        <th>Sensitive Data</th>
+                                                        <th>{% trans "Data Input" %}</th>
+                                                        <th>{% trans "Sensitive Data" %}</th>
                                                         <th>Other</th>
                                                     </tr>
                                                 </thead>
@@ -537,7 +537,7 @@
                                 {% else %}
                                     <div class="panel panel-default">
                                         <div class="panel-body">
-                                            <small class="text-muted"><em>Checklist has not been completed.</em></small>
+                                            <small class="text-muted"><em>{% trans "Checklist has not been completed." %}</em></small>
                                         </div>
                                     </div>
                                 {% endif %}
@@ -568,7 +568,7 @@
                                             <div class="modal-header">
                                                 <button type="button" class="close" onclick="this.closest('dialog').close()" aria-label="{% trans 'Close' %}"><span
                                                     aria-hidden="true">&times;</span></button>
-                                                <h4 class="modal-title" id="shareSurveyModalLabel">Share Questionnaire Link</h4>
+                                                <h4 class="modal-title" id="shareSurveyModalLabel">{% trans "Share Questionnaire Link" %}</h4>
                                             </div>
                                             <div class="modal-body">
                                                 <p id="questionnaireURL"></p>
@@ -607,7 +607,7 @@
                             {% endif %}
                             <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <h4><i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>Note Log<span class="pull-right">
+                                    <h4><i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>{% trans "Note Log" %}<span class="pull-right">
                                         <a data-toggle="collapse" href="#add_feat_note_log">
                                         <i class="fa-solid fa-chevron-{% if notes %}up{%else%}down{%endif%}"></i></a></span>
                                     </h4>
@@ -662,7 +662,7 @@
                                                     {% endif %}
                                                     {% if note.private %}
                                                         <div class="row-sm-2">
-                                                            <span class="text-muted">(private to you)</span>
+                                                            <span class="text-muted">{% trans "(private to you)" %}</span>
                                                         </div>
                                                     {% endif %}
                                                 </div>
@@ -816,7 +816,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Test Strategy</strong></td>
+                                <td><strong>{% trans "Test Strategy" %}</strong></td>
                                 <td>
                                     {% if eng.test_strategy %}
                                         <a target="_blank" data-toggle="tooltip" title="{{ eng.test_strategy }}" href="{{ eng.test_strategy }}">
@@ -882,11 +882,11 @@
                             <table class="table table-striped">
                                 <tbody>
                                     <tr>
-                                        <td style="width: 150px;"><strong>Build ID</strong></td>
+                                        <td style="width: 150px;"><strong>{% trans "Build ID" %}</strong></td>
                                         <td>{{ eng.build_id|notspecified }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Commit Hash</strong></td>
+                                        <td><strong>{% trans "Commit Hash" %}</strong></td>
                                         <td>{{ eng.commit_hash|notspecified|truncatechars_html:13 }}</td>
                                     </tr>
                                     <tr>
@@ -894,7 +894,7 @@
                                         <td>{{ eng.branch_tag|notspecified }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>SCM Server</strong></td>
+                                        <td><strong>{% trans "SCM Server" %}</strong></td>
                                         <td>
                                             {% if eng.cicd_scm_server %}
                                                 <a href="{% url 'edit_cicd_infrastructure' eng.cicd_scm_server.id %}">{{ eng.cicd_scm_server.name }}</a>
@@ -907,7 +907,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Build Server</strong></td>
+                                        <td><strong>{% trans "Build Server" %}</strong></td>
                                         <td>
                                             {% if eng.cicd_build_server %}
                                                 <a href="{% url 'edit_cicd_infrastructure' eng.cicd_build_server.id %}">{{ eng.cicd_build_server.name }}</a>
@@ -941,7 +941,7 @@
         </div>
     </div>
     <div class="protip">
-        <i class="fa-solid fa-lightbulb"></i> <strong>ProTip!</strong> Type <kbd>e</kbd> to edit this engagement. Type <kbd>i</kbd> to import scan results or <kbd>a</kbd> to add tests.
+        <i class="fa-solid fa-lightbulb"></i> <strong>ProTip!</strong> Type <kbd>e</kbd> {% trans "to edit this engagement. Type" %} <kbd>i</kbd> {% trans "to import scan results or" %} <kbd>a</kbd> {% trans "to add tests." %}
     </div>
 {% endblock %}
 {% block postscript %}

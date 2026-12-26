@@ -14,7 +14,7 @@
         {% include "dojo/form_fields.html" with form=form %}
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
-                <button class="btn btn-primary" type="submit" name="add_template">Save Template</button>
+                <button class="btn btn-primary" type="submit" name="add_template">{% trans "Save Template" %}</button>
             </div>
         </div>
     </form>
@@ -26,7 +26,7 @@
                 <div class="form-group">
                     <div class="col-sm-offset-2 col-sm-10">
                         <input type="hidden" name="id" value="{{ template.id }}"/>
-                        <button type="submit" class="btn btn-danger template-delete">Delete Template</button>
+                        <button type="submit" class="btn btn-danger template-delete">{% trans "Delete Template" %}</button>
                     </div>
                 </div>
             </form>

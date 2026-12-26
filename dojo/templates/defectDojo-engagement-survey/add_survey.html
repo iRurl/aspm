@@ -4,7 +4,7 @@
 {% if engagement %}
 	<h3>Add Questionnaire to {{engagement}}</h3>
 {% else %}
-	<h3>Add Unlinked Questionnaire</h3>
+	<h3>{% trans "Add Unlinked Questionnaire" %}</h3>
 {% endif %}
 {% if surveys %}
 	<form class="" method="post">{% csrf_token %}
@@ -20,7 +20,7 @@
 	</form>
 {% else %}
     <p>
-        All available questionnaires have been added to this engagement.
+        {% trans "All available questionnaires have been added to this engagement." %}
     </p>
 {% endif %}
 {% endblock %}

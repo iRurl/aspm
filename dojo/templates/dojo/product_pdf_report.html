@@ -28,14 +28,14 @@
             <div class="row pretty-graphs">
                 <div class="col-lg-12">
                     <h3 id="executive">Executive Summary for {{ product.name }}</h3>
-                    <h4>Assessment Details</h4>
-                    <strong>Assessed by:</strong> {% if product.engagement_set.all.0.lead.first_name|length > 0 %} {{ product.engagement_set.all.0.lead.first_name }} {{ product.engagement_set.all.0.lead.last_name }} {%else%} product.engagement_set.all.0.lead {% endif %}</br>
+                    <h4>{% trans "Assessment Details" %}</h4>
+                    <strong>{% trans "Assessed by:" %}</strong> {% if product.engagement_set.all.0.lead.first_name|length > 0 %} {{ product.engagement_set.all.0.lead.first_name }} {{ product.engagement_set.all.0.lead.last_name }} {%else%} product.engagement_set.all.0.lead {% endif %}</br>
                     <strong>Scope:</strong> {{ product.name }}</br>
                 </div>
                 <div class="col-lg-12">
                     {% if product %}
                         {% if product.engagement_set.all %}
-                            <h4>Engagement Details</h4>
+                            <h4>{% trans "Engagement Details" %}</h4>
                             {% for eng in product.engagement_set.all %}
                                     <p>
                                         {% if eng.name and eng.name|length > 0 %}
@@ -52,7 +52,7 @@
                                     </p>
                                     {% if eng.test_set %}
                                         <p>
-                                            The engagement included the following tests:
+                                            {% trans "The engagement included the following tests:" %}
                                         </p>
                                         <ul>
                                             {% for t in eng.test_set.all %}
@@ -63,7 +63,7 @@
                                     {% endif %}
                                     {% if eng.test_strategy %}
                                         <p>
-                                            The test strategy for this engagement can be viewed at
+                                            {% trans "The test strategy for this engagement can be viewed at" %}
                                             <a href="{{ eng.test_strategy }}">{{ eng.test_strategy }}</a><br/><br/>
                                         </p>
                                     {% endif %}
@@ -98,7 +98,7 @@
                             </div>
                         </div>
                       </div>
-                        <h4>Product Metrics</h4>
+                        <h4>{% trans "Product Metrics" %}</h4>
 
                     {% endif %}
                 </div>
@@ -123,7 +123,7 @@
                 <div class="col-md-6">
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <h5>Finding Age</h5>
+                            <h5>{% trans "Finding Age" %}</h5>
                         </div>
                         <div class="panel-body">
                             <div id="finding_age" class="graph"></div>
@@ -148,7 +148,7 @@
         <div class="row">
             <div class="col-lg-12">
                 {% if engagement.test_set.all %}
-                    <h3>Test Notes</h3>
+                    <h3>{% trans "Test Notes" %}</h3>
                     <p>
                         {% for test in engagement.test_set.all %}
                             {% if test.notes.all %}
@@ -162,7 +162,7 @@
                     </p>
                 {% endif %}
                 {% if engagement.risk_acceptance.count > 0 %}
-                    <h3 id="risk_acceptance">Risk Accepted Findings</h3>
+                    <h3 id="risk_acceptance">{% trans "Risk Accepted Findings" %}</h3>
                     <table style="width: 100%;max-width: 100%;margin-bottom: 20px;margin-top:0;border: 1px solid #DDDDDD;">
                         <tr>
                             <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">
@@ -221,17 +221,17 @@
                                     {% if finding.risk_acceptance_set.all %}
                                         <th>Acceptance</th>
                                     {% endif %}
-                                    <th>Date discovered</th>
+                                    <th>{% trans "Date discovered" %}</th>
                                     <th>Age</th>
                                     <th>Reporter</th>
                                     {% if finding.mitigated %}
-                                        <th>Date Mitigated</th>
-                                        <th>Mitigated By</th>
+                                        <th>{% trans "Date Mitigated" %}</th>
+                                        <th>{% trans "Mitigated By" %}</th>
                                     {% endif %}
                                     {% if finding.cwe > 0 %}
                                         <th>CWE</th>
                                     {% endif %}
-                                    <th>Dojo ID</th>
+                                    <th>{% trans "Dojo ID" %}</th>
                                 </tr>
                                 <tr>
                                     <td>
@@ -312,12 +312,12 @@
                     {% endif %}
                     
                     {% if finding.steps_to_reproduce %}
-                        <h6>Steps to Reproduce</h6>
+                        <h6>{% trans "Steps to Reproduce" %}</h6>
                         <div class="report-field">{{ finding.steps_to_reproduce|markdown_render }}</div>
                     {% endif %}
 
                     {% if finding.severity_justification %}
-                        <h6>Severity Justification</h6>
+                        <h6>{% trans "Severity Justification" %}</h6>
                         <div class="report-field">{{ finding.severity_justification|markdown_render }}</div>
                     {% endif %}
 
@@ -341,7 +341,7 @@
                                             <th>Date</th>
                                             {% with notes_with_type=notes|get_notetype_notes_count %}
                                               {% if notes_with_type > 0 %}
-                                                  <th>Note Type</th>
+                                                  <th>{% trans "Note Type" %}</th>
                                               {% endif %}
                                             <th>Note</th>
                                         </tr>

@@ -1,6 +1,7 @@
 import logging
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from django_tagulous.forms import TagField
 
 from dojo.location.models import Location
@@ -12,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 class URLForm(forms.ModelForm):
     tags = TagField(
-        label="Tags",
+        label=_("Tags"),
         required=False,
         help_text="Add tags that help describe this endpoint. Choose from the list or add new tags. Press Enter key to add.",
         autocomplete_tags=Location.tags.tag_model.objects.all().order_by("name"),

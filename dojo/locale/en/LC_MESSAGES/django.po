@@ -9398,3 +9398,1431 @@ msgstr ""
 #: dojo/deprecations.py
 msgid "GitHub Integrations"
 msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "(private to you)"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "... more below ..."
+msgstr ""
+
+#: templates/403.html
+msgid "...looks like you don't have permission to do that."
+msgstr ""
+
+#: templates/400.html
+msgid "...something went wrong."
+msgstr ""
+
+#: templates/500.html
+msgid "...this was unexpected."
+msgstr ""
+
+#: templates/404.html
+msgid "...we can't find what you're looking for."
+msgstr ""
+
+#: templates/base.html
+msgid "3-Clause BSD License"
+msgstr ""
+
+#: templates/400.html
+msgid "400 Bad Request"
+msgstr ""
+
+#: templates/404.html
+msgid "404 Not Found"
+msgstr ""
+
+#: templates/500.html
+msgid "500 Internal Server Error"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Accept Additional Findings"
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "Active (Total) Products"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/add_choices.html
+msgid "Add Choice"
+msgstr ""
+
+#: templates/dojo/add_endpoint.html
+msgid "Add Endpoint"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Add Engagement Preset"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Add Finding to Test"
+msgstr ""
+
+#: templates/dojo/add_findings.html
+msgid "Add Findings to a Test"
+msgstr ""
+
+#: github/templates/dojo/github.html
+msgid "Add GitHub Configuration"
+msgstr ""
+
+#: templates/dojo/jira.html
+msgid "Add Jira Instance"
+msgstr ""
+
+#: templates/dojo/jira.html
+msgid "Add Jira Instance (Advanced)"
+msgstr ""
+
+#: templates/dojo/view_endpoint.html
+msgid "Add Metadata"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Add New Engagement"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Add New Location"
+msgstr ""
+
+#: templates/dojo/sla_config.html
+msgid "Add SLA Configuration"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Add Tests"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/add_survey.html
+msgid "Add Unlinked Questionnaire"
+msgstr ""
+
+#: github/templates/dojo/new_github.html
+msgid "Add a GitHub Configuration"
+msgstr ""
+
+#: templates/dojo/new_jira.html
+msgid "Add a JIRA Configuration"
+msgstr ""
+
+#: templates/dojo/new_jira_advanced.html
+msgid "Add a JIRA Configuration (Advanced)"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Add a Test Strategy"
+msgstr ""
+
+#: templates/dojo/add_note_type.html
+msgid "Add a new Note Type"
+msgstr ""
+
+#: notifications/templates/notifications/add_notification_webhook.html
+msgid "Add a new Notification Webhook"
+msgstr ""
+
+#: templates/dojo/new_sla_config.html
+msgid "Add an SLA Configuration"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Add findings as accepted:"
+msgstr ""
+
+#: templates/dojo/new_regulation.html
+msgid "Add new regulation"
+msgstr ""
+
+#: templates/dojo/remediation_date.html
+msgid "Add or Edit a Planned Remediation Date"
+msgstr ""
+
+#: templates/dojo/regulations.html
+msgid "Add regulation"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Additional CWEs"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Additional Features"
+msgstr ""
+
+#: templates/dojo/view_endpoint.html
+msgid "Additional Information"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Additional Vulnerability Ids"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Age in days"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Age of Open Issues (Critical and High Only)"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Alert: Please review this finding to verify if the defect is remediated."
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Alert: This Finding is under review and may not be 100% accurate."
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "All Issues"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/add_survey.html
+msgid "All available questionnaires have been added to this engagement."
+msgstr ""
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Allowable meta is totally arbitray such that any column:row pair will be added to endpoints associated to the product"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Answer Questionnaire"
+msgstr ""
+
+#: templates/dojo/delete_cicd_infrastructure.html
+msgid "Any engagements referencing this infrastructure will have the reference cleared."
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Application Name"
+msgstr ""
+
+#: templates/dojo/report_filter_snippet.html
+msgid "Apply Filters"
+msgstr ""
+
+#: templates/dojo/apply_finding_template.html
+msgid "Apply template to a Finding"
+msgstr ""
+
+#: templates/dojo/delete_cicd_infrastructure.html
+msgid "Are you sure you want to delete"
+msgstr ""
+
+#: templates/dojo/product_pdf_report.html
+msgid "Assessed by:"
+msgstr ""
+
+#: templates/dojo/product_pdf_report.html
+msgid "Assessment Details"
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Audit Log History (django-auditlog)"
+msgstr ""
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Audit Time"
+msgstr ""
+
+#: templates/dojo/report_builder.html
+msgid "Available Widgets"
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "Bulk Mitigate"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "CWE category"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Celery Settings"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Celery Worker"
+msgstr ""
+
+#: templates/dojo/view_objects_eng.html
+msgid "Change Type"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Checklist has not been completed."
+msgstr ""
+
+#: templates/dojo/clear_finding_review.html
+msgid "Clear Finding Review"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Close Engagement"
+msgstr ""
+
+#: templates/dojo/close_finding.html
+msgid "Close a Finding"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Closed This Week"
+msgstr ""
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Combine all"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Completion Date"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Component Name"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Component Version"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Copy Engagement"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Copy Finding"
+msgstr ""
+
+#: templates/dojo/url/create.html
+msgid "Create Endpoint"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/create_questionnaire.html
+msgid "Create New Questionnaire"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/list_questions.html
+msgid "Create Question"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Create Questionnaire"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Critical Findings"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Critical Week to Week"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Current File"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Data Input"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Date Added"
+msgstr ""
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Date Discovered"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Date Mitigated"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Date discovered"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Days Open"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Decision & Recommendation"
+msgstr ""
+
+#: templates/dojo/import_scan_results.html
+msgid "DefectDojo accepts:"
+msgstr ""
+
+#: templates/base.html
+msgid "DefectDojo is licensed under the"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Delete Engagement"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Delete Finding"
+msgstr ""
+
+#: templates/dojo/delete_finding_group.html
+msgid "Delete Finding Group"
+msgstr ""
+
+#: github/templates/dojo/delete_github.html
+msgid "Delete GitHub"
+msgstr ""
+
+#: templates/dojo/delete_jira.html
+msgid "Delete JIRA"
+msgstr ""
+
+#: notifications/templates/notifications/delete_notification_webhook.html
+msgid "Delete Notification Webhook"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Delete Questionnaire"
+msgstr ""
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Delete Risk Acceptance"
+msgstr ""
+
+#: templates/dojo/add_template.html
+msgid "Delete Template"
+msgstr ""
+
+#: templates/dojo/delete_object.html
+msgid "Delete Tracked File, Folder or Artifact"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/delete_questionnaire.html
+msgid "Deleting this Questionnaire will remove any answers associated with it. These relationships are listed below:"
+msgstr ""
+
+#: templates/base.html
+msgid "Dependencies Notice."
+msgstr ""
+
+#: templates/base.html
+msgid "Detailed DefectDojo documentation can be found in our"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Detailed Metrics"
+msgstr ""
+
+#: templates/dojo/note_type.html
+msgid "Disable Note Type"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "Dojo ID"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Download Threat Model"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Duplicate Cluster"
+msgstr ""
+
+#: templates/dojo/view_endpoint.html
+msgid "Edit Endpoint"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Edit Engagement"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Edit Finding"
+msgstr ""
+
+#: templates/dojo/edit_jira.html
+msgid "Edit JIRA Configuration"
+msgstr ""
+
+#: templates/dojo/edit_metadata.html
+msgid "Edit Metadata"
+msgstr ""
+
+#: templates/dojo/note_type.html
+msgid "Edit Note Type"
+msgstr ""
+
+#: notifications/templates/notifications/edit_notification_webhook.html
+msgid "Edit Notification Webhook"
+msgstr ""
+
+#: templates/dojo/edit_regulation.html
+msgid "Edit Regulation Configuration"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Edit Responses"
+msgstr ""
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Edit Risk Acceptance"
+msgstr ""
+
+#: templates/dojo/edit_sla_config.html
+msgid "Edit SLA Configuration"
+msgstr ""
+
+#: templates/dojo/edit_test.html
+msgid "Edit Test Details"
+msgstr ""
+
+#: templates/dojo/edit_object.html
+msgid "Edit Tracked Files"
+msgstr ""
+
+#: templates/dojo/edit_finding.html
+msgid "Edit a Finding"
+msgstr ""
+
+#: templates/dojo/note_type.html
+msgid "Enable Note Type"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "End Date"
+msgstr ""
+
+#: templates/dojo/finding_pdf_report.html
+msgid "Endpoint Finding Count"
+msgstr ""
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "Endpoint Findings"
+msgstr ""
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Endpoint Meta Importer"
+msgstr ""
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Endpoint Meta Importer is a very simple CSV mapping that can apply meta data to Endpoints in the form of column:row to tags and DojoMeta"
+msgstr ""
+
+#: templates/dojo/product_pdf_report.html
+msgid "Engagement Details"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "Engagement Finding Count"
+msgstr ""
+
+#: templates/dojo/engagements_all.html
+msgid "Engagement Name"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "Engagement Report"
+msgstr ""
+
+#: templates/dojo/dev_env.html
+msgid "Environment List"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Expiration handled"
+msgstr ""
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Expire Now"
+msgstr ""
+
+#: templates/disabled.html
+msgid "Feature Disabled"
+msgstr ""
+
+#: templates/dojo/snippets/endpoints.html
+msgid "File Path"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "Finding Age"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Finding Age Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Finding Age Overview"
+msgstr ""
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Finding Date updated"
+msgstr ""
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Finding Status"
+msgstr ""
+
+#: templates/dojo/new_jira.html
+msgid "Finding severity mappings and other options can be edited after configuration is complete."
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Findings Accepted"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Findings Count"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Findings Report"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by Test Type"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by Test Type Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by test type overview"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Fixed Version"
+msgstr ""
+
+#: templates/dojo/request_endpoint_report.html
+msgid "Generate Product Endpoint Report"
+msgstr ""
+
+#: templates/dojo/filter_snippet.html
+msgid "Generate Report"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "GitHub Configuration"
+msgstr ""
+
+#: github/templates/dojo/github.html
+msgid "GitHub Configuration List"
+msgstr ""
+
+#: templates/base.html
+msgid "GitHub Pages"
+msgstr ""
+
+#: templates/dojo/edit_finding.html
+msgid "GitHub issue"
+msgstr ""
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Here is an example:"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "High Week to Week"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "High severity findings"
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "IP Address"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "If you want more advanced Celery management and monitoring, consider using the"
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Initial Backfill"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Injected Parameter(s)"
+msgstr ""
+
+#: templates/dojo/new_eng.html
+msgid "JIRA Epic"
+msgstr ""
+
+#: templates/dojo/jira.html
+msgid "JIRA Instances"
+msgstr ""
+
+#: templates/dojo/new_eng.html
+msgid "JIRA Project"
+msgstr ""
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Keep all"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Last Assessed:"
+msgstr ""
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Last Modified"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Line Number"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/existing_engagement.html
+msgid "Link Questionnaire to Existing Engagement"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/add_engagement.html
+msgid "Link Questionnaire to New Engagement"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Link to a Different Engagement"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Loading Finding Burndown Metrics..."
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Location Report"
+msgstr ""
+
+#: templates/dojo/review_finding.html
+msgid "Mark Finding for Review"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Measure Findings"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Medium Severity Findings"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Medium Week to Week"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Metrics Overview"
+msgstr ""
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Mitigation Time"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Nb occurences"
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "New Endpoint"
+msgstr ""
+
+#: templates/dojo/dev_env.html
+msgid "New Environment"
+msgstr ""
+
+#: templates/dojo/test_type.html
+msgid "New Test Type"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Newest (queue pos.)"
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "No Changes"
+msgstr ""
+
+#: github/templates/dojo/github.html
+msgid "No GitHub configurations found."
+msgstr ""
+
+#: templates/dojo/jira.html
+msgid "No JIRA instances found."
+msgstr ""
+
+#: templates/dojo/note_type.html
+msgid "No Note types found."
+msgstr ""
+
+#: notifications/templates/notifications/view_notification_webhooks.html
+msgid "No Notification Webook found."
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "No Questionnaires found."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "No Risk Acceptances found."
+msgstr ""
+
+#: templates/dojo/sla_config.html
+msgid "No SLA configurations found."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "No Tests found."
+msgstr ""
+
+#: templates/dojo/engagement.html
+msgid "No active engagements"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/delete_questionnaire.html
+msgid "No answers found."
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "No endpoints found."
+msgstr ""
+
+#: templates/dojo/view_endpoint.html
+msgid "No endpoints."
+msgstr ""
+
+#: templates/dojo/view_presets.html
+msgid "No engagement presets configured."
+msgstr ""
+
+#: templates/dojo/engagements_all.html
+msgid "No engagements found"
+msgstr ""
+
+#: templates/dojo/dev_env.html
+msgid "No environments found."
+msgstr ""
+
+#: templates/dojo/templates.html
+msgid "No finding templates found."
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "No findings associated with this Risk Acceptance."
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "No hosts found."
+msgstr ""
+
+#: templates/dojo/snippets/file_images.html
+msgid "No images found."
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "No notes saved."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "No test notes found."
+msgstr ""
+
+#: templates/dojo/test_type.html
+msgid "No test types found."
+msgstr ""
+
+#: templates/dojo/regulations.html
+msgid "No tool type configurations found."
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "No update history found for this object"
+msgstr ""
+
+#: templates/dojo/view_product_details.html
+msgid "Not Enforced"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Note Log"
+msgstr ""
+
+#: templates/dojo/note_type.html
+msgid "Note Type List"
+msgstr ""
+
+#: notifications/templates/notifications/view_notification_webhooks.html
+msgid "Notification Webhook List"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Number Responses"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Number of findings"
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Object ID"
+msgstr ""
+
+#: templates/dojo/view_objects_eng.html
+msgid "Object Type"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Oldest (queue pos.)"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE Vulnerabilities"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE Vulnerabilities Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE vulnerabilities overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open Day to Day by Severity"
+msgstr ""
+
+#: templates/dojo/request_endpoint_report.html
+msgid "Open Products"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open findings"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open findings burndown overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open, Closed, and Risk Accepted Findings Week to Week Overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Open, Closed, and Risk Accepted Week to Week"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Opened This Week"
+msgstr ""
+
+#: templates/dojo/product_type_pdf_report.html
+msgid "Opened bug count by month"
+msgstr ""
+
+#: templates/dojo/view_endpoint.html
+msgid "Opened findings count by month"
+msgstr ""
+
+#: templates/dojo/url/list.html
+msgid "Overall Status"
+msgstr ""
+
+#: templates/dojo/custom_html_toc.html
+msgid "Page Break"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Per-task purge is capped at"
+msgstr ""
+
+#: templates/dojo/view_objects_eng.html
+msgid "Percent Unchanged"
+msgstr ""
+
+#: templates/dojo/close_finding.html
+msgid "Please add atleast one note from the following note type(s):"
+msgstr ""
+
+#: templates/dojo/defect_finding_review.html
+msgid "Please provide a description on why the finding should be closed or marked as not fixed."
+msgstr ""
+
+#: templates/dojo/close_finding.html
+msgid "Please provide a reason why this finding is being closed."
+msgstr ""
+
+#: templates/dojo/review_finding.html
+msgid "Please provide a reason why this finding needs to be reviewed."
+msgstr ""
+
+#: templates/dojo/remediation_date.html
+msgid "Please provide the date the Finding will be remediated in the environment it was discovered."
+msgstr ""
+
+#: auditlog/templates/dojo/action_history.html
+msgid "PostgreSQL History (pghistory)"
+msgstr ""
+
+#: templates/dojo/product_pdf_report.html
+msgid "Product Metrics"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Project Key:"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Purge queue"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Push Notes:"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Question Count"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/view_survey.html
+msgid "Questionnaire has not been answered."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Re-Upload Scan Results"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Read-only. Configured via environment variables:"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Redis Broker"
+msgstr ""
+
+#: templates/dojo/new_dev_env.html
+msgid "Register a new Environment"
+msgstr ""
+
+#: templates/dojo/new_test_type.html
+msgid "Register a new Test Type"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Reopen Engagement"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Replace File"
+msgstr ""
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Replace all"
+msgstr ""
+
+#: templates/dojo/report_builder.html
+msgid "Report Format"
+msgstr ""
+
+#: templates/dojo/request_report.html
+msgid "Report Options"
+msgstr ""
+
+#: templates/dojo/form_fields.html
+msgid "Required fields are marked with an asterisk"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Restart SLA"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Restore Verified"
+msgstr ""
+
+#: templates/dojo/defect_finding_review.html
+msgid "Review Finding from Jira"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Risk Accepted This Month"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Risk Accepted This Week"
+msgstr ""
+
+#: templates/dojo/add_risk_acceptance.html
+msgid "Risk acceptance"
+msgstr ""
+
+#: templates/dojo/migrate_endpoints.html
+msgid "Run migration"
+msgstr ""
+
+#: templates/dojo/sla_config.html
+msgid "SLA Configurations"
+msgstr ""
+
+#: templates/dojo/add_template.html
+msgid "Save Template"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Scanner Confidence"
+msgstr ""
+
+#: templates/dojo/add_risk_acceptance.html
+msgid "Select the findings that apply to this acceptance. These findings will be automatically deactivated."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Sensitive Data"
+msgstr ""
+
+#: templates/dojo/view_product_details.html
+msgid "Service Level Agreement"
+msgstr ""
+
+#: templates/base.html
+msgid "Session Expiring Soon"
+msgstr ""
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Share Questionnaire"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Share Questionnaire Link"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Short Description"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Sink Filepath"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Sink Line Number"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Sink Object"
+msgstr ""
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "SonarQube Status"
+msgstr ""
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "SonarQube Transition History"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Source Filepath"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Source Line Number"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Source Object"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "Start Date"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Steps To Reproduce"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "Task name"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "Team Lead"
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "Test Notes"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Test Report"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Test Strategy"
+msgstr ""
+
+#: templates/dojo/view_presets.html
+msgid "Test Type"
+msgstr ""
+
+#: templates/dojo/test_type.html
+msgid "Test Type List"
+msgstr ""
+
+#: templates/dojo/engagement_pdf_report.html
+msgid "Testing Notes"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Testing scope not specified."
+msgstr ""
+
+#: templates/dojo/test_pdf_report.html
+msgid "The engagement also included the following tests which are not reported here:"
+msgstr ""
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "The engagement also included the following tests which may be reported here:"
+msgstr ""
+
+#: templates/dojo/product_pdf_report.html
+msgid "The engagement included the following tests:"
+msgstr ""
+
+#: templates/dojo/request_report.html
+msgid "The findings listed below will be included in the report. Use the filters above to fine tune the results."
+msgstr ""
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "The following graphs represents the overall state of the product."
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "The following table contains a breakdown of critical findings per week."
+msgstr ""
+
+#: templates/dojo/product_type_pdf_report.html
+msgid "The test strategy for this engagement can be viewed at"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "There is no description."
+msgstr ""
+
+#: templates/disabled.html
+msgid "This feature is currently down for maintenance and evaluation. We apologize for the inconvenience."
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE Vulnerabilities"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE Vulnerabilities Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE vulnerabilities overview"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Total Findings"
+msgstr ""
+
+#: templates/dojo/view_objects.html
+msgid "Tracked Files, Paths and Artifacts"
+msgstr ""
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Transitions applied"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Trending Open Bug Count"
+msgstr ""
+
+#: templates/dojo/view_engineer.html
+msgid "Trending Risk Accepted Bug Count"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "Upload Threat Model"
+msgstr ""
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Uploaded Proof"
+msgstr ""
+
+#: templates/dojo/templates.html
+msgid "Use This Template"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Accepted Findings"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Active and Verified Findings"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "View Last 7 Days Findings"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "View Locations"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Mitigated Findings"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "View Open Findings"
+msgstr ""
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "View Risk Acceptance"
+msgstr ""
+
+#: templates/dojo/product.html
+msgid "View Vulnerable Locations"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Vuln ID from tool"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "Vuln Publish date"
+msgstr ""
+
+#: templates/dojo/finding_pdf_report.html
+msgid "Vulnerability IDs"
+msgstr ""
+
+#: templates/dojo/endpoint_pdf_report.html
+msgid "Vulnerable Services"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Week to Week by Severity"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly Findings Activity Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly Findings by Severity Overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly High Severity Findings Breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly High Severity Findings Overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly activity of findings reported"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly activity of reported findings overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly critical findings breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly critical findings overview"
+msgstr ""
+
+#: templates/dojo/dashboard-metrics.html
+msgid "Weekly findings activity Breakdown"
+msgstr ""
+
+#: templates/dojo/dashboard.html
+msgid "Weekly findings activity breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly findings breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly findings by severity breakdown"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly medium severity findings Overview"
+msgstr ""
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly medium severity findings breakdown"
+msgstr ""
+
+#: templates/base.html
+msgid "Your session is about to expire due to inactivity."
+msgstr ""
+
+#: templates/dojo/report_filter_snippet.html
+msgid "[Clear Filters]"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "management command:"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "no findings"
+msgstr ""
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "no tests"
+msgstr ""
+
+#: templates/dojo/celery_status.html
+msgid "per action and processed in batches of"
+msgstr ""
+
+#: templates/dojo/view_engagements.html
+msgid "to add a new engagement."
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "to add tests."
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "to close the finding."
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "to edit any finding,"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "to edit this engagement. Type"
+msgstr ""
+
+#: templates/dojo/view_eng.html
+msgid "to import scan results or"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "to navigate to the previous or next finding,"
+msgstr ""
+
+#: templates/dojo/view_finding.html
+msgid "to verify, and"
+msgstr ""

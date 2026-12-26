@@ -171,7 +171,7 @@ class JIRAProjectForm(forms.ModelForm):
         label=_("Send SLA notifications as comment?"),
         help_text=_("Inherit from Jira instance follows the Jira instance's 'Globally send SLA notifications as comment?' setting. Always send and Never send override it for this Jira project."),
     )
-    jira_instance = forms.ModelChoiceField(queryset=JIRA_Instance.objects.all(), label="JIRA Instance", required=False)
+    jira_instance = forms.ModelChoiceField(queryset=JIRA_Instance.objects.all(), label=_("JIRA Instance"), required=False)
     issue_template_dir = forms.ChoiceField(required=False,
                                        choices=JIRA_TEMPLATE_CHOICES,
                                        help_text="Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")
@@ -355,7 +355,7 @@ class JIRAFindingForm(forms.Form):
         else:
             self.fields["push_to_jira"].help_text = "Checking this will overwrite content of your JIRA issue, or create one."
 
-        self.fields["push_to_jira"].label = "Push to JIRA"
+        self.fields["push_to_jira"].label = _("Push to JIRA")
         if self.push_all:
             # This will show the checkbox as checked and greyed out, this way the user is aware
             # that issues will be pushed to JIRA, given their product-level settings.
@@ -448,11 +448,11 @@ class JIRAFindingForm(forms.Form):
                 if len(jira_issues) > 0:
                     raise ValidationError("JIRA issue " + jira_issue_key_new + " already linked to " + reverse("view_finding", args=(jira_issues[0].finding_id,)))
 
-    jira_issue = forms.CharField(required=False, label="Linked JIRA Issue",
+    jira_issue = forms.CharField(required=False, label=_("Linked JIRA Issue"),
                 validators=[validators.RegexValidator(
                     regex=r"^[A-Z][A-Z_0-9]+-\d+$",
                     message="JIRA issue key must be in XXXX-nnnn format ([A-Z][A-Z_0-9]+-\\d+)")])
-    push_to_jira = forms.BooleanField(required=False, label="Push to JIRA")
+    push_to_jira = forms.BooleanField(required=False, label=_("Push to JIRA"))
 
 
 class JIRAImportScanForm(forms.Form):
@@ -470,7 +470,7 @@ class JIRAImportScanForm(forms.Form):
             self.fields["push_to_jira"].widget.attrs["checked"] = "checked"
             self.fields["push_to_jira"].disabled = True
 
-    push_to_jira = forms.BooleanField(required=False, label="Push to JIRA", help_text="Checking this will create a new jira issue for each new finding.")
+    push_to_jira = forms.BooleanField(required=False, label=_("Push to JIRA"), help_text="Checking this will create a new jira issue for each new finding.")
 
 
 class JIRAEngagementForm(forms.Form):

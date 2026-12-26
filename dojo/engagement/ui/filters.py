@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy as _
+
 from django_filters import (
     BooleanFilter,
     CharFilter,
@@ -32,7 +34,7 @@ class EngagementDirectFilterHelper(FilterSet):
     version = CharFilter(field_name="version", lookup_expr="icontains", label="Engagement version")
     test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
     product__name = CharFilter(lookup_expr="icontains", label=labels.ASSET_FILTERS_NAME_CONTAINS_LABEL)
-    status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label="Status")
+    status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label=_("Status"))
     tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
     not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
     has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
@@ -130,7 +132,7 @@ class EngagementFilterHelper(FilterSet):
         null_label="Empty")
     engagement__status = MultipleChoiceFilter(
         choices=ENGAGEMENT_STATUS_CHOICES,
-        label="Status")
+        label=_("Status"))
     o = OrderingFilter(
         # tuple-mapping retains order
         fields=(
@@ -180,7 +182,7 @@ class ProductEngagementsFilter(DojoFilter):
     engagement__version = CharFilter(field_name="version", lookup_expr="icontains", label="Engagement version")
     engagement__test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
     engagement__status = MultipleChoiceFilter(field_name="status", choices=ENGAGEMENT_STATUS_CHOICES,
-                                              label="Status")
+                                              label=_("Status"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -231,7 +233,7 @@ class ProductEngagementFilterHelper(FilterSet):
     version = CharFilter(lookup_expr="icontains", label="Engagement version")
     test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
     name = CharFilter(lookup_expr="icontains")
-    status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label="Status")
+    status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label=_("Status"))
     target_start = DateRangeFilter()
     target_end = DateRangeFilter()
     tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
@@ -288,7 +290,7 @@ class ProductEngagementFilterWithoutObjectLookups(ProductEngagementFilterHelper,
 
 
 class EngagementTestFilterHelper(FilterSet):
-    version = CharFilter(lookup_expr="icontains", label="Version")
+    version = CharFilter(lookup_expr="icontains", label=_("Version"))
     # Declared always and dropped per request when the instance does not track import history
     # (_drop_untracked_filters): a class body runs once per process.
     test_import__version = CharFilter(field_name="test_import__version", lookup_expr="icontains", label="Reimported Version")

@@ -9,8 +9,7 @@
                 <div class="panel panel-default">
                     <div class="panel-heading tight">
                         <h4>
-                            <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>PostgreSQL History (pghistory)
-                            <div class="dropdown pull-right">
+                            <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>{% trans "PostgreSQL History (pghistory)" %}<div class="dropdown pull-right">
                                 <button id="show-pghistory-filters" data-toggle="collapse" data-target="#pghistory-filters" class="btn btn-primary toggle-filters" aria-label="Filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             </div>
                         </h4>
@@ -29,10 +28,10 @@
                                 <th>Object</th>
                                 <th>User</th>
                                 <th>URL</th>
-                                <th>IP Address</th>
+                                <th>{% trans "IP Address" %}</th>
                                 <th>Data</th>
                                 <th>Context</th>
-                                <th>Object ID</th>
+                                <th>{% trans "Object ID" %}</th>
                                 <th>Changes</th>
                             </tr>
                             {% for h in pghistory_history %}
@@ -84,7 +83,7 @@
                                     </td>
                                     <td>
                                         {% if h.pgh_label == "initial_backfill" %}
-                                            <span class="badge badge-info">Initial Backfill</span>
+                                            <span class="badge badge-info">{% trans "Initial Backfill" %}</span>
                                         {% elif h.pgh_diff %}
                                             <div>
                                                 {% for field, values in h.pgh_diff.items %}
@@ -113,7 +112,7 @@
                                                 {% endfor %}
                                             </div>
                                         {% else %}
-                                            <span class="text-muted">No Changes</span>
+                                            <span class="text-muted">{% trans "No Changes" %}</span>
                                         {% endif %}
                                     </td>
                                 </tr>
@@ -130,8 +129,7 @@
                 <div class="panel panel-default">
                     <div class="panel-heading tight">
                         <h4>
-                            <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>Audit Log History (django-auditlog)
-                            <div class="dropdown pull-right">
+                            <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>{% trans "Audit Log History (django-auditlog)" %}<div class="dropdown pull-right">
                                 <button id="show-filters" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters" aria-label="Filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             </div>
                         </h4>
@@ -169,7 +167,7 @@
             {% endif %}
 
             {% if not pghistory_history and not auditlog_history %}
-                <p class="text-center">No update history found for this object</p>
+                <p class="text-center">{% trans "No update history found for this object" %}</p>
             {% endif %}
         </div>
     </div>

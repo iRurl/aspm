@@ -9480,3 +9480,1431 @@ msgstr "发现 %(root)s 本身就是重复项，因此无法将此发现标记�
 #: dojo/deprecations.py
 msgid "GitHub Integrations"
 msgstr "GitHub 集成"
+
+#: templates/dojo/view_eng.html
+msgid "(private to you)"
+msgstr "（仅自己可见）"
+
+#: templates/dojo/view_finding.html
+msgid "... more below ..."
+msgstr "……下文更多……"
+
+#: templates/403.html
+msgid "...looks like you don't have permission to do that."
+msgstr "……看来您没有执行此操作的权限。"
+
+#: templates/400.html
+msgid "...something went wrong."
+msgstr "……出现了一些问题。"
+
+#: templates/500.html
+msgid "...this was unexpected."
+msgstr "……发生了意外错误。"
+
+#: templates/404.html
+msgid "...we can't find what you're looking for."
+msgstr "……找不到您要访问的内容。"
+
+#: templates/base.html
+msgid "3-Clause BSD License"
+msgstr "3-Clause BSD 许可证"
+
+#: templates/400.html
+msgid "400 Bad Request"
+msgstr "400 错误请求"
+
+#: templates/404.html
+msgid "404 Not Found"
+msgstr "404 未找到"
+
+#: templates/500.html
+msgid "500 Internal Server Error"
+msgstr "500 内部服务器错误"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Accept Additional Findings"
+msgstr "接受其他发现项"
+
+#: templates/dojo/url/list.html
+msgid "Active (Total) Products"
+msgstr "活动产品（总数）"
+
+#: templates/defectDojo-engagement-survey/add_choices.html
+msgid "Add Choice"
+msgstr "添加选项"
+
+#: templates/dojo/add_endpoint.html
+msgid "Add Endpoint"
+msgstr "添加端点"
+
+#: templates/dojo/view_eng.html
+msgid "Add Engagement Preset"
+msgstr "添加测试活动预设"
+
+#: templates/dojo/view_eng.html
+msgid "Add Finding to Test"
+msgstr "向测试添加发现项"
+
+#: templates/dojo/add_findings.html
+msgid "Add Findings to a Test"
+msgstr "向测试添加发现项"
+
+#: github/templates/dojo/github.html
+msgid "Add GitHub Configuration"
+msgstr "添加 GitHub 配置"
+
+#: templates/dojo/jira.html
+msgid "Add Jira Instance"
+msgstr "添加 Jira 实例"
+
+#: templates/dojo/jira.html
+msgid "Add Jira Instance (Advanced)"
+msgstr "添加 Jira 实例（高级）"
+
+#: templates/dojo/view_endpoint.html
+msgid "Add Metadata"
+msgstr "添加元数据"
+
+#: templates/dojo/product.html
+msgid "Add New Engagement"
+msgstr "添加新测试活动"
+
+#: templates/dojo/product.html
+msgid "Add New Location"
+msgstr "添加新位置"
+
+#: templates/dojo/sla_config.html
+msgid "Add SLA Configuration"
+msgstr "添加 SLA 配置"
+
+#: templates/dojo/view_eng.html
+msgid "Add Tests"
+msgstr "添加测试"
+
+#: templates/defectDojo-engagement-survey/add_survey.html
+msgid "Add Unlinked Questionnaire"
+msgstr "添加未关联的问卷"
+
+#: github/templates/dojo/new_github.html
+msgid "Add a GitHub Configuration"
+msgstr "添加 GitHub 配置"
+
+#: templates/dojo/new_jira.html
+msgid "Add a JIRA Configuration"
+msgstr "添加 JIRA 配置"
+
+#: templates/dojo/new_jira_advanced.html
+msgid "Add a JIRA Configuration (Advanced)"
+msgstr "添加 JIRA 配置（高级）"
+
+#: templates/dojo/view_eng.html
+msgid "Add a Test Strategy"
+msgstr "添加测试策略"
+
+#: templates/dojo/add_note_type.html
+msgid "Add a new Note Type"
+msgstr "添加新备注类型"
+
+#: notifications/templates/notifications/add_notification_webhook.html
+msgid "Add a new Notification Webhook"
+msgstr "添加新通知 Webhook"
+
+#: templates/dojo/new_sla_config.html
+msgid "Add an SLA Configuration"
+msgstr "添加 SLA 配置"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Add findings as accepted:"
+msgstr "将发现项添加为已接受："
+
+#: templates/dojo/new_regulation.html
+msgid "Add new regulation"
+msgstr "添加新法规"
+
+#: templates/dojo/remediation_date.html
+msgid "Add or Edit a Planned Remediation Date"
+msgstr "添加或编辑计划修复日期"
+
+#: templates/dojo/regulations.html
+msgid "Add regulation"
+msgstr "添加法规"
+
+#: templates/dojo/view_finding.html
+msgid "Additional CWEs"
+msgstr "其他 CWE"
+
+#: templates/dojo/view_eng.html
+msgid "Additional Features"
+msgstr "其他功能"
+
+#: templates/dojo/view_endpoint.html
+msgid "Additional Information"
+msgstr "附加信息"
+
+#: templates/dojo/view_finding.html
+msgid "Additional Vulnerability Ids"
+msgstr "其他漏洞 ID"
+
+#: templates/dojo/product_metrics.html
+msgid "Age in days"
+msgstr "存在天数"
+
+#: templates/dojo/view_engineer.html
+msgid "Age of Open Issues (Critical and High Only)"
+msgstr "未解决问题存在时长（仅严重和高）"
+
+#: templates/dojo/view_finding.html
+msgid "Alert: Please review this finding to verify if the defect is remediated."
+msgstr "提醒：请复查此发现项，确认缺陷是否已修复。"
+
+#: templates/dojo/view_finding.html
+msgid "Alert: This Finding is under review and may not be 100% accurate."
+msgstr "提醒：此发现项正在审核中，可能不完全准确。"
+
+#: templates/dojo/view_engineer.html
+msgid "All Issues"
+msgstr "所有问题"
+
+#: templates/defectDojo-engagement-survey/add_survey.html
+msgid "All available questionnaires have been added to this engagement."
+msgstr "所有可用问卷均已添加到此测试活动。"
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Allowable meta is totally arbitray such that any column:row pair will be added to endpoints associated to the product"
+msgstr "允许的元数据完全自定义，任何「列:行」键值对都将添加到与该产品关联的端点上"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Answer Questionnaire"
+msgstr "填写问卷"
+
+#: templates/dojo/delete_cicd_infrastructure.html
+msgid "Any engagements referencing this infrastructure will have the reference cleared."
+msgstr "引用此基础设施的测试活动将被清除引用。"
+
+#: templates/dojo/view_engineer.html
+msgid "Application Name"
+msgstr "应用名称"
+
+#: templates/dojo/report_filter_snippet.html
+msgid "Apply Filters"
+msgstr "应用筛选"
+
+#: templates/dojo/apply_finding_template.html
+msgid "Apply template to a Finding"
+msgstr "将模板应用于发现项"
+
+#: templates/dojo/delete_cicd_infrastructure.html
+msgid "Are you sure you want to delete"
+msgstr "确定要删除吗"
+
+#: templates/dojo/product_pdf_report.html
+msgid "Assessed by:"
+msgstr "评估人："
+
+#: templates/dojo/product_pdf_report.html
+msgid "Assessment Details"
+msgstr "评估详情"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Audit Log History (django-auditlog)"
+msgstr "审计日志历史记录（django-auditlog）"
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Audit Time"
+msgstr "审计时间"
+
+#: templates/dojo/report_builder.html
+msgid "Available Widgets"
+msgstr "可用组件"
+
+#: templates/dojo/url/list.html
+msgid "Bulk Mitigate"
+msgstr "批量缓解"
+
+#: templates/dojo/product_metrics.html
+msgid "CWE category"
+msgstr "CWE 类别"
+
+#: templates/dojo/celery_status.html
+msgid "Celery Settings"
+msgstr "Celery 设置"
+
+#: templates/dojo/celery_status.html
+msgid "Celery Worker"
+msgstr "Celery 工作进程"
+
+#: templates/dojo/view_objects_eng.html
+msgid "Change Type"
+msgstr "变更类型"
+
+#: templates/dojo/view_eng.html
+msgid "Checklist has not been completed."
+msgstr "检查清单尚未完成。"
+
+#: templates/dojo/clear_finding_review.html
+msgid "Clear Finding Review"
+msgstr "清除发现项审核"
+
+#: templates/dojo/view_eng.html
+msgid "Close Engagement"
+msgstr "关闭测试活动"
+
+#: templates/dojo/close_finding.html
+msgid "Close a Finding"
+msgstr "关闭发现项"
+
+#: templates/dojo/view_engineer.html
+msgid "Closed This Week"
+msgstr "本周已关闭"
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Combine all"
+msgstr "合并全部"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Completion Date"
+msgstr "完成日期"
+
+#: templates/dojo/view_finding.html
+msgid "Component Name"
+msgstr "组件名称"
+
+#: templates/dojo/view_finding.html
+msgid "Component Version"
+msgstr "组件版本"
+
+#: templates/dojo/view_eng.html
+msgid "Copy Engagement"
+msgstr "复制测试活动"
+
+#: templates/dojo/view_finding.html
+msgid "Copy Finding"
+msgstr "复制发现项"
+
+#: templates/dojo/url/create.html
+msgid "Create Endpoint"
+msgstr "创建端点"
+
+#: templates/defectDojo-engagement-survey/create_questionnaire.html
+msgid "Create New Questionnaire"
+msgstr "创建新问卷"
+
+#: templates/defectDojo-engagement-survey/list_questions.html
+msgid "Create Question"
+msgstr "创建问题"
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Create Questionnaire"
+msgstr "创建问卷"
+
+#: templates/dojo/product_metrics.html
+msgid "Critical Findings"
+msgstr "严重发现项"
+
+#: templates/dojo/product_metrics.html
+msgid "Critical Week to Week"
+msgstr "严重级别周环比"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Current File"
+msgstr "当前文件"
+
+#: templates/dojo/view_eng.html
+msgid "Data Input"
+msgstr "数据输入"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Date Added"
+msgstr "添加日期"
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Date Discovered"
+msgstr "发现日期"
+
+#: templates/dojo/view_finding.html
+msgid "Date Mitigated"
+msgstr "缓解日期"
+
+#: templates/dojo/view_finding.html
+msgid "Date discovered"
+msgstr "发现日期"
+
+#: templates/dojo/view_engineer.html
+msgid "Days Open"
+msgstr "未关闭天数"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Decision & Recommendation"
+msgstr "决策与建议"
+
+#: templates/dojo/import_scan_results.html
+msgid "DefectDojo accepts:"
+msgstr "DefectDojo 接受："
+
+#: templates/base.html
+msgid "DefectDojo is licensed under the"
+msgstr "DefectDojo 依据以下许可证授权："
+
+#: templates/dojo/view_eng.html
+msgid "Delete Engagement"
+msgstr "删除测试活动"
+
+#: templates/dojo/view_finding.html
+msgid "Delete Finding"
+msgstr "删除发现项"
+
+#: templates/dojo/delete_finding_group.html
+msgid "Delete Finding Group"
+msgstr "删除发现项组"
+
+#: github/templates/dojo/delete_github.html
+msgid "Delete GitHub"
+msgstr "删除 GitHub"
+
+#: templates/dojo/delete_jira.html
+msgid "Delete JIRA"
+msgstr "删除 JIRA"
+
+#: notifications/templates/notifications/delete_notification_webhook.html
+msgid "Delete Notification Webhook"
+msgstr "删除通知 Webhook"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Delete Questionnaire"
+msgstr "删除问卷"
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Delete Risk Acceptance"
+msgstr "删除风险接受"
+
+#: templates/dojo/add_template.html
+msgid "Delete Template"
+msgstr "删除模板"
+
+#: templates/dojo/delete_object.html
+msgid "Delete Tracked File, Folder or Artifact"
+msgstr "删除跟踪的文件、文件夹或制品"
+
+#: templates/defectDojo-engagement-survey/delete_questionnaire.html
+msgid "Deleting this Questionnaire will remove any answers associated with it. These relationships are listed below:"
+msgstr "删除此问卷将移除与其关联的所有答案。相关关系如下所列："
+
+#: templates/base.html
+msgid "Dependencies Notice."
+msgstr "依赖声明。"
+
+#: templates/base.html
+msgid "Detailed DefectDojo documentation can be found in our"
+msgstr "详细的 DefectDojo 文档可在我们的"
+
+#: templates/dojo/product_metrics.html
+msgid "Detailed Metrics"
+msgstr "详细指标"
+
+#: templates/dojo/note_type.html
+msgid "Disable Note Type"
+msgstr "停用备注类型"
+
+#: templates/dojo/test_pdf_report.html
+msgid "Dojo ID"
+msgstr "Dojo ID"
+
+#: templates/dojo/view_eng.html
+msgid "Download Threat Model"
+msgstr "下载威胁模型"
+
+#: templates/dojo/view_finding.html
+msgid "Duplicate Cluster"
+msgstr "重复项集群"
+
+#: templates/dojo/view_endpoint.html
+msgid "Edit Endpoint"
+msgstr "编辑端点"
+
+#: templates/dojo/view_eng.html
+msgid "Edit Engagement"
+msgstr "编辑测试活动"
+
+#: templates/dojo/view_finding.html
+msgid "Edit Finding"
+msgstr "编辑发现项"
+
+#: templates/dojo/edit_jira.html
+msgid "Edit JIRA Configuration"
+msgstr "编辑 JIRA 配置"
+
+#: templates/dojo/edit_metadata.html
+msgid "Edit Metadata"
+msgstr "编辑元数据"
+
+#: templates/dojo/note_type.html
+msgid "Edit Note Type"
+msgstr "编辑备注类型"
+
+#: notifications/templates/notifications/edit_notification_webhook.html
+msgid "Edit Notification Webhook"
+msgstr "编辑通知 Webhook"
+
+#: templates/dojo/edit_regulation.html
+msgid "Edit Regulation Configuration"
+msgstr "编辑法规配置"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Edit Responses"
+msgstr "编辑回复"
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Edit Risk Acceptance"
+msgstr "编辑风险接受"
+
+#: templates/dojo/edit_sla_config.html
+msgid "Edit SLA Configuration"
+msgstr "编辑 SLA 配置"
+
+#: templates/dojo/edit_test.html
+msgid "Edit Test Details"
+msgstr "编辑测试详情"
+
+#: templates/dojo/edit_object.html
+msgid "Edit Tracked Files"
+msgstr "编辑跟踪文件"
+
+#: templates/dojo/edit_finding.html
+msgid "Edit a Finding"
+msgstr "编辑发现项"
+
+#: templates/dojo/note_type.html
+msgid "Enable Note Type"
+msgstr "启用备注类型"
+
+#: templates/dojo/test_pdf_report.html
+msgid "End Date"
+msgstr "结束日期"
+
+#: templates/dojo/finding_pdf_report.html
+msgid "Endpoint Finding Count"
+msgstr "端点发现项数量"
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "Endpoint Findings"
+msgstr "端点发现项"
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Endpoint Meta Importer"
+msgstr "端点元数据导入器"
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Endpoint Meta Importer is a very simple CSV mapping that can apply meta data to Endpoints in the form of column:row to tags and DojoMeta"
+msgstr "端点元数据导入器是一种简单的 CSV 映射，可将「列:行」形式的元数据作为标签和 DojoMeta 应用到端点上"
+
+#: templates/dojo/product_pdf_report.html
+msgid "Engagement Details"
+msgstr "测试活动详情"
+
+#: templates/dojo/test_pdf_report.html
+msgid "Engagement Finding Count"
+msgstr "测试活动发现项数量"
+
+#: templates/dojo/engagements_all.html
+msgid "Engagement Name"
+msgstr "测试活动名称"
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "Engagement Report"
+msgstr "测试活动报告"
+
+#: templates/dojo/dev_env.html
+msgid "Environment List"
+msgstr "环境列表"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Expiration handled"
+msgstr "已处理过期"
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "Expire Now"
+msgstr "立即过期"
+
+#: templates/disabled.html
+msgid "Feature Disabled"
+msgstr "功能已停用"
+
+#: templates/dojo/snippets/endpoints.html
+msgid "File Path"
+msgstr "文件路径"
+
+#: templates/dojo/test_pdf_report.html
+msgid "Finding Age"
+msgstr "发现项存在时长"
+
+#: templates/dojo/product_metrics.html
+msgid "Finding Age Breakdown"
+msgstr "发现项存在时长明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Finding Age Overview"
+msgstr "发现项存在时长概览"
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Finding Date updated"
+msgstr "发现项更新日期"
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Finding Status"
+msgstr "发现项状态"
+
+#: templates/dojo/new_jira.html
+msgid "Finding severity mappings and other options can be edited after configuration is complete."
+msgstr "配置完成后可编辑发现项严重程度映射和其他选项。"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Findings Accepted"
+msgstr "已接受发现项"
+
+#: templates/dojo/product_metrics.html
+msgid "Findings Count"
+msgstr "发现项数量"
+
+#: templates/dojo/product.html
+msgid "Findings Report"
+msgstr "发现项报告"
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by Test Type"
+msgstr "按测试类型统计发现项"
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by Test Type Breakdown"
+msgstr "按测试类型统计发现项明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Findings by test type overview"
+msgstr "按测试类型统计发现项概览"
+
+#: templates/dojo/view_finding.html
+msgid "Fixed Version"
+msgstr "修复版本"
+
+#: templates/dojo/request_endpoint_report.html
+msgid "Generate Product Endpoint Report"
+msgstr "生成产品端点报告"
+
+#: templates/dojo/filter_snippet.html
+msgid "Generate Report"
+msgstr "生成报告"
+
+#: templates/dojo/product.html
+msgid "GitHub Configuration"
+msgstr "GitHub 配置"
+
+#: github/templates/dojo/github.html
+msgid "GitHub Configuration List"
+msgstr "GitHub 配置列表"
+
+#: templates/base.html
+msgid "GitHub Pages"
+msgstr "GitHub Pages"
+
+#: templates/dojo/edit_finding.html
+msgid "GitHub issue"
+msgstr "GitHub 议题"
+
+#: templates/dojo/endpoint_meta_importer.html
+msgid "Here is an example:"
+msgstr "示例如下："
+
+#: templates/dojo/product_metrics.html
+msgid "High Week to Week"
+msgstr "高级别周环比"
+
+#: templates/dojo/product_metrics.html
+msgid "High severity findings"
+msgstr "高严重程度发现项"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "IP Address"
+msgstr "IP 地址"
+
+#: templates/dojo/celery_status.html
+msgid "If you want more advanced Celery management and monitoring, consider using the"
+msgstr "如需更高级的 Celery 管理与监控，请考虑使用"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Initial Backfill"
+msgstr "初始回填"
+
+#: templates/dojo/view_finding.html
+msgid "Injected Parameter(s)"
+msgstr "注入参数"
+
+#: templates/dojo/new_eng.html
+msgid "JIRA Epic"
+msgstr "JIRA 史诗"
+
+#: templates/dojo/jira.html
+msgid "JIRA Instances"
+msgstr "JIRA 实例"
+
+#: templates/dojo/new_eng.html
+msgid "JIRA Project"
+msgstr "JIRA 项目"
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Keep all"
+msgstr "全部保留"
+
+#: templates/dojo/product.html
+msgid "Last Assessed:"
+msgstr "上次评估："
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Last Modified"
+msgstr "上次修改"
+
+#: templates/dojo/view_finding.html
+msgid "Line Number"
+msgstr "行号"
+
+#: templates/defectDojo-engagement-survey/existing_engagement.html
+msgid "Link Questionnaire to Existing Engagement"
+msgstr "将问卷关联到现有测试活动"
+
+#: templates/defectDojo-engagement-survey/add_engagement.html
+msgid "Link Questionnaire to New Engagement"
+msgstr "将问卷关联到新测试活动"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Link to a Different Engagement"
+msgstr "链接到另一个测试活动"
+
+#: templates/dojo/product_metrics.html
+msgid "Loading Finding Burndown Metrics..."
+msgstr "正在加载发现项燃尽指标……"
+
+#: templates/dojo/product.html
+msgid "Location Report"
+msgstr "位置报告"
+
+#: templates/dojo/review_finding.html
+msgid "Mark Finding for Review"
+msgstr "标记发现项待审核"
+
+#: templates/dojo/product_metrics.html
+msgid "Measure Findings"
+msgstr "发现项度量"
+
+#: templates/dojo/product_metrics.html
+msgid "Medium Severity Findings"
+msgstr "中严重程度发现项"
+
+#: templates/dojo/product_metrics.html
+msgid "Medium Week to Week"
+msgstr "中级别周环比"
+
+#: templates/dojo/product_metrics.html
+msgid "Metrics Overview"
+msgstr "指标概览"
+
+#: templates/dojo/snippets/endpoints.html
+msgid "Mitigation Time"
+msgstr "缓解时间"
+
+#: templates/dojo/view_finding.html
+msgid "Nb occurences"
+msgstr "出现次数"
+
+#: templates/dojo/url/list.html
+msgid "New Endpoint"
+msgstr "新端点"
+
+#: templates/dojo/dev_env.html
+msgid "New Environment"
+msgstr "新环境"
+
+#: templates/dojo/test_type.html
+msgid "New Test Type"
+msgstr "新测试类型"
+
+#: templates/dojo/celery_status.html
+msgid "Newest (queue pos.)"
+msgstr "最新（队列位置）"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "No Changes"
+msgstr "无变更"
+
+#: github/templates/dojo/github.html
+msgid "No GitHub configurations found."
+msgstr "未找到 GitHub 配置。"
+
+#: templates/dojo/jira.html
+msgid "No JIRA instances found."
+msgstr "未找到 JIRA 实例。"
+
+#: templates/dojo/note_type.html
+msgid "No Note types found."
+msgstr "未找到备注类型。"
+
+#: notifications/templates/notifications/view_notification_webhooks.html
+msgid "No Notification Webook found."
+msgstr "未找到通知 Webhook。"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "No Questionnaires found."
+msgstr "未找到问卷。"
+
+#: templates/dojo/view_eng.html
+msgid "No Risk Acceptances found."
+msgstr "未找到风险接受。"
+
+#: templates/dojo/sla_config.html
+msgid "No SLA configurations found."
+msgstr "未找到 SLA 配置。"
+
+#: templates/dojo/view_eng.html
+msgid "No Tests found."
+msgstr "未找到测试。"
+
+#: templates/dojo/engagement.html
+msgid "No active engagements"
+msgstr "无活动测试活动"
+
+#: templates/defectDojo-engagement-survey/delete_questionnaire.html
+msgid "No answers found."
+msgstr "未找到答案。"
+
+#: templates/dojo/url/list.html
+msgid "No endpoints found."
+msgstr "未找到端点。"
+
+#: templates/dojo/view_endpoint.html
+msgid "No endpoints."
+msgstr "无端点。"
+
+#: templates/dojo/view_presets.html
+msgid "No engagement presets configured."
+msgstr "未配置测试活动预设。"
+
+#: templates/dojo/engagements_all.html
+msgid "No engagements found"
+msgstr "未找到测试活动"
+
+#: templates/dojo/dev_env.html
+msgid "No environments found."
+msgstr "未找到环境。"
+
+#: templates/dojo/templates.html
+msgid "No finding templates found."
+msgstr "未找到发现项模板。"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "No findings associated with this Risk Acceptance."
+msgstr "此风险接受未关联任何发现项。"
+
+#: templates/dojo/url/list.html
+msgid "No hosts found."
+msgstr "未找到主机。"
+
+#: templates/dojo/snippets/file_images.html
+msgid "No images found."
+msgstr "未找到图片。"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "No notes saved."
+msgstr "未保存备注。"
+
+#: templates/dojo/view_eng.html
+msgid "No test notes found."
+msgstr "未找到测试备注。"
+
+#: templates/dojo/test_type.html
+msgid "No test types found."
+msgstr "未找到测试类型。"
+
+#: templates/dojo/regulations.html
+msgid "No tool type configurations found."
+msgstr "未找到工具类型配置。"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "No update history found for this object"
+msgstr "未找到此对象的更新历史记录"
+
+#: templates/dojo/view_product_details.html
+msgid "Not Enforced"
+msgstr "未强制执行"
+
+#: templates/dojo/view_eng.html
+msgid "Note Log"
+msgstr "备注日志"
+
+#: templates/dojo/note_type.html
+msgid "Note Type List"
+msgstr "备注类型列表"
+
+#: notifications/templates/notifications/view_notification_webhooks.html
+msgid "Notification Webhook List"
+msgstr "通知 Webhook 列表"
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Number Responses"
+msgstr "回复数量"
+
+#: templates/dojo/product_metrics.html
+msgid "Number of findings"
+msgstr "发现项数量"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "Object ID"
+msgstr "对象 ID"
+
+#: templates/dojo/view_objects_eng.html
+msgid "Object Type"
+msgstr "对象类型"
+
+#: templates/dojo/celery_status.html
+msgid "Oldest (queue pos.)"
+msgstr "最早（队列位置）"
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE Vulnerabilities"
+msgstr "未解决 CWE 漏洞"
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE Vulnerabilities Breakdown"
+msgstr "未解决 CWE 漏洞明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Open CWE vulnerabilities overview"
+msgstr "未解决 CWE 漏洞概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Open Day to Day by Severity"
+msgstr "按严重程度统计每日未解决发现项"
+
+#: templates/dojo/request_endpoint_report.html
+msgid "Open Products"
+msgstr "未解决产品"
+
+#: templates/dojo/product_metrics.html
+msgid "Open findings"
+msgstr "未解决发现项"
+
+#: templates/dojo/product_metrics.html
+msgid "Open findings burndown overview"
+msgstr "未解决发现项燃尽概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Open, Closed, and Risk Accepted Findings Week to Week Overview"
+msgstr "未解决、已关闭及已接受风险发现项周环比概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Open, Closed, and Risk Accepted Week to Week"
+msgstr "未解决、已关闭及已接受风险周环比"
+
+#: templates/dojo/view_engineer.html
+msgid "Opened This Week"
+msgstr "本周新增"
+
+#: templates/dojo/product_type_pdf_report.html
+msgid "Opened bug count by month"
+msgstr "按月统计新增缺陷数"
+
+#: templates/dojo/view_endpoint.html
+msgid "Opened findings count by month"
+msgstr "按月统计新增发现项数"
+
+#: templates/dojo/url/list.html
+msgid "Overall Status"
+msgstr "总体状态"
+
+#: templates/dojo/custom_html_toc.html
+msgid "Page Break"
+msgstr "分页符"
+
+#: templates/dojo/celery_status.html
+msgid "Per-task purge is capped at"
+msgstr "每个任务的清理上限为"
+
+#: templates/dojo/view_objects_eng.html
+msgid "Percent Unchanged"
+msgstr "未变化百分比"
+
+#: templates/dojo/close_finding.html
+msgid "Please add atleast one note from the following note type(s):"
+msgstr "请至少添加一条以下备注类型的备注："
+
+#: templates/dojo/defect_finding_review.html
+msgid "Please provide a description on why the finding should be closed or marked as not fixed."
+msgstr "请说明关闭此发现项或将其标记为未修复的原因。"
+
+#: templates/dojo/close_finding.html
+msgid "Please provide a reason why this finding is being closed."
+msgstr "请说明关闭此发现项的原因。"
+
+#: templates/dojo/review_finding.html
+msgid "Please provide a reason why this finding needs to be reviewed."
+msgstr "请说明此发现项需要审核的原因。"
+
+#: templates/dojo/remediation_date.html
+msgid "Please provide the date the Finding will be remediated in the environment it was discovered."
+msgstr "请填写此发现项在发现环境中的预计修复日期。"
+
+#: auditlog/templates/dojo/action_history.html
+msgid "PostgreSQL History (pghistory)"
+msgstr "PostgreSQL 历史记录（pghistory）"
+
+#: templates/dojo/product_pdf_report.html
+msgid "Product Metrics"
+msgstr "产品指标"
+
+#: templates/dojo/product.html
+msgid "Project Key:"
+msgstr "项目键："
+
+#: templates/dojo/celery_status.html
+msgid "Purge queue"
+msgstr "清空队列"
+
+#: templates/dojo/product.html
+msgid "Push Notes:"
+msgstr "推送备注："
+
+#: templates/defectDojo-engagement-survey/list_surveys.html
+msgid "Question Count"
+msgstr "问题数量"
+
+#: templates/defectDojo-engagement-survey/view_survey.html
+msgid "Questionnaire has not been answered."
+msgstr "问卷尚未填写。"
+
+#: templates/dojo/view_eng.html
+msgid "Re-Upload Scan Results"
+msgstr "重新上传扫描结果"
+
+#: templates/dojo/celery_status.html
+msgid "Read-only. Configured via environment variables:"
+msgstr "只读。通过环境变量配置："
+
+#: templates/dojo/celery_status.html
+msgid "Redis Broker"
+msgstr "Redis 消息代理"
+
+#: templates/dojo/new_dev_env.html
+msgid "Register a new Environment"
+msgstr "注册新环境"
+
+#: templates/dojo/new_test_type.html
+msgid "Register a new Test Type"
+msgstr "注册新测试类型"
+
+#: templates/dojo/view_eng.html
+msgid "Reopen Engagement"
+msgstr "重新打开测试活动"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Replace File"
+msgstr "替换文件"
+
+#: templates/dojo/apply_finding_template_form_fields.html
+msgid "Replace all"
+msgstr "全部替换"
+
+#: templates/dojo/report_builder.html
+msgid "Report Format"
+msgstr "报告格式"
+
+#: templates/dojo/request_report.html
+msgid "Report Options"
+msgstr "报告选项"
+
+#: templates/dojo/form_fields.html
+msgid "Required fields are marked with an asterisk"
+msgstr "必填字段以星号标记"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Restart SLA"
+msgstr "重启 SLA"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Restore Verified"
+msgstr "恢复已验证状态"
+
+#: templates/dojo/defect_finding_review.html
+msgid "Review Finding from Jira"
+msgstr "从 Jira 审核发现项"
+
+#: templates/dojo/view_engineer.html
+msgid "Risk Accepted This Month"
+msgstr "本月已接受风险"
+
+#: templates/dojo/view_engineer.html
+msgid "Risk Accepted This Week"
+msgstr "本周已接受风险"
+
+#: templates/dojo/add_risk_acceptance.html
+msgid "Risk acceptance"
+msgstr "风险接受"
+
+#: templates/dojo/migrate_endpoints.html
+msgid "Run migration"
+msgstr "运行迁移"
+
+#: templates/dojo/sla_config.html
+msgid "SLA Configurations"
+msgstr "SLA 配置"
+
+#: templates/dojo/add_template.html
+msgid "Save Template"
+msgstr "保存模板"
+
+#: templates/dojo/view_finding.html
+msgid "Scanner Confidence"
+msgstr "扫描器置信度"
+
+#: templates/dojo/add_risk_acceptance.html
+msgid "Select the findings that apply to this acceptance. These findings will be automatically deactivated."
+msgstr "选择适用于此次风险接受的发现项。这些发现项将被自动停用。"
+
+#: templates/dojo/view_eng.html
+msgid "Sensitive Data"
+msgstr "敏感数据"
+
+#: templates/dojo/view_product_details.html
+msgid "Service Level Agreement"
+msgstr "服务级别协议"
+
+#: templates/base.html
+msgid "Session Expiring Soon"
+msgstr "会话即将过期"
+
+#: templates/defectDojo-engagement-survey/surveys.html
+msgid "Share Questionnaire"
+msgstr "共享问卷"
+
+#: templates/dojo/view_eng.html
+msgid "Share Questionnaire Link"
+msgstr "共享问卷链接"
+
+#: templates/dojo/view_engineer.html
+msgid "Short Description"
+msgstr "简短描述"
+
+#: templates/dojo/view_finding.html
+msgid "Sink Filepath"
+msgstr "汇聚点文件路径"
+
+#: templates/dojo/view_finding.html
+msgid "Sink Line Number"
+msgstr "汇聚点行号"
+
+#: templates/dojo/view_finding.html
+msgid "Sink Object"
+msgstr "汇聚点对象"
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "SonarQube Status"
+msgstr "SonarQube 状态"
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "SonarQube Transition History"
+msgstr "SonarQube 状态流转历史"
+
+#: templates/dojo/view_finding.html
+msgid "Source Filepath"
+msgstr "源文件路径"
+
+#: templates/dojo/view_finding.html
+msgid "Source Line Number"
+msgstr "源行号"
+
+#: templates/dojo/view_finding.html
+msgid "Source Object"
+msgstr "源对象"
+
+#: templates/dojo/test_pdf_report.html
+msgid "Start Date"
+msgstr "开始日期"
+
+#: templates/dojo/view_finding.html
+msgid "Steps To Reproduce"
+msgstr "复现步骤"
+
+#: templates/dojo/celery_status.html
+msgid "Task name"
+msgstr "任务名称"
+
+#: templates/dojo/product.html
+msgid "Team Lead"
+msgstr "团队负责人"
+
+#: templates/dojo/test_pdf_report.html
+msgid "Test Notes"
+msgstr "测试备注"
+
+#: templates/dojo/view_eng.html
+msgid "Test Report"
+msgstr "测试报告"
+
+#: templates/dojo/view_eng.html
+msgid "Test Strategy"
+msgstr "测试策略"
+
+#: templates/dojo/view_presets.html
+msgid "Test Type"
+msgstr "测试类型"
+
+#: templates/dojo/test_type.html
+msgid "Test Type List"
+msgstr "测试类型列表"
+
+#: templates/dojo/engagement_pdf_report.html
+msgid "Testing Notes"
+msgstr "测试备注"
+
+#: templates/dojo/view_eng.html
+msgid "Testing scope not specified."
+msgstr "未指定测试范围。"
+
+#: templates/dojo/test_pdf_report.html
+msgid "The engagement also included the following tests which are not reported here:"
+msgstr "此测试活动还包含以下未在此报告中列出的测试："
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "The engagement also included the following tests which may be reported here:"
+msgstr "此测试活动还包含以下可能在此报告中列出的测试："
+
+#: templates/dojo/product_pdf_report.html
+msgid "The engagement included the following tests:"
+msgstr "此测试活动包含以下测试："
+
+#: templates/dojo/request_report.html
+msgid "The findings listed below will be included in the report. Use the filters above to fine tune the results."
+msgstr "以下列出的发现项将包含在报告中。可使用上方筛选器微调结果。"
+
+#: templates/dojo/product_endpoint_pdf_report.html
+msgid "The following graphs represents the overall state of the product."
+msgstr "以下图表展示产品的整体状态。"
+
+#: templates/dojo/product_metrics.html
+msgid "The following table contains a breakdown of critical findings per week."
+msgstr "下表按周列出严重发现项的明细。"
+
+#: templates/dojo/product_type_pdf_report.html
+msgid "The test strategy for this engagement can be viewed at"
+msgstr "此测试活动的测试策略可在以下位置查看："
+
+#: templates/dojo/view_eng.html
+msgid "There is no description."
+msgstr "无描述。"
+
+#: templates/disabled.html
+msgid "This feature is currently down for maintenance and evaluation. We apologize for the inconvenience."
+msgstr "此功能目前处于维护和评估状态，暂时不可用。给您带来的不便，我们深表歉意。"
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE Vulnerabilities"
+msgstr "CWE 漏洞总数"
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE Vulnerabilities Breakdown"
+msgstr "CWE 漏洞总数明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Total CWE vulnerabilities overview"
+msgstr "CWE 漏洞总数概览"
+
+#: templates/dojo/view_eng.html
+msgid "Total Findings"
+msgstr "发现项总数"
+
+#: templates/dojo/view_objects.html
+msgid "Tracked Files, Paths and Artifacts"
+msgstr "跟踪的文件、路径与制品"
+
+#: templates/dojo/snippets/sonarqube_history.html
+msgid "Transitions applied"
+msgstr "已应用的状态流转"
+
+#: templates/dojo/view_engineer.html
+msgid "Trending Open Bug Count"
+msgstr "未解决缺陷数趋势"
+
+#: templates/dojo/view_engineer.html
+msgid "Trending Risk Accepted Bug Count"
+msgstr "已接受风险缺陷数趋势"
+
+#: templates/dojo/view_eng.html
+msgid "Upload Threat Model"
+msgstr "上传威胁模型"
+
+#: templates/dojo/view_risk_acceptance.html
+msgid "Uploaded Proof"
+msgstr "已上传的证明"
+
+#: templates/dojo/templates.html
+msgid "Use This Template"
+msgstr "使用此模板"
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Accepted Findings"
+msgstr "查看已接受发现项"
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Active and Verified Findings"
+msgstr "查看活动和已验证发现项"
+
+#: templates/dojo/product.html
+msgid "View Last 7 Days Findings"
+msgstr "查看近 7 天发现项"
+
+#: templates/dojo/product.html
+msgid "View Locations"
+msgstr "查看位置"
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "View Mitigated Findings"
+msgstr "查看已缓解发现项"
+
+#: templates/dojo/view_eng.html
+msgid "View Open Findings"
+msgstr "查看未解决发现项"
+
+#: templates/dojo/snippets/risk_acceptance_actions_snippet.html
+msgid "View Risk Acceptance"
+msgstr "查看风险接受"
+
+#: templates/dojo/product.html
+msgid "View Vulnerable Locations"
+msgstr "查看存在漏洞的位置"
+
+#: templates/dojo/view_finding.html
+msgid "Vuln ID from tool"
+msgstr "工具中的漏洞 ID"
+
+#: templates/dojo/view_finding.html
+msgid "Vuln Publish date"
+msgstr "漏洞发布日期"
+
+#: templates/dojo/finding_pdf_report.html
+msgid "Vulnerability IDs"
+msgstr "漏洞 ID"
+
+#: templates/dojo/endpoint_pdf_report.html
+msgid "Vulnerable Services"
+msgstr "存在漏洞的服务"
+
+#: templates/dojo/product_metrics.html
+msgid "Week to Week by Severity"
+msgstr "按严重程度的周环比"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly Findings Activity Breakdown"
+msgstr "每周发现项活跃度明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly Findings by Severity Overview"
+msgstr "每周按严重程度统计发现项概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly High Severity Findings Breakdown"
+msgstr "每周高严重程度发现项明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly High Severity Findings Overview"
+msgstr "每周高严重程度发现项概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly activity of findings reported"
+msgstr "每周发现项上报活跃度"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly activity of reported findings overview"
+msgstr "每周发现项上报活跃度概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly critical findings breakdown"
+msgstr "每周严重发现项明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly critical findings overview"
+msgstr "每周严重发现项概览"
+
+#: templates/dojo/dashboard-metrics.html
+msgid "Weekly findings activity Breakdown"
+msgstr "每周发现项活跃度明细"
+
+#: templates/dojo/dashboard.html
+msgid "Weekly findings activity breakdown"
+msgstr "每周发现项活跃度明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly findings breakdown"
+msgstr "每周发现项明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly findings by severity breakdown"
+msgstr "每周按严重程度统计发现项明细"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly medium severity findings Overview"
+msgstr "每周中严重程度发现项概览"
+
+#: templates/dojo/product_metrics.html
+msgid "Weekly medium severity findings breakdown"
+msgstr "每周中严重程度发现项明细"
+
+#: templates/base.html
+msgid "Your session is about to expire due to inactivity."
+msgstr "由于长时间无操作，您的会话即将过期。"
+
+#: templates/dojo/report_filter_snippet.html
+msgid "[Clear Filters]"
+msgstr "[清除筛选]"
+
+#: templates/dojo/celery_status.html
+msgid "management command:"
+msgstr "管理命令："
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "no findings"
+msgstr "无发现项"
+
+#: templates/dojo/snippets/engagement_list.html
+msgid "no tests"
+msgstr "无测试"
+
+#: templates/dojo/celery_status.html
+msgid "per action and processed in batches of"
+msgstr "每个操作，并按以下批量大小处理"
+
+#: templates/dojo/view_engagements.html
+msgid "to add a new engagement."
+msgstr "以添加新测试活动。"
+
+#: templates/dojo/view_eng.html
+msgid "to add tests."
+msgstr "以添加测试。"
+
+#: templates/dojo/view_finding.html
+msgid "to close the finding."
+msgstr "以关闭发现项。"
+
+#: templates/dojo/view_finding.html
+msgid "to edit any finding,"
+msgstr "以编辑任意发现项，"
+
+#: templates/dojo/view_eng.html
+msgid "to edit this engagement. Type"
+msgstr "以编辑此测试活动。输入"
+
+#: templates/dojo/view_eng.html
+msgid "to import scan results or"
+msgstr "以导入扫描结果，或"
+
+#: templates/dojo/view_finding.html
+msgid "to navigate to the previous or next finding,"
+msgstr "以导航到上一个或下一个发现项，"
+
+#: templates/dojo/view_finding.html
+msgid "to verify, and"
+msgstr "以验证，以及"

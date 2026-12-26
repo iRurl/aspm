@@ -9,7 +9,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-ticket dd-card-icon" aria-hidden="true"></i>JIRA Instances
+                        <i class="fa-solid fa-ticket dd-card-icon" aria-hidden="true"></i>{% trans "JIRA Instances" %}
                         <div class="dropdown pull-right">
                             {% if "dojo.add_jira_instance"|has_configuration_permission:request %}
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
@@ -21,12 +21,12 @@
                                 aria-labelledby="dropdownMenu1">
                                 <li role="presentation">
                                     <a href="{% url 'add_jira' %}">
-                                        <i class="fa-solid fa-plus"></i> Add Jira Instance
+                                        <i class="fa-solid fa-plus"></i> {% trans "Add Jira Instance" %}
                                     </a>
                                 </li>
                                 <li role="presentation">
                                     <a href="{% url 'add_jira_advanced' %}">
-                                        <i class="fa-solid fa-plus"></i> Add Jira Instance (Advanced)
+                                        <i class="fa-solid fa-plus"></i> {% trans "Add Jira Instance (Advanced)" %}
                                     </a>
                                 </li>
                             </ul>
@@ -93,7 +93,7 @@
                     {% include "dojo/paging_snippet.html" with page=jira_instances page_size=True %}
                 </div>
             {% else %}
-                <p class="text-center">No JIRA instances found.</p>
+                <p class="text-center">{% trans "No JIRA instances found." %}</p>
             {% endif %}
         </div>
     </div>

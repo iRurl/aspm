@@ -12,7 +12,7 @@
         <div class="panel-heading tight">
             <div class="clearfix">
               <h3 class="has-filters">
-                  <i class="fa-solid fa-chart-column dd-card-icon" aria-hidden="true"></i>Metrics Overview
+                  <i class="fa-solid fa-chart-column dd-card-icon" aria-hidden="true"></i>{% trans "Metrics Overview" %}
                 <div class="dropdown pull-right ">
                     <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                     {% if not V3_FEATURE_LOCATIONS %}
@@ -24,12 +24,12 @@
                         <ul class="dropdown-menu dropdown-menu-right" role="menu" aria-labelledby="dropdownMenu1">
                             <li role="presentation">
                                 <a href="{% url 'view_product_metrics' prod.id %}?type=Finding">
-                                    <i class="fa-solid fa-file-lines"></i> Measure Findings
+                                    <i class="fa-solid fa-file-lines"></i> {% trans "Measure Findings" %}
                                 </a>
                             </li>
                             <li role="presentation">
                                 <a href="{% url 'view_product_metrics' prod.id %}?type=Endpoint">
-                                    <i class="fa-solid fa-file-lines"></i> Measure Affected Endpoints
+                                    <i class="fa-solid fa-file-lines"></i> {% trans "Measure Affected Endpoints" %}
                                 </a>
                             </li>
                         </ul>
@@ -409,7 +409,7 @@
         <div class="panel-heading tight">
             <div class="clearfix">
                 <h3 class="pull-left">
-                    <i class="fa-solid fa-chart-column dd-card-icon" aria-hidden="true"></i>Detailed Metrics
+                    <i class="fa-solid fa-chart-column dd-card-icon" aria-hidden="true"></i>{% trans "Detailed Metrics" %}
                 </h3>
 
                 <div class="dropdown pull-right">
@@ -427,17 +427,17 @@
             <div class="col-md-12">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Open Day to Day by Severity
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Open Day to Day by Severity" %}
                         <i title="{% trans 'Days are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body text-center">
                         <div id="id_open_findings_burndown_loader" class="graph-loader">
                             <p><i class="fas fa-spinner fa-spin fa-2x"></i></p>
-                            <p>Loading Finding Burndown Metrics...</p>
+                            <p>{% trans "Loading Finding Burndown Metrics..." %}</p>
                         </div>
                         <h3 id="open-findings-title" class="sr-only">
-                            Open findings burndown overview
+                            {% trans "Open findings burndown overview" %}
                         </h3>
                         <div aria-describedby="open-findings-description" aria-labelledby="open-findings-title"
                             class="graph" id="open_findings_burndown" role="img" tabindex="0"></div>
@@ -450,7 +450,7 @@
                             </p>
                         </div>
                         <table id="open-findings-table" class="sr-only" tabindex="0" aria-labelledby="open-findings-table-caption">
-                            <caption id="open-findings-table-caption">Open findings burndown overview</caption>
+                            <caption id="open-findings-table-caption">{% trans "Open findings burndown overview" %}</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Date</th>
@@ -467,7 +467,7 @@
                     </div>
                     <div class="panel-footer">
                         <i class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Days are only displayed if findings are available.</small>
+                        <small>{% trans "Days are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -475,12 +475,12 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Open, Closed, and Risk Accepted Week to Week
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Open, Closed, and Risk Accepted Week to Week" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
-                        <h3 id="open-closed-weekly-title" class="sr-only">Open, Closed, and Risk Accepted Findings Week to Week Overview</h3>
+                        <h3 id="open-closed-weekly-title" class="sr-only">{% trans "Open, Closed, and Risk Accepted Findings Week to Week Overview" %}</h3>
                         <div aria-describedby="open-closed-weekly-description" aria-labelledby="open-closed-weekly-title"
                             class="graph" id="open_close_weekly" role="img" tabindex="0">
                         </div>
@@ -494,13 +494,13 @@
                         </div>
                         <table id="open-closed-weekly-table" aria-labelledby="open-closed-weekly-table-caption" class="sr-only"
                             tabindex="0">
-                            <caption id="open-closed-weekly-table-caption">Weekly findings breakdown</caption>
+                            <caption id="open-closed-weekly-table-caption">{% trans "Weekly findings breakdown" %}</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Week</th>
-                                    <th scope="col">Open Findings</th>
-                                    <th scope="col">Closed Findings</th>
-                                    <th scope="col">Risk Accepted Findings</th>
+                                    <th scope="col">{% trans "Open Findings" %}</th>
+                                    <th scope="col">{% trans "Closed Findings" %}</th>
+                                    <th scope="col">{% trans "Risk Accepted Findings" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -519,7 +519,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                             class="text-info fa-solid fa-circle-info"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -527,12 +527,12 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Week to Week by Severity
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Week to Week by Severity" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
-                        <h3 id="severity-weekly-title" class="sr-only">Weekly Findings by Severity Overview</h3>
+                        <h3 id="severity-weekly-title" class="sr-only">{% trans "Weekly Findings by Severity Overview" %}</h3>
                         <div aria-describedby="severity-weekly-description" aria-labelledby="severity-weekly-title" class="graph"
                             id="severity_weekly" role="img" tabindex="0">
                         </div>
@@ -547,7 +547,7 @@
                         </p>
                     </div>
                     <table class="sr-only" id="severity-weekly-table" aria-labelledby="severity-weekly-table-caption" tabindex="0">
-                        <caption id="severity-weekly-table-caption">Weekly findings by severity breakdown</caption>
+                        <caption id="severity-weekly-table-caption">{% trans "Weekly findings by severity breakdown" %}</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Week</th>
@@ -573,7 +573,7 @@
                     </table>
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -581,13 +581,13 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Critical Week to Week
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Critical Week to Week" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
                         <h3 id="critical-weekly-title" class="sr-only">
-                            Weekly critical findings overview
+                            {% trans "Weekly critical findings overview" %}
                         </h3>
                         <div
                         aria-describedby="critical-weekly-description"
@@ -605,14 +605,14 @@
                         </p>
                     </div>
                     <p id="critical-weekly-table-intro" class="sr-only">
-                        The following table contains a breakdown of critical findings per week.
+                        {% trans "The following table contains a breakdown of critical findings per week." %}
                     </p>
                     <table class="sr-only" id="critical-weekly-table" aria-labelledby="critical-weekly-table-caption" tabindex="0">
-                        <caption id="critical-weekly-table-caption">Weekly critical findings breakdown</caption>
+                        <caption id="critical-weekly-table-caption">{% trans "Weekly critical findings breakdown" %}</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Week</th>
-                                <th scope="col">Critical Findings</th>
+                                <th scope="col">{% trans "Critical Findings" %}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -627,7 +627,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -635,12 +635,12 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>High Week to Week
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "High Week to Week" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
-                        <h3 id="high-weekly-title" class="sr-only">Weekly High Severity Findings Overview</h3>
+                        <h3 id="high-weekly-title" class="sr-only">{% trans "Weekly High Severity Findings Overview" %}</h3>
                         <div aria-describedby="high-weekly-description" aria-labelledby="high-weekly-title" class="graph"
                             id="severity_high" role="img" tabindex="0">
                         </div>
@@ -648,7 +648,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                             class="text-info fa-solid fa-circle-info"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
                 <div id="high-weekly-description" class="sr-only">
@@ -660,11 +660,11 @@
                     </p>
                 </div>
                 <table class="sr-only" id="high-weekly-table" aria-labelledby="high-weekly-table-caption" tabindex="0">
-                    <caption id="high-weekly-table-caption">Weekly High Severity Findings Breakdown</caption>
+                    <caption id="high-weekly-table-caption">{% trans "Weekly High Severity Findings Breakdown" %}</caption>
                     <thead>
                         <tr>
                             <th scope="col">Week</th>
-                            <th scope="col">High severity findings</th>
+                            <th scope="col">{% trans "High severity findings" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -681,13 +681,13 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Medium Week to Week
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Medium Week to Week" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
                         <h3 id="medium-weekly-title" class="sr-only">
-                            Weekly medium severity findings Overview
+                            {% trans "Weekly medium severity findings Overview" %}
                         </h3>
                         <div 
                              aria-describedby="medium-weekly-description"
@@ -708,11 +708,11 @@
                         <table class="sr-only" id="medium-weekly-table"
                                aria-labelledby="medium-weekly-table-caption"
                                tabindex="0">
-                            <caption id="medium-weekly-table-caption">Weekly medium severity findings breakdown</caption>
+                            <caption id="medium-weekly-table-caption">{% trans "Weekly medium severity findings breakdown" %}</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Week</th>
-                                    <th scope="col">Medium Severity Findings</th>
+                                    <th scope="col">{% trans "Medium Severity Findings" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -728,7 +728,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                            class="text-info fa-solid fa-circle-info"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -736,11 +736,11 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-hourglass-half dd-card-icon" aria-hidden="true"></i>Finding Age
+                        <i class="fa-solid fa-hourglass-half dd-card-icon" aria-hidden="true"></i>{% trans "Finding Age" %}
                     </div>
                     <div class="panel-body">
                         <h3 id="finding-age-title" class="sr-only">
-                            Finding Age Overview
+                            {% trans "Finding Age Overview" %}
                         </h3>
                         <div aria-describedby="finding-age-description" aria-labelledby="finding-age-title" class="graph"
                             id="finding_age" role="img" tabindex="0">
@@ -754,11 +754,11 @@
                             </p>
                         </div>
                         <table class="sr-only" id="finding-age-table" aria-labelledby="finding-age-table-caption" tabindex="0">
-                            <caption id="finding-age-table-caption">Finding Age Breakdown</caption>
+                            <caption id="finding-age-table-caption">{% trans "Finding Age Breakdown" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Age in days</th>
-                                    <th scope="col">Open findings</th>
+                                    <th scope="col">{% trans "Age in days" %}</th>
+                                    <th scope="col">{% trans "Open findings" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -784,13 +784,13 @@
             <div class="col-md-7">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>Weekly activity of findings reported
+                        <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Weekly activity of findings reported" %}
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
                         <h3 id="punchcard-title" class="sr-only">
-                            Weekly activity of reported findings overview
+                            {% trans "Weekly activity of reported findings overview" %}
                         </h3>
                         <div aria-describedby="punchcard-description" aria-labelledby="punchcard-title" class="graph" id="punchcard"
                             role="img" tabindex="0">
@@ -808,7 +808,7 @@
                         id="punchcard-table" 
                         aria-labelledby="punchcard-table-caption"
                         tabindex="0">
-                     <caption id="punchcard-table-caption">Weekly Findings Activity Breakdown</caption>
+                     <caption id="punchcard-table-caption">{% trans "Weekly Findings Activity Breakdown" %}</caption>
                      <thead>
                          <tr>
                              <th scope="col">Week</th>
@@ -841,7 +841,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                             class="text-info fa-solid fa-circle-info"></i>
-                        <small>Weeks are only displayed if findings are available.</small>
+                        <small>{% trans "Weeks are only displayed if findings are available." %}</small>
                     </div>
                 </div>
             </div>
@@ -849,13 +849,13 @@
             <div class="col-md-5">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-chart-pie dd-card-icon" aria-hidden="true"></i>Findings by Test Type
+                        <i class="fa-solid fa-chart-pie dd-card-icon" aria-hidden="true"></i>{% trans "Findings by Test Type" %}
                         <i title="{% trans 'Test Types shown only if available.' %}" class="text-info fa-solid fa-circle-info"
                             aria-hidden="true"></i>
                     </div>
                     <div class="panel-body">
                         <h3 id="test-type-title" class="sr-only">
-                            Findings by test type overview
+                            {% trans "Findings by test type overview" %}
                         </h3>
                         <div aria-describedby="test-type-description" aria-labelledby="test-type-title" class="graph" id="test_type"
                             role="img" tabindex="0">
@@ -869,11 +869,11 @@
                             </p>
                         </div>
                         <table class="sr-only" id="test-type-table" aria-labelledby="test-type-table-caption" tabindex="0">
-                            <caption id="test-type-table-caption">Findings by Test Type Breakdown</caption>
+                            <caption id="test-type-table-caption">{% trans "Findings by Test Type Breakdown" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Test Type</th>
-                                    <th scope="col">Findings Count</th>
+                                    <th scope="col">{% trans "Test Type" %}</th>
+                                    <th scope="col">{% trans "Findings Count" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -889,7 +889,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                             class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Test Types shown only if available.</small>
+                        <small>{% trans "Test Types shown only if available." %}</small>
                     </div>
                 </div>
             </div>
@@ -897,11 +897,11 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-shield-virus dd-card-icon" aria-hidden="true"></i>Open CWE Vulnerabilities
+                        <i class="fa-solid fa-shield-virus dd-card-icon" aria-hidden="true"></i>{% trans "Open CWE Vulnerabilities" %}
                     </div>
                     <div class="panel-body">
                         <h3 id="open-vulnerabilities-title" class="sr-only">
-                            Open CWE vulnerabilities overview
+                            {% trans "Open CWE vulnerabilities overview" %}
                         </h3>
                         <div
                         aria-describedby="open-vulnerabilities-description"
@@ -922,11 +922,11 @@
                     <table class="sr-only" id="open-vulnerabilities-table"
                            aria-labelledby="open-vulnerabilities-table-caption"
                            tabindex="0">
-                        <caption id="open-vulnerabilities-table">Open CWE Vulnerabilities Breakdown</caption>
+                        <caption id="open-vulnerabilities-table">{% trans "Open CWE Vulnerabilities Breakdown" %}</caption>
                         <thead>
                             <tr>
-                                <th scope="col">CWE category</th>
-                                <th scope="col">Number of findings</th>
+                                <th scope="col">{% trans "CWE category" %}</th>
+                                <th scope="col">{% trans "Number of findings" %}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -950,11 +950,11 @@
             <div class="col-md-6">
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <i class="fa-solid fa-shield-virus dd-card-icon" aria-hidden="true"></i>Total CWE Vulnerabilities
+                        <i class="fa-solid fa-shield-virus dd-card-icon" aria-hidden="true"></i>{% trans "Total CWE Vulnerabilities" %}
                     </div>
                     <div class="panel-body">
                         <h3 id="total-vulnerabilities-title" class="sr-only">
-                            Total CWE vulnerabilities overview
+                            {% trans "Total CWE vulnerabilities overview" %}
                         </h3>
                         <div aria-describedby="total-vulnerabilities-description" aria-labelledby="total-vulnerabilities-title"
                             class="graph" id="all_vulnerabilities" role="img" tabindex="0">
@@ -969,11 +969,11 @@
                         </div>
                         <table class="sr-only" id="total-vulnerabilities-table" aria-labelledby="total-vulnerabilities-table-caption"
                             tabindex="0">
-                            <caption id="total-vulnerabilities-table-caption">Total CWE Vulnerabilities Breakdown</caption>
+                            <caption id="total-vulnerabilities-table-caption">{% trans "Total CWE Vulnerabilities Breakdown" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">CWE category</th>
-                                    <th scope="col">Number of findings</th>
+                                    <th scope="col">{% trans "CWE category" %}</th>
+                                    <th scope="col">{% trans "Number of findings" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
