@@ -283,7 +283,7 @@ def validate_endpoints_to_add(endpoints_to_add):
                 endpoint_ins.fragment,
             ])
         except ValidationError as ves:
-            errors.extend(ValidationError(f"Invalid endpoint {endpoint}: {ve}") for ve in ves)
+            errors.extend(ValidationError(_("Invalid endpoint %(endpoint)s: %(error)s") % {"endpoint": endpoint, "error": ve}) for ve in ves)
     return endpoint_list, errors
 
 

@@ -1,13 +1,13 @@
 from django.core.exceptions import ValidationError
 from django.db import models
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 
 class CICDInfrastructure(models.Model):
     INFRASTRUCTURE_TYPE_CHOICES = (
-        ("scm_server", "SCM Server"),
-        ("build_server", "Build Server"),
-        ("orchestration", "Orchestration Engine"),
+        ("scm_server", _("SCM Server")),
+        ("build_server", _("Build Server")),
+        ("orchestration", _("Orchestration Engine")),
     )
 
     name = models.CharField(max_length=200)

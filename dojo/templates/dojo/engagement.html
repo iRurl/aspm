@@ -55,14 +55,14 @@
                             <th>{% dojo_sort request 'Engagement' 'name' 'asc' %}</th>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th>{% dojo_sort request 'Period' 'target_start' 'asc' %}</th>
-                            <th>Status</th>
+                            <th>{% trans "Status" %}</th>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th class="prod_name">{% dojo_sort request labels.ASSET_LABEL 'product__name' 'asc' %}</th>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th class="prod_name">{% dojo_sort request labels.ORG_LABEL 'product__prod_type__name' %}</th>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th>{% dojo_sort request 'Lead' 'lead__first_name' %}</th>
-                            <th>Tests</th>
+                            <th>{% trans "Tests" %}</th>
                             {% if system_settings.enable_jira %}
                                 <th>Jira</th>
                             {% endif %}
@@ -77,12 +77,12 @@
                                             <ul aria-labelledby="dropdownMenuToggle" class="dropdown-menu" role="menu">
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'view_engagement' e.id %}" role="menuitem">
-                                                        <i class="fa-solid fa-rectangle-list"></i> View
+                                                        <i class="fa-solid fa-rectangle-list"></i> {% trans "View" %}
                                                 </li>
                                                 {% if e|has_object_permission:"edit" %}
                                                 <li role="presentation">
                                                     <a class="" href="{% url 'edit_engagement' e.id %}" role="menuitem">
-                                                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                                                        <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit" %}
                                                     </a>
                                                 </li>
                                                 <li class="divider" role="separator"></li>
@@ -154,7 +154,7 @@
                                 <td> {{ e.target_start }} - {{ e.target_end }}
                                      {% if e.is_overdue and e.status != 'Completed' %}
                                         <span class="tag-label warning-color">
-                                             {{ e.target_end|overdue }} overdue
+                                             {{ e.target_end|overdue }} {% trans "overdue" %}
                                          </span>
                                       {% endif %}
                                 </td>

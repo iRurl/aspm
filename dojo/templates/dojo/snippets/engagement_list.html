@@ -6,7 +6,7 @@
 <div class="col-md-12">
     <div class="panel panel-default table-responsive">
         <div class="panel-heading">
-            <h4> <i class="fa-solid fa-inbox dd-card-icon" aria-hidden="true"></i>{% if status == "open" %}Active{% elif status == "paused" %}Paused {% else %}Closed{% endif %} Engagements ({{ count }})
+            <h4> <i class="fa-solid fa-inbox dd-card-icon" aria-hidden="true"></i>{% if status == "open" %}{% trans "Active" %}{% elif status == "paused" %}{% trans "Paused" %}{% else %}{% trans "Closed" %}{% endif %} {% blocktrans with count=count %}Engagements ({{ count }}){% endblocktrans %}
                 <div class="dropdown pull-right">
                     <button id="show-filters-{{status}}" data-toggle="collapse" data-target="#the-filters-{{status}}" class="btn btn-primary toggle-filters" aria-label="{% trans 'Filter' %}"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                     <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" aria-label="{% trans 'Add Engagement' %}"
@@ -22,7 +22,7 @@
                             </li>
                             <li role="presentation">
                                 <a class="" href="{% url 'new_eng_for_prod_cicd' prod.id %}">
-                                    <i class="fa-solid fa-plus"></i> Add New CI/CD Engagement
+                                    <i class="fa-solid fa-plus"></i> {% trans "Add New CI/CD Engagement" %}
                                 </a>
                             </li>
                     </ul>
@@ -41,22 +41,22 @@
                 <thead>
                 <tr>
                     <th></th>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th>Lead</th>
-                    <th class="text-start">Date</th>
-                    <th class="text-start">Length</th>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Type" %}</th>
+                    <th>{% trans "Lead" %}</th>
+                    <th class="text-start">{% trans "Date" %}</th>
+                    <th class="text-start">{% trans "Length" %}</th>
                     {% if system_settings.enable_jira %}
                     <th class="text-center">JIRA</th>
                     {% endif %}
-                    <th class="text-center">Tests</th>
-                    <th class="text-center">Active (Verified / Fixable)</th>
-                    <th class="text-center">Mitigated</th>
-                    <th class="text-center">Accepted</th>
-                    <th class="text-center">All</th>
-                    <th class="text-center">Duplicates</th>
+                    <th class="text-center">{% trans "Tests" %}</th>
+                    <th class="text-center">{% trans "Active (Verified / Fixable)" %}</th>
+                    <th class="text-center">{% trans "Mitigated" %}</th>
+                    <th class="text-center">{% trans "Accepted" %}</th>
+                    <th class="text-center">{% trans "All" %}</th>
+                    <th class="text-center">{% trans "Duplicates" %}</th>
                     {% if status == "paused" or status == "closed" %}
-                      <th class="text-start">Status</th>
+                      <th class="text-start">{% trans "Status" %}</th>
                     {% endif %}
                 </tr>
                 </thead>
@@ -70,29 +70,29 @@
                           <ul class="dropdown-menu">
                              <li>
                                <a class="" href="{% url 'view_engagement' eng.id %}">
-                                 <i class="fa-solid fa-rectangle-list"></i> View
+                                 <i class="fa-solid fa-rectangle-list"></i> {% trans "View" %}
                              </li>
                              {% if eng|has_object_permission:"edit" %}
                              <li>
                                <a class="" href="{% url 'edit_engagement' eng.id %}">
-                                 <i class="fa-solid fa-pen-to-square"></i> Edit
+                                 <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit" %}
                                </a>
                             </li>
                             <li>
                               <a class="" href="{% url 'copy_engagement' eng.id %}">
-                                <i class="fa-solid fa-copy"></i> Copy
+                                <i class="fa-solid fa-copy"></i> {% trans "Copy" %}
                               </a>
                            </li>
                             <li>
                               </a>
                               {% if status == "open" or status == "paused" %}
                               <a class="" href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                <i class="fa-solid fa-xmark"></i> Close
+                                <i class="fa-solid fa-xmark"></i> {% trans "Close" %}
                               </a>
                               <form method="post" action="{% url 'close_engagement' eng.id %}">{% csrf_token %}</form>
                               {% else %}
                               <a class="" href="#" onclick="this.nextElementSibling.submit(); return false;">
-                                <i class="fa-solid fa-rotate-left"></i> Reopen
+                                <i class="fa-solid fa-rotate-left"></i> {% trans "Reopen" %}
                               </a>
                               <form method="post" action="{% url 'reopen_engagement' eng.id %}">{% csrf_token %}</form>
                               {% endif %}
@@ -162,7 +162,7 @@
                     {{ eng.name|truncatechars_html:35|default:"N/A" }}</a>
                     {% if eng.version %}
                         <sup>
-                              <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" data-placement="bottom" title="Product Version: {{ eng.version }}">
+                              <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" data-placement="bottom" title="{% blocktrans with version=eng.version %}Product Version: {{ version }}{% endblocktrans %}">
                               {{ eng.version }}</a>
                         </sup>
                     {% endif %}
@@ -222,11 +222,11 @@
                             <a>
                               <i class="fa-solid fa-circle-info"></i>
                               {% if eng.test_set.all|length %}
-                                Recent tests
+                                {% trans "Recent tests" %}
                               {% else %}
-                                No recent tests
+                                {% trans "No recent tests" %}
                               {% endif %}
-                              (last {{recent_test_day_count}} day{{recent_test_day_count|pluralize}})
+                              {% blocktrans count counter=recent_test_day_count %}(last {{ counter }} day){% plural %}(last {{ counter }} days){% endblocktrans %}
                             </a>
                           </li>
                           {% for test in eng.test_set.all %}
@@ -238,7 +238,7 @@
                           {% endfor %}
                           <li>
                             <a href="{% url 'view_engagement' eng.id %}#tests">
-                              <i class="fa-solid fa-earth-americas"></i> View all {{ eng.count_tests }} tests...
+                              <i class="fa-solid fa-earth-americas"></i> {% blocktrans with count=eng.count_tests %}View all {{ count }} tests...{% endblocktrans %}
                             </a>
                           </li>
                         </ul>
@@ -271,7 +271,7 @@
             </table>
         {% else %}
             <div id='no_{% if status == "open" %}active{% elif status == "paused" %}paused{% else %}closed{% endif %}_engagements' class="panel-body">
-                <p class="text-muted">No {% if status == "open" %}active{% elif status == "paused" %}paused{% else %}closed{% endif %} engagements found.</p>
+                <p class="text-muted">{% if status == "open" %}{% trans "No active engagements found." %}{% elif status == "paused" %}{% trans "No paused engagements found." %}{% else %}{% trans "No closed engagements found." %}{% endif %}</p>
             </div>
         {% endif %}
 
@@ -295,7 +295,7 @@
                     orthogonal: 'export'
                 },
                 filename: fileDated,
-                title: 'Engagements List'
+                title: '{% trans "Engagements List" %}'
             };
 
             // Mapping of table columns to objects for proper cleanup and data formatting
@@ -347,7 +347,7 @@
                       $.extend( true, {}, buttonCommon, {
                           extend: 'excel',
                           autoFilter: true,
-                          sheetName: 'Exported data',
+                          sheetName: '{% trans "Exported data" %}',
                       }),
                       $.extend( true, {}, buttonCommon, {
                           extend: 'csv'

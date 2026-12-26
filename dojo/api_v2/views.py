@@ -13,6 +13,7 @@ from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet as DjangoQuerySet
 from django.shortcuts import render
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.renderers import OpenApiJsonRenderer2
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import (
@@ -586,7 +587,7 @@ def report_generate(request, obj, options):
     endpoints = None
     report_context = {}
     report_template = None
-    report_title = "Generate Report"
+    report_title = _("Generate Report")
 
     include_finding_notes = False
     include_finding_images = False
@@ -680,7 +681,7 @@ def report_generate(request, obj, options):
     elif type(obj).__name__ == "Engagement":
         engagement = obj
         report_template = "dojo/engagement_pdf_report.html"
-        report_title = "Engagement Report"
+        report_title = _("Engagement Report")
         findings = report_finding_filter_class(
             request.GET,
             engagement=engagement,

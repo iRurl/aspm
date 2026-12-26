@@ -27,7 +27,7 @@ class RiskAcceptanceReinstateSerializer(serializers.Serializer):
     expiration_date = serializers.DateTimeField(
         required=False,
         allow_null=True,
-        help_text=(
+        help_text=_(
             "New expiration date. Omit it to reinstate for the number of days configured in "
             "the Risk Acceptance Form Default Days system setting."
         ),

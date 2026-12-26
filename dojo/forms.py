@@ -76,10 +76,10 @@ labels = get_labels()
 
 RE_DATE = re.compile(r"(\d{4})-(\d\d?)-(\d\d?)$")
 
-FINDING_STATUS = (("verified", "Verified"),
-                  ("false_p", "False Positive"),
-                  ("duplicate", "Duplicate"),
-                  ("out_of_scope", "Out of Scope"))
+FINDING_STATUS = (("verified", _("Verified")),
+                  ("false_p", _("False Positive")),
+                  ("duplicate", _("Duplicate")),
+                  ("out_of_scope", _("Out of Scope")))
 
 
 class MonthYearWidget(Widget):
@@ -230,7 +230,7 @@ class DojoMetaDataForm(forms.ModelForm):
         try:
             self.instance.validate_unique()
         except ValidationError:
-            msg = "A metadata entry with the same name exists already for this object."
+            msg = _("A metadata entry with the same name exists already for this object.")
             self.add_error("name", msg)
 
     def __init__(self, *args, **kwargs):
@@ -251,9 +251,9 @@ DojoMetaFormSet = modelformset_factory(
 
 
 class ImportScanForm(forms.Form):
-    active_verified_choices = [("not_specified", "Not specified (default)"),
-                               ("force_to_true", "Force to True"),
-                               ("force_to_false", "Force to False")]
+    active_verified_choices = [("not_specified", _("Not specified (default)")),
+                               ("force_to_true", _("Force to True")),
+                               ("force_to_false", _("Force to False"))]
     test_title = forms.CharField(max_length=255, required=False, label=_("Test Title"),
                                  help_text=_("Optional title for the Test to be created. If empty, the scan type is used."))
     scan_date = forms.DateTimeField(
@@ -274,19 +274,19 @@ class ImportScanForm(forms.Form):
         queryset=Development_Environment.objects.all().order_by("name"))
     endpoints = forms.ModelMultipleChoiceField(Location.objects.none(), required=False, label=_("Systems / Endpoints"))
     endpoints_to_add = forms.CharField(max_length=5000, required=False, label=_("Endpoints to add"),
-                                       help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                                 "Each must be valid.",
+                                       help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                                 "Each must be valid."),
                                        widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
     version = forms.CharField(max_length=100, required=False, help_text=_("Version that was scanned."))
     branch_tag = forms.CharField(max_length=100, required=False, help_text=_("Branch or Tag that was scanned."))
     commit_hash = forms.CharField(max_length=100, required=False, help_text=_("Commit that was scanned."))
     build_id = forms.CharField(max_length=100, required=False, help_text=_("ID of the build that was scanned."))
     service = forms.CharField(max_length=200, required=False,
-        help_text="A service is a self-contained piece of functionality within a Product. "
-                  "This is an optional field which is used in deduplication and closing of old findings when set.")
+        help_text=_("A service is a self-contained piece of functionality within a Product. "
+                  "This is an optional field which is used in deduplication and closing of old findings when set."))
     source_code_management_uri = forms.URLField(max_length=600, required=False, help_text=_("Resource link to source code"))
-    tags = TagField(required=False, help_text="Add tags that help describe this scan.  "
-                    "Choose from the list or add new tags. Press Enter key to add.")
+    tags = TagField(required=False, help_text=_("Add tags that help describe this scan.  "
+                    "Choose from the list or add new tags. Press Enter key to add."))
     file = forms.FileField(
         widget=forms.widgets.FileInput(attrs={"accept": ", ".join(settings.FILE_IMPORT_TYPES)}),
         label=_("Choose report file"),
@@ -298,10 +298,10 @@ class ImportScanForm(forms.Form):
     # Close Old Findings has changed. The default is engagement only, and it requires a second flag to expand to the product scope.
     # Exposing the choice as two different check boxes.
     # If 'close_old_findings_product_scope' is selected, the backend will ensure that both flags are set.
-    close_old_findings = forms.BooleanField(help_text="Old findings no longer present in the new report get closed as mitigated when importing. "
+    close_old_findings = forms.BooleanField(help_text=_("Old findings no longer present in the new report get closed as mitigated when importing. "
                                                         "If service has been set, only the findings for this service will be closed; "
                                                         "if no service is set, only findings without a service will be closed. "
-                                                        "This affects findings within the same engagement by default.",
+                                                        "This affects findings within the same engagement by default."),
                                             label=_("Close old findings"),
                                             required=False,
                                             initial=False)
@@ -381,7 +381,7 @@ class ImportScanForm(forms.Form):
     def clean_scan_date(self):
         date = self.cleaned_data.get("scan_date", None)
         if date and date.date() > datetime.today().date():
-            msg = "The date cannot be in the future!"
+            msg = _("The date cannot be in the future!")
             raise forms.ValidationError(msg)
         return date
 
@@ -390,9 +390,9 @@ class ImportScanForm(forms.Form):
 
 
 class ReImportScanForm(forms.Form):
-    active_verified_choices = [("not_specified", "Not specified (default)"),
-                               ("force_to_true", "Force to True"),
-                               ("force_to_false", "Force to False")]
+    active_verified_choices = [("not_specified", _("Not specified (default)")),
+                               ("force_to_true", _("Force to True")),
+                               ("force_to_false", _("Force to False"))]
     scan_date = forms.DateTimeField(
         required=False,
         label=_("Scan Completion Date"),
@@ -412,8 +412,8 @@ class ReImportScanForm(forms.Form):
     )
     do_not_reactivate = forms.BooleanField(help_text=help_do_not_reactivate, required=False)
     endpoints = forms.ModelMultipleChoiceField(Location.objects.none(), required=False, label=_("Systems / Endpoints"))
-    tags = TagField(required=False, help_text="Modify existing tags that help describe this scan.  "
-                    "Choose from the list or add new tags. Press Enter key to add.")
+    tags = TagField(required=False, help_text=_("Modify existing tags that help describe this scan.  "
+                    "Choose from the list or add new tags. Press Enter key to add."))
     file = forms.FileField(
         widget=forms.widgets.FileInput(attrs={"accept": ", ".join(settings.FILE_IMPORT_TYPES)}),
         label=_("Choose report file"),
@@ -493,7 +493,7 @@ class ReImportScanForm(forms.Form):
     def clean_scan_date(self):
         date = self.cleaned_data.get("scan_date", None)
         if date and date.date() > timezone.localtime(timezone.now()).date():
-            msg = "The date cannot be in the future!"
+            msg = _("The date cannot be in the future!")
             raise forms.ValidationError(msg)
         return date
 
@@ -523,13 +523,11 @@ class UploadThreatForm(forms.Form):
             if ext.lower() not in valid_extensions:
                 if accepted_extensions := f"{', '.join(valid_extensions)}":
                     msg = (
-                        "Unsupported extension. Supported extensions are as "
-                        f"follows: {accepted_extensions}"
+                        _("Unsupported extension. Supported extensions are as follows: %(extensions)s") % {"extensions": accepted_extensions}
                     )
                 else:
                     msg = (
-                        "File uploads are prohibited due to the list of acceptable "
-                        "file extensions being empty"
+                        _("File uploads are prohibited due to the list of acceptable file extensions being empty")
                     )
                 raise ValidationError(msg)
 
@@ -549,13 +547,11 @@ class BaseManageFileFormSet(forms.BaseModelFormSet):
                 if ext.lower() not in valid_extensions:
                     if accepted_extensions := f"{', '.join(valid_extensions)}":
                         msg = (
-                            "Unsupported extension. Supported extensions are as "
-                            f"follows: {accepted_extensions}"
+                            _("Unsupported extension. Supported extensions are as follows: %(extensions)s") % {"extensions": accepted_extensions}
                         )
                     else:
                         msg = (
-                            "File uploads are prohibited due to the list of acceptable "
-                            "file extensions being empty"
+                            _("File uploads are prohibited due to the list of acceptable file extensions being empty")
                         )
                     form.add_error("file", msg)
 
@@ -574,7 +570,7 @@ from dojo.risk_acceptance.ui.forms import (  # noqa: E402, F401 -- backward comp
 
 
 class CheckForm(forms.ModelForm):
-    options = (("Pass", "Pass"), ("Fail", "Fail"), ("N/A", "N/A"))
+    options = (("Pass", _("Pass")), ("Fail", _("Fail")), ("N/A", _("N/A")))
     session_management = forms.ChoiceField(choices=options)
     encryption_crypto = forms.ChoiceField(choices=options)
     configuration_management = forms.ChoiceField(choices=options)
@@ -678,11 +674,11 @@ class MetricsFilterForm(forms.Form):
         choices=FINDING_STATUS,
         label=_("Status"))
     severity = forms.MultipleChoiceField(required=False,
-                                         choices=(("Low", "Low"),
-                                                  ("Medium", "Medium"),
-                                                  ("High", "High"),
-                                                  ("Critical", "Critical")),
-                                         help_text=('Hold down "Control", or '
+                                         choices=(("Low", _("Low")),
+                                                  ("Medium", _("Medium")),
+                                                  ("High", _("High")),
+                                                  ("Critical", _("Critical"))),
+                                         help_text=_('Hold down "Control", or '
                                                     '"Command" on a Mac, to '
                                                     'select more than one.'))
     exclude_product_types = forms.ModelMultipleChoiceField(
@@ -723,13 +719,13 @@ class ChangePasswordForm(forms.Form):
         confirm_password = self.cleaned_data.get("confirm_password")
 
         if not self.user.check_password(current_password):
-            msg = "Current password is incorrect."
+            msg = _("Current password is incorrect.")
             raise forms.ValidationError(msg)
         if new_password == current_password:
-            msg = "New password must be different from current password."
+            msg = _("New password must be different from current password.")
             raise forms.ValidationError(msg)
         if new_password != confirm_password:
-            msg = "Passwords do not match."
+            msg = _("Passwords do not match.")
             raise forms.ValidationError(msg)
 
         return cleaned_data
@@ -809,7 +805,7 @@ class SLAConfigForm(forms.ModelForm):
 
         # if this sla config has findings being asynchronously updated, disable the days by severity fields
         if self.instance.async_updating:
-            msg = (
+            msg = _(
                 "Finding SLA expiration dates are currently being recalculated. "
                 "This field cannot be changed until the calculation is complete."
             )
@@ -900,7 +896,7 @@ class ConfigurationPermissionsForm(forms.Form):
             elif self.group:
                 self.group.auth_group.permissions.add(self.permissions[codename])
             else:
-                msg = "Neither user or group are set"
+                msg = _("Neither user or group are set")
                 raise Exception(msg)
         # Checkbox is unset
         elif self.user:
@@ -908,5 +904,5 @@ class ConfigurationPermissionsForm(forms.Form):
         elif self.group:
             self.group.auth_group.permissions.remove(self.permissions[codename])
         else:
-            msg = "Neither user or group are set"
+            msg = _("Neither user or group are set")
             raise Exception(msg)

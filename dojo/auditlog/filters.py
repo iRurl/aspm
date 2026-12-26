@@ -52,17 +52,17 @@ class PgHistoryFilter(DojoFilter):
     - remote_addr: IP address from context
     """
 
-    pgh_created_at = DateRangeFilter(field_name="pgh_created_at", label="Timestamp")
+    pgh_created_at = DateRangeFilter(field_name="pgh_created_at", label=_("Timestamp"))
 
     pgh_label = ChoiceFilter(
         field_name="pgh_label",
-        label="Event Type",
+        label=_("Event Type"),
         choices=[
-            ("", "All"),
-            ("insert", "Insert"),
-            ("update", "Update"),
-            ("delete", "Delete"),
-            ("initial_backfill", "Initial Backfill"),
+            ("", _("All")),
+            ("insert", _("Insert")),
+            ("update", _("Update")),
+            ("delete", _("Delete")),
+            ("initial_backfill", _("Initial Backfill")),
         ],
     )
 
@@ -70,19 +70,19 @@ class PgHistoryFilter(DojoFilter):
         field_name="user",
         queryset=Dojo_User.objects.none(),
         label=_("User"),
-        empty_label="All Users",
+        empty_label=_("All Users"),
     )
 
     remote_addr = CharFilter(
         field_name="remote_addr",
         lookup_expr="icontains",
-        label="IP Address Contains",
+        label=_("IP Address Contains"),
     )
 
     pgh_diff = CharFilter(
         method="filter_pgh_diff_contains",
-        label="Changes Contains",
-        help_text="Search for field names or values in the changes (optimized for JSONB, but can be slow)",
+        label=_("Changes Contains"),
+        help_text=_("Search for field names or values in the changes (optimized for JSONB, but can be slow)"),
     )
 
     def __init__(self, *args, **kwargs):

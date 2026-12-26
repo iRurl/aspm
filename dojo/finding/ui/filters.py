@@ -78,9 +78,9 @@ labels = get_labels()
 class FindingFilterHelper(FilterSet):
     title = CharFilter(lookup_expr="icontains")
     date = DateRangeFilter(field_name="date", label=_("Date Discovered"))
-    on = DateFilter(field_name="date", lookup_expr="exact", label="Discovered On")
-    before = DateFilter(field_name="date", lookup_expr="lt", label="Discovered Before")
-    after = DateFilter(field_name="date", lookup_expr="gt", label="Discovered After")
+    on = DateFilter(field_name="date", lookup_expr="exact", label=_("Discovered On"))
+    before = DateFilter(field_name="date", lookup_expr="lt", label=_("Discovered Before"))
+    after = DateFilter(field_name="date", lookup_expr="gt", label=_("Discovered After"))
     last_reviewed = DateRangeFilter()
     last_status_update = DateRangeFilter()
     cwe = MultipleChoiceFilter(choices=[])
@@ -90,11 +90,11 @@ class FindingFilterHelper(FilterSet):
     is_mitigated = ReportBooleanFilter()
     fix_available = ReportBooleanFilter()
     mitigation = CharFilter(lookup_expr="icontains")
-    mitigation_available = BooleanFilter(method="filter_mitigation_available", label="Mitigation Available")
-    mitigated = DateRangeFilter(field_name="mitigated", label="Mitigated Date")
-    mitigated_on = DateTimeFilter(field_name="mitigated", lookup_expr="exact", label="Mitigated On", method="filter_mitigated_on")
-    mitigated_before = DateTimeFilter(field_name="mitigated", lookup_expr="lt", label="Mitigated Before")
-    mitigated_after = DateTimeFilter(field_name="mitigated", lookup_expr="gt", label="Mitigated After", method="filter_mitigated_after")
+    mitigation_available = BooleanFilter(method="filter_mitigation_available", label=_("Mitigation Available"))
+    mitigated = DateRangeFilter(field_name="mitigated", label=_("Mitigated Date"))
+    mitigated_on = DateTimeFilter(field_name="mitigated", lookup_expr="exact", label=_("Mitigated On"), method="filter_mitigated_on")
+    mitigated_before = DateTimeFilter(field_name="mitigated", lookup_expr="lt", label=_("Mitigated Before"))
+    mitigated_after = DateTimeFilter(field_name="mitigated", lookup_expr="gt", label=_("Mitigated After"), method="filter_mitigated_after")
     planned_remediation_date = DateRangeOmniFilter()
     planned_remediation_version = CharFilter(lookup_expr="icontains", label=_("Planned remediation version"))
     file_path = CharFilter(lookup_expr="icontains")
@@ -102,8 +102,8 @@ class FindingFilterHelper(FilterSet):
     payload = CharFilter(lookup_expr="icontains")
     test__test_type = ModelMultipleChoiceFilter(queryset=Test_Type.objects.all(), label=_("Test Type"))
     service = CharFilter(lookup_expr="icontains")
-    test__engagement__version = CharFilter(lookup_expr="icontains", label="Engagement Version")
-    test__version = CharFilter(lookup_expr="icontains", label="Test Version")
+    test__engagement__version = CharFilter(lookup_expr="icontains", label=_("Engagement Version"))
+    test__version = CharFilter(lookup_expr="icontains", label=_("Test Version"))
     risk_acceptance = ReportRiskAcceptanceFilter(label=_("Risk Accepted"))
     effort_for_fixing = MultipleChoiceFilter(choices=EFFORT_FOR_FIXING_CHOICES)
     test_import_finding_action__test_import = NumberFilter(widget=HiddenInput())
@@ -116,10 +116,10 @@ class FindingFilterHelper(FilterSet):
         location_status = MultipleChoiceFilter(
             field_name="locations__status",
             choices=FindingLocationStatus.choices,
-            help_text="Status of the Location from the Findings relationship",
+            help_text=_("Status of the Location from the Findings relationship"),
         )
         endpoints__host = CharFilter(
-            field_name="locations__location__url__host", method="filter_endpoints_host", label="Endpoint Host",
+            field_name="locations__location__url__host", method="filter_endpoints_host", label=_("Endpoint Host"),
         )
         endpoints = NumberFilter(field_name="locations__location", method="filter_endpoints", widget=HiddenInput())
 
@@ -142,19 +142,19 @@ class FindingFilterHelper(FilterSet):
             )
     else:
         # TODO: Delete this after the move to Locations
-        endpoints__host = CharFilter(lookup_expr="icontains", label="Endpoint Host")
+        endpoints__host = CharFilter(lookup_expr="icontains", label=_("Endpoint Host"))
         endpoints = NumberFilter(widget=HiddenInput())
 
     has_component = BooleanFilter(
         field_name="component_name",
         lookup_expr="isnull",
         exclude=True,
-        label="Has Component")
+        label=_("Has Component"))
     has_notes = BooleanFilter(
         field_name="notes",
         lookup_expr="isnull",
         exclude=True,
-        label="Has notes")
+        label=_("Has notes"))
 
     # The finding group and JIRA filters are declared whatever the settings say; each instance drops the ones
     # its settings have off (drop_disabled_finding_filters in __init__).
@@ -162,34 +162,34 @@ class FindingFilterHelper(FilterSet):
         field_name="finding_group",
         lookup_expr="isnull",
         exclude=True,
-        label="Is Grouped")
+        label=_("Is Grouped"))
 
     has_jira_issue = BooleanFilter(
         field_name="jira_issue",
         lookup_expr="isnull",
         exclude=True,
-        label="Has JIRA")
-    jira_creation = DateRangeFilter(field_name="jira_issue__jira_creation", label="JIRA Creation")
-    jira_change = DateRangeFilter(field_name="jira_issue__jira_change", label="JIRA Updated")
-    jira_issue__jira_key = CharFilter(field_name="jira_issue__jira_key", lookup_expr="icontains", label="JIRA issue")
+        label=_("Has JIRA"))
+    jira_creation = DateRangeFilter(field_name="jira_issue__jira_creation", label=_("JIRA Creation"))
+    jira_change = DateRangeFilter(field_name="jira_issue__jira_change", label=_("JIRA Updated"))
+    jira_issue__jira_key = CharFilter(field_name="jira_issue__jira_key", lookup_expr="icontains", label=_("JIRA issue"))
 
     has_jira_group_issue = BooleanFilter(
         field_name="finding_group__jira_issue",
         lookup_expr="isnull",
         exclude=True,
-        label="Has Group JIRA")
+        label=_("Has Group JIRA"))
     has_any_jira_issue = FindingHasJIRAFilter(
-        label="Has Any JIRA Issue",
-        help_text="Matches JIRA issues linked to the finding itself or to the finding's group.",
+        label=_("Has Any JIRA Issue"),
+        help_text=_("Matches JIRA issues linked to the finding itself or to the finding's group."),
     )
 
-    outside_of_sla = FindingSLAFilter(label="Outside of SLA")
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
-    epss_score = PercentageFilter(field_name="epss_score", label="EPSS score")
+    outside_of_sla = FindingSLAFilter(label=_("Outside of SLA"))
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
+    epss_score = PercentageFilter(field_name="epss_score", label=_("EPSS score"))
     epss_score_range = PercentageRangeFilter(
         field_name="epss_score",
-        label="EPSS score range",
-        help_text=(
+        label=_("EPSS score range"),
+        help_text=_(
             "The range of EPSS score percentages to filter on; the left input is a lower bound, "
             "the right is an upper bound. Leaving one empty will skip that bound (e.g., leaving "
             "the lower bound input empty will filter only on the upper bound -- filtering on "
@@ -198,15 +198,15 @@ class FindingFilterHelper(FilterSet):
     epss_percentile = PercentageFilter(field_name="epss_percentile", label=_("EPSS percentile"))
     epss_percentile_range = PercentageRangeFilter(
         field_name="epss_percentile",
-        label="EPSS percentile range",
-        help_text=(
+        label=_("EPSS percentile range"),
+        help_text=_(
             "The range of EPSS percentiles to filter on; the left input is a lower bound, the right "
             "is an upper bound. Leaving one empty will skip that bound (e.g., leaving the lower bound "
             'input empty will filter only on the upper bound -- filtering on "less than or equal").'
         ))
-    kev_date = DateFilter(field_name="kev_date", lookup_expr="exact", label="Added to KEV On")
-    kev_before = DateFilter(field_name="kev_date", lookup_expr="lt", label="Added to KEV Before")
-    kev_after = DateFilter(field_name="kev_date", lookup_expr="gt", label="Added to KEV After")
+    kev_date = DateFilter(field_name="kev_date", lookup_expr="exact", label=_("Added to KEV On"))
+    kev_before = DateFilter(field_name="kev_date", lookup_expr="lt", label=_("Added to KEV Before"))
+    kev_after = DateFilter(field_name="kev_date", lookup_expr="gt", label=_("Added to KEV After"))
 
     o = OrderingFilter(
         # tuple-mapping retains order
@@ -237,7 +237,7 @@ class FindingFilterHelper(FilterSet):
             "risk_acceptance__created__date": "Acceptance Date",
             "mitigated": "Mitigated Date",
             "fix_available": "Fix Available",
-            "title": "Finding Name",
+            "title": _("Finding Name"),
             "test__engagement__product__name": labels.ASSET_FILTERS_NAME_LABEL,
             "epss_score": "EPSS Score",
             "epss_percentile": "EPSS Percentile",
@@ -322,23 +322,23 @@ class FindingFilterWithoutObjectLookups(FindingFilterHelper, FindingTagStringFil
     reporter = CharFilter(
         field_name="reporter__username",
         lookup_expr="iexact",
-        label="Reporter Username",
-        help_text="Search for Reporter names that are an exact match")
+        label=_("Reporter Username"),
+        help_text=_("Search for Reporter names that are an exact match"))
     reporter_contains = CharFilter(
         field_name="reporter__username",
         lookup_expr="icontains",
-        label="Reporter Username Contains",
-        help_text="Search for Reporter names that contain a given pattern")
+        label=_("Reporter Username Contains"),
+        help_text=_("Search for Reporter names that contain a given pattern"))
     reviewers = CharFilter(
         field_name="reviewers__username",
         lookup_expr="iexact",
-        label="Reviewer Username",
-        help_text="Search for Reviewer names that are an exact match")
+        label=_("Reviewer Username"),
+        help_text=_("Search for Reviewer names that are an exact match"))
     reviewers_contains = CharFilter(
         field_name="reviewers__username",
         lookup_expr="icontains",
-        label="Reviewer Username Contains",
-        help_text="Search for Reviewer usernames that contain a given pattern")
+        label=_("Reviewer Username Contains"),
+        help_text=_("Search for Reviewer usernames that contain a given pattern"))
     test__engagement__product__prod_type__name = CharFilter(
         field_name="test__engagement__product__prod_type__name",
         lookup_expr="iexact",
@@ -363,33 +363,33 @@ class FindingFilterWithoutObjectLookups(FindingFilterHelper, FindingTagStringFil
         field_name="test__engagement__name",
         lookup_expr="iexact",
         label=_("Engagement Name"),
-        help_text="Search for Engagement names that are an exact match")
+        help_text=_("Search for Engagement names that are an exact match"))
     test__engagement__name_contains = CharFilter(
         field_name="test__engagement__name",
         lookup_expr="icontains",
-        label="Engagement name Contains",
-        help_text="Search for Engagement names that contain a given pattern")
+        label=_("Engagement name Contains"),
+        help_text=_("Search for Engagement names that contain a given pattern"))
     test__name = CharFilter(
         field_name="test__title",
         lookup_expr="iexact",
-        label="Test Name",
-        help_text="Search for Test names that are an exact match")
+        label=_("Test Name"),
+        help_text=_("Search for Test names that are an exact match"))
     test__name_contains = CharFilter(
         field_name="test__title",
         lookup_expr="icontains",
-        label="Test name Contains",
-        help_text="Search for Test names that contain a given pattern")
+        label=_("Test name Contains"),
+        help_text=_("Search for Test names that contain a given pattern"))
 
     finding_group__name = CharFilter(
         field_name="finding_group__name",
         lookup_expr="iexact",
         label=_("Finding Group Name"),
-        help_text="Search for Finding Group names that are an exact match")
+        help_text=_("Search for Finding Group names that are an exact match"))
     finding_group__name_contains = CharFilter(
         field_name="finding_group__name",
         lookup_expr="icontains",
-        label="Finding Group Name Contains",
-        help_text="Search for Finding Group names that contain a given pattern")
+        label=_("Finding Group Name Contains"),
+        help_text=_("Search for Finding Group names that contain a given pattern"))
 
     class Meta:
         model = Finding
@@ -465,7 +465,7 @@ class FindingFilter(FindingFilterHelper, FindingTagFilter):
 
     finding_group = ModelMultipleChoiceFilter(
         queryset=Finding_Group.objects.none(),
-        label="Finding Group")
+        label=_("Finding Group"))
 
     class Meta:
         model = Finding
@@ -568,7 +568,7 @@ class FindingGroupsFilter(FilterSet):
             ("High", "High"),
             ("Critical", "Critical"),
         ],
-        label="Min Severity",
+        label=_("Min Severity"),
     )
     engagement = ModelMultipleChoiceFilter(queryset=Engagement.objects.none(), label=_("Engagement"))
     product = ModelMultipleChoiceFilter(queryset=Product.objects.none(), label=labels.ASSET_LABEL)
@@ -594,10 +594,10 @@ class FindingGroupsFilter(FilterSet):
 
 
 class AcceptedFindingFilter(FindingFilter):
-    risk_acceptance__created__date = DateRangeFilter(label="Acceptance Date")
+    risk_acceptance__created__date = DateRangeFilter(label=_("Acceptance Date"))
     risk_acceptance__owner = ModelMultipleChoiceFilter(
             queryset=Dojo_User.objects.none(),
-            label="Risk Acceptance Owner")
+            label=_("Risk Acceptance Owner"))
     risk_acceptance = ModelMultipleChoiceFilter(
         queryset=Risk_Acceptance.objects.none(),
         label=_("Accepted By"))
@@ -609,27 +609,27 @@ class AcceptedFindingFilter(FindingFilter):
 
 
 class AcceptedFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookups):
-    risk_acceptance__created__date = DateRangeFilter(label="Acceptance Date")
+    risk_acceptance__created__date = DateRangeFilter(label=_("Acceptance Date"))
     risk_acceptance__owner = CharFilter(
         field_name="risk_acceptance__owner__username",
         lookup_expr="iexact",
-        label="Risk Acceptance Owner Username",
-        help_text="Search for Risk Acceptance Owners username that are an exact match")
+        label=_("Risk Acceptance Owner Username"),
+        help_text=_("Search for Risk Acceptance Owners username that are an exact match"))
     risk_acceptance__owner_contains = CharFilter(
         field_name="risk_acceptance__owner__username",
         lookup_expr="icontains",
-        label="Risk Acceptance Owner Username Contains",
-        help_text="Search for Risk Acceptance Owners username that contain a given pattern")
+        label=_("Risk Acceptance Owner Username Contains"),
+        help_text=_("Search for Risk Acceptance Owners username that contain a given pattern"))
     risk_acceptance__name = CharFilter(
         field_name="risk_acceptance__name",
         lookup_expr="iexact",
-        label="Risk Acceptance Name",
-        help_text="Search for Risk Acceptance name that are an exact match")
+        label=_("Risk Acceptance Name"),
+        help_text=_("Search for Risk Acceptance name that are an exact match"))
     risk_acceptance__name_contains = CharFilter(
         field_name="risk_acceptance__name",
         lookup_expr="icontains",
-        label="Risk Acceptance Name",
-        help_text="Search for Risk Acceptance name contain a given pattern")
+        label=_("Risk Acceptance Name"),
+        help_text=_("Search for Risk Acceptance name contain a given pattern"))
 
 
 class SimilarFindingHelper(FilterSet):
@@ -713,7 +713,7 @@ class TemplateFindingFilter(DojoFilter):
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
 
     not_tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
@@ -723,7 +723,7 @@ class TemplateFindingFilter(DojoFilter):
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
 
     o = OrderingFilter(
         # tuple-mapping retains order
@@ -746,7 +746,7 @@ class TemplateFindingFilter(DojoFilter):
         field_name="test__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Test without tags",
+        label=_("Test without tags"),
         queryset=Test.tags.tag_model.objects.all().order_by("name"),
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
@@ -755,7 +755,7 @@ class TemplateFindingFilter(DojoFilter):
         field_name="test__engagement__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Engagement without tags",
+        label=_("Engagement without tags"),
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"),
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
@@ -788,7 +788,7 @@ class MetricsFindingFilter(FindingFilter):
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
 
     def __init__(self, *args, **kwargs):
         if args[0]:
@@ -818,7 +818,7 @@ class MetricsFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookups
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
 
     def __init__(self, *args, **kwargs):
         if args[0]:
@@ -837,19 +837,19 @@ class MetricsFindingFilterWithoutObjectLookups(FindingFilterWithoutObjectLookups
 class ReportFindingFilterHelper(FilterSet):
     title = CharFilter(lookup_expr="icontains", label=_("Name"))
     date = DateFromToRangeFilter(field_name="date", label=_("Date Discovered"))
-    date_recent = DateRangeFilter(field_name="date", label="Relative Date")
+    date_recent = DateRangeFilter(field_name="date", label=_("Relative Date"))
     severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES)
     active = ReportBooleanFilter()
     is_mitigated = ReportBooleanFilter()
-    mitigated = DateRangeFilter(label="Mitigated Date")
+    mitigated = DateRangeFilter(label=_("Mitigated Date"))
     verified = ReportBooleanFilter()
     false_p = ReportBooleanFilter(label=_("False Positive"))
     risk_acceptance = ReportRiskAcceptanceFilter(label=_("Risk Accepted"))
     duplicate = ReportBooleanFilter()
     out_of_scope = ReportBooleanFilter()
-    outside_of_sla = FindingSLAFilter(label="Outside of SLA")
+    outside_of_sla = FindingSLAFilter(label=_("Outside of SLA"))
     file_path = CharFilter(lookup_expr="icontains")
-    mitigation_available = BooleanFilter(method="filter_mitigation_available", label="Mitigation Available")
+    mitigation_available = BooleanFilter(method="filter_mitigation_available", label=_("Mitigation Available"))
 
     o = OrderingFilter(
         fields=(
@@ -957,63 +957,63 @@ class ReportFindingFilterWithoutObjectLookups(ReportFindingFilterHelper, Finding
     reporter = CharFilter(
         field_name="reporter__username",
         lookup_expr="iexact",
-        label="Reporter Username",
-        help_text="Search for Reporter names that are an exact match")
+        label=_("Reporter Username"),
+        help_text=_("Search for Reporter names that are an exact match"))
     reporter_contains = CharFilter(
         field_name="reporter__username",
         lookup_expr="icontains",
-        label="Reporter Username Contains",
-        help_text="Search for Reporter names that contain a given pattern")
+        label=_("Reporter Username Contains"),
+        help_text=_("Search for Reporter names that contain a given pattern"))
     reviewers = CharFilter(
         field_name="reviewers__username",
         lookup_expr="iexact",
-        label="Reviewer Username",
-        help_text="Search for Reviewer names that are an exact match")
+        label=_("Reviewer Username"),
+        help_text=_("Search for Reviewer names that are an exact match"))
     reviewers_contains = CharFilter(
         field_name="reviewers__username",
         lookup_expr="icontains",
-        label="Reviewer Username Contains",
-        help_text="Search for Reviewer usernames that contain a given pattern")
+        label=_("Reviewer Username Contains"),
+        help_text=_("Search for Reviewer usernames that contain a given pattern"))
     last_reviewed_by = CharFilter(
         field_name="last_reviewed_by__username",
         lookup_expr="iexact",
-        label="Last Reviewed By Username",
-        help_text="Search for Last Reviewed By names that are an exact match")
+        label=_("Last Reviewed By Username"),
+        help_text=_("Search for Last Reviewed By names that are an exact match"))
     last_reviewed_by_contains = CharFilter(
         field_name="last_reviewed_by__username",
         lookup_expr="icontains",
-        label="Last Reviewed By Username Contains",
-        help_text="Search for Last Reviewed By usernames that contain a given pattern")
+        label=_("Last Reviewed By Username Contains"),
+        help_text=_("Search for Last Reviewed By usernames that contain a given pattern"))
     review_requested_by = CharFilter(
         field_name="review_requested_by__username",
         lookup_expr="iexact",
-        label="Review Requested By Username",
-        help_text="Search for Review Requested By names that are an exact match")
+        label=_("Review Requested By Username"),
+        help_text=_("Search for Review Requested By names that are an exact match"))
     review_requested_by_contains = CharFilter(
         field_name="review_requested_by__username",
         lookup_expr="icontains",
-        label="Review Requested By Username Contains",
-        help_text="Search for Review Requested By usernames that contain a given pattern")
+        label=_("Review Requested By Username Contains"),
+        help_text=_("Search for Review Requested By usernames that contain a given pattern"))
     mitigated_by = CharFilter(
         field_name="mitigated_by__username",
         lookup_expr="iexact",
-        label="Mitigator Username",
-        help_text="Search for Mitigator names that are an exact match")
+        label=_("Mitigator Username"),
+        help_text=_("Search for Mitigator names that are an exact match"))
     mitigated_by_contains = CharFilter(
         field_name="mitigated_by__username",
         lookup_expr="icontains",
-        label="Mitigator Username Contains",
-        help_text="Search for Mitigator usernames that contain a given pattern")
+        label=_("Mitigator Username Contains"),
+        help_text=_("Search for Mitigator usernames that contain a given pattern"))
     defect_review_requested_by = CharFilter(
         field_name="defect_review_requested_by__username",
         lookup_expr="iexact",
-        label="Requester of Defect Review Username",
-        help_text="Search for Requester of Defect Review names that are an exact match")
+        label=_("Requester of Defect Review Username"),
+        help_text=_("Search for Requester of Defect Review names that are an exact match"))
     defect_review_requested_by_contains = CharFilter(
         field_name="defect_review_requested_by__username",
         lookup_expr="icontains",
-        label="Requester of Defect Review Username Contains",
-        help_text="Search for Requester of Defect Review usernames that contain a given pattern")
+        label=_("Requester of Defect Review Username Contains"),
+        help_text=_("Search for Requester of Defect Review usernames that contain a given pattern"))
     test__engagement__product__prod_type__name = CharFilter(
         field_name="test__engagement__product__prod_type__name",
         lookup_expr="iexact",
@@ -1038,22 +1038,22 @@ class ReportFindingFilterWithoutObjectLookups(ReportFindingFilterHelper, Finding
         field_name="test__engagement__name",
         lookup_expr="iexact",
         label=_("Engagement Name"),
-        help_text="Search for Engagement names that are an exact match")
+        help_text=_("Search for Engagement names that are an exact match"))
     test__engagement__name_contains = CharFilter(
         field_name="test__engagement__name",
         lookup_expr="icontains",
-        label="Engagement name Contains",
-        help_text="Search for Engagement names that contain a given pattern")
+        label=_("Engagement name Contains"),
+        help_text=_("Search for Engagement names that contain a given pattern"))
     test__name = CharFilter(
         field_name="test__title",
         lookup_expr="iexact",
-        label="Test Name",
-        help_text="Search for Test names that are an exact match")
+        label=_("Test Name"),
+        help_text=_("Search for Test names that are an exact match"))
     test__name_contains = CharFilter(
         field_name="test__title",
         lookup_expr="icontains",
-        label="Test name Contains",
-        help_text="Search for Test names that contain a given pattern")
+        label=_("Test name Contains"),
+        help_text=_("Search for Test names that contain a given pattern"))
 
     def __init__(self, *args, **kwargs):
         self.manage_kwargs(kwargs)

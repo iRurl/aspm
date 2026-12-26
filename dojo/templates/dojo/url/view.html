@@ -21,7 +21,7 @@
             <div class="clearfix">
                 <h4 class="pull-left finding-title">
                     {% if host_view %}
-                        <i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i><span title="{{ host }}">Host: {{ host|url_shortener }}</span>
+                        <i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i><span title="{{ host }}">{% trans "Host:" %} {{ host|url_shortener }}</span>
                     {% else %}
                         <i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i><span title="{{ location }}">
                             Endpoint: {{ location|url_shortener }}
@@ -70,7 +70,7 @@
                                 <li role="separator" class="divider"></li>
                                 <li role="presentation">
                                     <a href="{% url 'endpoint_report' location.id %}?active=1">
-                                        <i class="fa-solid fa-file-lines"></i> Report
+                                        <i class="fa-solid fa-file-lines"></i> {% trans "Report" %}
                                     </a>
                                 </li>
                                 {% if location|has_object_permission:"delete" %}
@@ -84,7 +84,7 @@
                             {% else %}
                                 <li role="presentation">
                                     <a href="{% url 'endpoint_host_report' location.id %}?&active=1">
-                                        <i class="fa-solid fa-file-lines"></i> Report
+                                        <i class="fa-solid fa-file-lines"></i> {% trans "Report" %}
                                     </a>
                                 </li>
                             {% endif %}
@@ -103,8 +103,7 @@
                                 <div class="pull-right inline-block text-end">
                                     <span class=" fa-2x">&nbsp;</span>
                                     <span>
-                                        Finding Age ({{ all_findings_count|apnumber }}
-                                        finding{{ all_findings_count|pluralize }})
+                                        {% blocktrans count counter=all_findings_count %}Finding Age ({{ counter }} finding){% plural %}Finding Age ({{ counter }} findings){% endblocktrans %}
                                     </span>
                                 </div>
                             </div>
@@ -129,7 +128,7 @@
                                             {% else %}
                                                 <a href="{% url 'endpoint_host_report' location.id %}">
                                                 {% endif %}
-                                            endpoint finding{{ all_findings_count|pluralize }} <i class="fa-solid fa-circle-right"></i></a>
+                                            {% blocktrans count counter=all_findings_count %}endpoint finding{% plural %}endpoint findings{% endblocktrans %} <i class="fa-solid fa-circle-right"></i></a>
                                         </span>
                                     </div>
                                 </div>
@@ -165,7 +164,7 @@
         <div class="panel panel-default table-responsive">
             {% if host_view %}
                 <div class="panel-heading">
-                    <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Endpoints ({{ mitigated_location_count }} / {{ location_count }} Mitigated Endpoints)</h4>
+                    <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% blocktrans with mitigated=mitigated_location_count total=location_count %}Endpoints ({{ mitigated }} / {{ total }} Mitigated Endpoints){% endblocktrans %}</h4>
                 </div>
                 {% if locations %}
                     {% colgroup locations into 3 cols as grouped_items %}
@@ -203,7 +202,7 @@
                 {% endif %}
             {% else %}
                 <div class="panel-heading">
-                    <h4><i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i>Host</h4>
+                    <h4><i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i>{% trans "Host" %}</h4>
                 </div>
                 <div id="vuln_endpoints" class="panel-body table-responsive">
                     <a data-toggle="tooltip"
@@ -217,7 +216,7 @@
         {% if not host_view and location.readable_tags %}
             <div class="panel panel-default tags">
                 <div class="panel-heading">
-                    <h4><i class="fa-solid fa-tags dd-card-icon" aria-hidden="true"></i>Tags</h4>
+                    <h4><i class="fa-solid fa-tags dd-card-icon" aria-hidden="true"></i>{% trans "Tags" %}</h4>
                 </div>
                 <div class="tags panel-body">{% include "dojo/snippets/tags.html" with tags=location.readable_tags %}</div>
             </div>
@@ -260,7 +259,7 @@
         {% endif %}
         <div class="panel panel-default table-responsive">
             <div class="panel-heading">
-                <h4><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>Open Findings ({{ active_findings_count }} / {{ all_findings_count }} Active Findings)</h4>
+                <h4><i class="fa-solid fa-bug dd-card-icon" aria-hidden="true"></i>{% blocktrans with active=active_findings_count total=all_findings_count %}Open Findings ({{ active }} / {{ total }} Active Findings){% endblocktrans %}</h4>
             </div>
             {% if findings %}
                 <div class="clearfix pagination-in-panel">
@@ -270,11 +269,11 @@
                     <table id="findings" class="tablesorter-bootstrap table table-striped">
                         <thead>
                             <tr>
-                                <th>Title</th>
-                                <th class="text-center">Severity</th>
-                                <th class="text-center">EPSS Score / Percentile</th>
-                                <th class="text-center">Date</th>
-                                <th class="text-center">Age</th>
+                                <th>{% trans "Title" %}</th>
+                                <th class="text-center">{% trans "Severity" %}</th>
+                                <th class="text-center">{% trans "EPSS Score / Percentile" %}</th>
+                                <th class="text-center">{% trans "Date" %}</th>
+                                <th class="text-center">{% trans "Age" %}</th>
                                 <th>{% trans "Found by" %}</th>
                             </tr>
                         </thead>

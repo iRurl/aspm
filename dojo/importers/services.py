@@ -23,6 +23,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from dojo.importers.auto_create_context import AutoCreateContextManager
 from dojo.importers.default_importer import DefaultImporter
@@ -62,7 +63,7 @@ def _resolve_environment(name: str | None, *, auto_create: bool) -> Development_
     try:
         return Development_Environment.objects.get(name=name)
     except Development_Environment.DoesNotExist:
-        msg = f"Environment named {name} does not exist."
+        msg = _("Environment named %(name)s does not exist.") % {"name": name}
         raise ValueError(msg)
 
 
@@ -335,5 +336,5 @@ def auto_import_scan(
             **kwargs,
         )
 
-    msg = "A test could not be found, and auto_create_context was not enabled to create one."
+    msg = _("A test could not be found, and auto_create_context was not enabled to create one.")
     raise ValueError(msg)

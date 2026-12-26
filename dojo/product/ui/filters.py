@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django.forms import HiddenInput
 from django_filters import (
     BooleanFilter,
@@ -31,8 +32,8 @@ labels = get_labels()
 
 
 class ProductComponentFilter(DojoFilter):
-    component_name = CharFilter(lookup_expr="icontains", label="Module Name")
-    component_version = CharFilter(lookup_expr="icontains", label="Module Version")
+    component_name = CharFilter(lookup_expr="icontains", label=_("Module Name"))
+    component_version = CharFilter(lookup_expr="icontains", label=_("Module Version"))
 
     o = OrderingFilter(
         fields=(
@@ -100,19 +101,19 @@ class ProductFilterHelper(FilterSet):
     origin = MultipleChoiceFilter(field_name="origin__value", choices=origin_value_choices, null_label="Empty")
     external_audience = BooleanFilter(field_name="external_audience")
     internet_accessible = BooleanFilter(field_name="internet_accessible")
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
-    outside_of_sla = ProductSLAFilter(label="Outside of SLA")
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
+    outside_of_sla = ProductSLAFilter(label=_("Outside of SLA"))
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
     if locations_enabled():
         location_status = MultipleChoiceFilter(
             field_name="locations__status",
             choices=ProductLocationStatus.choices,
-            help_text="Status of the Location from the Products relationship",
+            help_text=_("Status of the Location from the Products relationship"),
             method="filter_location_status",
         )
         endpoints__host = CharFilter(
-            field_name="locations__location__url__host", method="filter_endpoints_host", label="Endpoint Host",
+            field_name="locations__location__url__host", method="filter_endpoints_host", label=_("Endpoint Host"),
         )
         endpoints = NumberFilter(field_name="locations__location", method="filter_endpoints", widget=HiddenInput())
 

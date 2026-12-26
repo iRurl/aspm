@@ -4,6 +4,8 @@ from datetime import datetime, timedelta
 from typing import TYPE_CHECKING
 
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 from django_filters import (
     BaseInFilter,
     BooleanFilter,
@@ -76,44 +78,44 @@ class StaticMethodFilters(FilterSet):
                 f"{field_name}_exact": CharFilter(
                     field_name=model_field,
                     lookup_expr="iexact",
-                    help_text=f"{help_text_header}: Exact Match",
+                    help_text=format_lazy(_("%(header)s: Exact Match"), header=help_text_header),
                 ),
                 f"{field_name}_not_exact": CharFilter(
                     field_name=model_field,
                     lookup_expr="iexact",
-                    help_text=f"{help_text_header}: Not Exact Match",
+                    help_text=format_lazy(_("%(header)s: Not Exact Match"), header=help_text_header),
                     exclude=True,
                 ),
                 f"{field_name}_contains": CharFilter(
                     field_name=model_field,
                     lookup_expr="icontains",
-                    help_text=f"{help_text_header}: Contains",
+                    help_text=format_lazy(_("%(header)s: Contains"), header=help_text_header),
                 ),
                 f"{field_name}_not_contains": CharFilter(
                     field_name=model_field,
                     lookup_expr="icontains",
-                    help_text=f"{help_text_header}: Not Contains",
+                    help_text=format_lazy(_("%(header)s: Not Contains"), header=help_text_header),
                     exclude=True,
                 ),
                 f"{field_name}_starts_with": CharFilter(
                     field_name=model_field,
                     lookup_expr="istartswith",
-                    help_text=f"{help_text_header}: Starts With",
+                    help_text=format_lazy(_("%(header)s: Starts With"), header=help_text_header),
                 ),
                 f"{field_name}_ends_with": CharFilter(
                     field_name=model_field,
                     lookup_expr="iendswith",
-                    help_text=f"{help_text_header}: Ends With",
+                    help_text=format_lazy(_("%(header)s: Ends With"), header=help_text_header),
                 ),
                 f"{field_name}_includes": CharFieldInFilter(
                     field_name=model_field,
                     lookup_expr="in",
-                    help_text=f"{help_text_header}: Included in List",
+                    help_text=format_lazy(_("%(header)s: Included in List"), header=help_text_header),
                 ),
                 f"{field_name}_not_includes": CharFieldInFilter(
                     field_name=model_field,
                     lookup_expr="in",
-                    help_text=f"{help_text_header}: Not Included in List",
+                    help_text=format_lazy(_("%(header)s: Not Included in List"), header=help_text_header),
                     exclude=True,
                 ),
             },
@@ -141,33 +143,33 @@ class StaticMethodFilters(FilterSet):
                 f"{field_name}_equals": NumberFilter(
                     field_name=field_name,
                     lookup_expr="exact",
-                    help_text=f"{help_text_header}: Equals",
+                    help_text=format_lazy(_("%(header)s: Equals"), header=help_text_header),
                 ),
                 f"{field_name}_not_equals": NumberFilter(
                     field_name=field_name,
                     lookup_expr="exact",
-                    help_text=f"{help_text_header}: Not Equals",
+                    help_text=format_lazy(_("%(header)s: Not Equals"), header=help_text_header),
                     exclude=True,
                 ),
                 f"{field_name}_greater_than_or_equal_to": NumberFilter(
                     field_name=field_name,
                     lookup_expr="gte",
-                    help_text=f"{help_text_header}: Greater Than or Equal To",
+                    help_text=format_lazy(_("%(header)s: Greater Than or Equal To"), header=help_text_header),
                 ),
                 f"{field_name}_less_than_or_equal_to": NumberFilter(
                     field_name=field_name,
                     lookup_expr="lte",
-                    help_text=f"{help_text_header}: Less Than or Equal To",
+                    help_text=format_lazy(_("%(header)s: Less Than or Equal To"), header=help_text_header),
                 ),
                 f"{field_name}_includes": NumberInFilter(
                     field_name=field_name,
                     lookup_expr="in",
-                    help_text=f"{help_text_header}: Included in List",
+                    help_text=format_lazy(_("%(header)s: Included in List"), header=help_text_header),
                 ),
                 f"{field_name}_not_includes": NumberInFilter(
                     field_name=field_name,
                     lookup_expr="in",
-                    help_text=f"{help_text_header}: Not Included in List",
+                    help_text=format_lazy(_("%(header)s: Not Included in List"), header=help_text_header),
                     exclude=True,
                 ),
             },
@@ -187,7 +189,7 @@ class StaticMethodFilters(FilterSet):
                 f"{field_name}_equals": MultipleChoiceFilter(
                     field_name=field_name,
                     choices=choices,
-                    help_text=f"{help_text_header}: Choice Filter",
+                    help_text=format_lazy(_("%(header)s: Choice Filter"), header=help_text_header),
                 ),
             },
         )
@@ -213,7 +215,7 @@ class StaticMethodFilters(FilterSet):
             {
                 field_name: DateTimeFromToRangeFilter(
                     field_name=model_field_name or field_name,
-                    help_text=f"{help_text_header}: DateTime Range Filter",
+                    help_text=format_lazy(_("%(header)s: DateTime Range Filter"), header=help_text_header),
                 ),
             },
         )
@@ -230,7 +232,7 @@ class StaticMethodFilters(FilterSet):
             {
                 field_name: BooleanFilter(
                     field_name=field_name,
-                    help_text=f"{help_text_header}: True/False",
+                    help_text=format_lazy(_("%(header)s: True/False"), header=help_text_header),
                 ),
             },
         )

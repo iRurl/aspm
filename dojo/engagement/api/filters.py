@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django_filters import (
     BooleanFilter,
     CharFilter,
@@ -18,14 +19,14 @@ labels = get_labels()
 
 class ApiEngagementFilter(DojoFilter):
     product__prod_type = NumberInFilter(field_name="product__prod_type", lookup_expr="in")
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text="Tag name contains")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Tag name contains"))
     tags = CharFieldInFilter(
         field_name="tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
     tags__and = CharFieldFilterANDExpression(
         field_name="tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression")
+        help_text=_("Comma separated list of exact tags to match with an AND expression"))
     product__tags = CharFieldInFilter(
         field_name="product__tags__name",
         lookup_expr="in",
@@ -34,14 +35,14 @@ class ApiEngagementFilter(DojoFilter):
         field_name="product__tags__name",
         help_text=labels.ASSET_FILTERS_CSV_TAGS_AND_HELP)
 
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text="Not Tag name contains", exclude="True")
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Not Tag name contains"), exclude="True")
     not_tags = CharFieldInFilter(field_name="tags__name", lookup_expr="in",
-                                 help_text="Comma separated list of exact tags not present on model", exclude="True")
+                                 help_text=_("Comma separated list of exact tags not present on model"), exclude="True")
     not_product__tags = CharFieldInFilter(field_name="product__tags__name",
                                                 lookup_expr="in",
                                                 help_text=labels.ASSET_FILTERS_CSV_TAGS_NOT_HELP,
                                                 exclude="True")
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
 
     o = OrderingFilter(
         # tuple-mapping retains order
@@ -56,7 +57,7 @@ class ApiEngagementFilter(DojoFilter):
             ("updated", "updated"),
         ),
         field_labels={
-            "name": "Engagement Name",
+            "name": _("Engagement Name"),
         },
 
     )

@@ -46,7 +46,7 @@ class ApiFindingFilter(DojoFilter):
     verified = BooleanFilter(field_name="verified")
     has_jira = BooleanFilter(field_name="jira_issue", lookup_expr="isnull", exclude=True)
     fix_available = BooleanFilter(field_name="fix_available")
-    mitigation_available = BooleanFilter(method="filter_mitigation_available", label="Mitigation Available")
+    mitigation_available = BooleanFilter(method="filter_mitigation_available", label=_("Mitigation Available"))
     # CharFilter
     component_version = CharFilter(lookup_expr="icontains")
     component_name = CharFilter(lookup_expr="icontains")
@@ -65,7 +65,7 @@ class ApiFindingFilter(DojoFilter):
     steps_to_reproduce = CharFilter(lookup_expr="icontains")
     unique_id_from_tool = CharFilter(lookup_expr="icontains")
     title = CharFilter(lookup_expr="icontains")
-    exact_title = CharFilter(field_name="title", lookup_expr="iexact", help_text="Finding title exact match (case-insensitive)")
+    exact_title = CharFilter(field_name="title", lookup_expr="iexact", help_text=_("Finding title exact match (case-insensitive)"))
     product_name = CharFilter(lookup_expr="engagement__product__name__iexact", field_name="test", label=labels.ASSET_FILTERS_NAME_EXACT_LABEL)
     product_name_contains = CharFilter(lookup_expr="engagement__product__name__icontains", field_name="test", label=labels.ASSET_FILTERS_NAME_CONTAINS_LABEL)
     product_lifecycle = CharFilter(method=quoted_list_filter, lookup_expr="engagement__product__lifecycle__value",
@@ -82,15 +82,15 @@ class ApiFindingFilter(DojoFilter):
     mitigated = DateRangeFilter()
     mitigated_on = DateTimeFilter(field_name="mitigated", lookup_expr="exact", method="filter_mitigated_on")
     mitigated_before = DateTimeFilter(field_name="mitigated", lookup_expr="lt")
-    mitigated_after = DateTimeFilter(field_name="mitigated", lookup_expr="gt", label="Mitigated After", method="filter_mitigated_after")
+    mitigated_after = DateTimeFilter(field_name="mitigated", lookup_expr="gt", label=_("Mitigated After"), method="filter_mitigated_after")
     # NumberInFilter
     cwe = NumberInFilter(field_name="cwe", lookup_expr="in")
     defect_review_requested_by = NumberInFilter(field_name="defect_review_requested_by", lookup_expr="in")
     endpoints = NumberInFilter(method="filter_endpoints")
     epss_score = PercentageRangeFilter(
         field_name="epss_score",
-        label="EPSS score range",
-        help_text=(
+        label=_("EPSS score range"),
+        help_text=_(
             "The range of EPSS score percentages to filter on; the min input is a lower bound, "
             "the max is an upper bound. Leaving one empty will skip that bound (e.g., leaving "
             "the min bound input empty will filter only on the max bound -- filtering on "
@@ -98,8 +98,8 @@ class ApiFindingFilter(DojoFilter):
         ))
     epss_percentile = PercentageRangeFilter(
         field_name="epss_percentile",
-        label="EPSS percentile range",
-        help_text=(
+        label=_("EPSS percentile range"),
+        help_text=_(
             "The range of EPSS percentiles to filter on; the min input is a lower bound, the max "
             "is an upper bound. Leaving one empty will skip that bound (e.g., leaving the min bound "
             'input empty will filter only on the max bound -- filtering on "less than or equal"). Leading 0 required.'
@@ -129,28 +129,28 @@ class ApiFindingFilter(DojoFilter):
     # ExistsRiskAcceptanceFilter
     risk_acceptance = extend_schema_field(OpenApiTypes.NUMBER)(ExistsRiskAcceptanceFilter())
 
-    tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text="Tag name contains")
+    tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Tag name contains"))
     tags = TagNameInFilter(
         field_name="tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
     tags__and = TagNameANDFilter(
         field_name="tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression")
+        help_text=_("Comma separated list of exact tags to match with an AND expression"))
     test__tags = TagNameInFilter(
         field_name="test__tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags present on test (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags present on test (uses OR for multiple values)"))
     test__tags__and = TagNameANDFilter(
         field_name="test__tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression present on test")
+        help_text=_("Comma separated list of exact tags to match with an AND expression present on test"))
     test__engagement__tags = TagNameInFilter(
         field_name="test__engagement__tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags present on engagement (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags present on engagement (uses OR for multiple values)"))
     test__engagement__tags__and = TagNameANDFilter(
         field_name="test__engagement__tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression present on engagement")
+        help_text=_("Comma separated list of exact tags to match with an AND expression present on engagement"))
     test__engagement__product__tags = TagNameInFilter(
         field_name="test__engagement__product__tags__name",
         lookup_expr="in",
@@ -158,19 +158,19 @@ class ApiFindingFilter(DojoFilter):
     test__engagement__product__tags__and = TagNameANDFilter(
         field_name="test__engagement__product__tags__name",
         help_text=labels.ASSET_FILTERS_CSV_TAGS_AND_HELP)
-    not_tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text="Not Tag name contains", exclude="True")
+    not_tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Not Tag name contains"), exclude="True")
     not_tags = TagNameInFilter(field_name="tags__name", lookup_expr="in",
-                                 help_text="Comma separated list of exact tags not present on model", exclude="True")
-    not_test__tags = TagNameInFilter(field_name="test__tags__name", lookup_expr="in", exclude="True", help_text="Comma separated list of exact tags present on test")
+                                 help_text=_("Comma separated list of exact tags not present on model"), exclude="True")
+    not_test__tags = TagNameInFilter(field_name="test__tags__name", lookup_expr="in", exclude="True", help_text=_("Comma separated list of exact tags present on test"))
     not_test__engagement__tags = TagNameInFilter(field_name="test__engagement__tags__name", lookup_expr="in",
-                                                   help_text="Comma separated list of exact tags not present on engagement",
+                                                   help_text=_("Comma separated list of exact tags not present on engagement"),
                                                    exclude="True")
     not_test__engagement__product__tags = TagNameInFilter(
         field_name="test__engagement__product__tags__name",
         lookup_expr="in",
         help_text=labels.ASSET_FILTERS_CSV_TAGS_NOT_HELP,
         exclude="True")
-    has_tags = HasTagsFilter(label="Has tags")
+    has_tags = HasTagsFilter(label=_("Has tags"))
     outside_of_sla = extend_schema_field(OpenApiTypes.NUMBER)(FindingSLAFilter())
 
     # found_by / reviewers are to-many; aggregate them on sort so ordering does not re-multiply rows
@@ -256,17 +256,17 @@ class ApiFindingFilter(DojoFilter):
 
 
 class ApiTemplateFindingFilter(DojoFilter):
-    tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text="Tag name contains")
+    tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Tag name contains"))
     tags = TagNameInFilter(
         field_name="tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
     tags__and = TagNameANDFilter(
         field_name="tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression")
-    not_tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text="Not Tag name contains", exclude="True")
+        help_text=_("Comma separated list of exact tags to match with an AND expression"))
+    not_tag = TagNameFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Not Tag name contains"), exclude="True")
     not_tags = TagNameInFilter(field_name="tags__name", lookup_expr="in",
-                                 help_text="Comma separated list of exact tags not present on model", exclude="True")
+                                 help_text=_("Comma separated list of exact tags not present on model"), exclude="True")
 
     o = OrderingFilter(
         # tuple-mapping retains order

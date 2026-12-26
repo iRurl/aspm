@@ -3,7 +3,7 @@ from uuid import uuid4
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 from dojo.system_settings.behaviour import (
     validate_notifications_system_level_trump,
@@ -50,11 +50,11 @@ class System_Settings(models.Model):
     jira_webhook_secret = models.CharField(max_length=64, blank=False, null=True, verbose_name=_("JIRA Webhook URL"),
                                            help_text=_("Secret needed in URL for incoming JIRA Webhook"))
 
-    jira_choices = (("Critical", "Critical"),
-                    ("High", "High"),
-                    ("Medium", "Medium"),
-                    ("Low", "Low"),
-                    ("Info", "Info"))
+    jira_choices = (("Critical", _("Critical")),
+                    ("High", _("High")),
+                    ("Medium", _("Medium")),
+                    ("Low", _("Low")),
+                    ("Info", _("Info")))
     jira_minimum_severity = models.CharField(max_length=20, blank=True,
                                              null=True, choices=jira_choices,
                                              default="Low")

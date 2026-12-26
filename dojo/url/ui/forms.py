@@ -15,7 +15,7 @@ class URLForm(forms.ModelForm):
     tags = TagField(
         label=_("Tags"),
         required=False,
-        help_text="Add tags that help describe this endpoint. Choose from the list or add new tags. Press Enter key to add.",
+        help_text=_("Add tags that help describe this endpoint. Choose from the list or add new tags. Press Enter key to add."),
         autocomplete_tags=Location.tags.tag_model.objects.all().order_by("name"),
     )
 

@@ -173,7 +173,7 @@ class UserContactInfoForm(forms.ModelForm):
         if user is not None:
             if not user.has_usable_password():
                 self.fields["force_password_reset"].disabled = True
-                self.fields["force_password_reset"].help_text = "This user is authorized through SSO, and does not have a password to reset"
+                self.fields["force_password_reset"].help_text = _("This user is authorized through SSO, and does not have a password to reset")
         # Determine some other settings based on the current user
         current_user = get_current_user()
         if not current_user.is_superuser:

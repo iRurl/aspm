@@ -31,8 +31,8 @@ _CONFIG = {
     "platform": {
         "model": Product_Platform,
         "form": ProductPlatformForm,
-        "label": "Platform",
-        "label_plural": "Platforms",
+        "label": _("Platform"),
+        "label_plural": _("Platforms"),
         "model_name": "product_platform",
         "list_url": "product_platforms",
         "add_url": "add_product_platform",
@@ -41,8 +41,8 @@ _CONFIG = {
     "lifecycle": {
         "model": Product_Lifecycle,
         "form": ProductLifecycleForm,
-        "label": "Lifecycle",
-        "label_plural": "Lifecycles",
+        "label": _("Lifecycle"),
+        "label_plural": _("Lifecycles"),
         "model_name": "product_lifecycle",
         "list_url": "product_lifecycles",
         "add_url": "add_product_lifecycle",
@@ -51,8 +51,8 @@ _CONFIG = {
     "origin": {
         "model": Product_Origin,
         "form": ProductOriginForm,
-        "label": "Origin",
-        "label_plural": "Origins",
+        "label": _("Origin"),
+        "label_plural": _("Origins"),
         "model_name": "product_origin",
         "list_url": "product_origins",
         "add_url": "add_product_origin",
@@ -75,7 +75,7 @@ def _context(cfg):
 def _list(request, kind):
     cfg = _CONFIG[kind]
     options = get_page_items(request, cfg["model"].objects.all().order_by("display_order", "name"), 25)
-    add_breadcrumb(title=f"{cfg['label']} List", top_level=True, request=request)
+    add_breadcrumb(title=_("%(label)s List") % {"label": cfg["label"]}, top_level=True, request=request)
     ctx = _context(cfg)
     ctx["options"] = options
     return render(request, "dojo/product_attribute_list.html", ctx)
@@ -93,7 +93,7 @@ def _add(request, kind):
                                  _("%(label)s added successfully.") % {"label": cfg["label"]},
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse(cfg["list_url"]))
-    add_breadcrumb(title=f"Add {cfg['label']}", top_level=False, request=request)
+    add_breadcrumb(title=_("Add %(label)s") % {"label": cfg["label"]}, top_level=False, request=request)
     ctx = _context(cfg)
     ctx["form"] = form
     return render(request, "dojo/product_attribute_add.html", ctx)
@@ -128,7 +128,7 @@ def _edit(request, kind, pk):
                                      "label": cfg["label"], "reason": restricted_delete_reason(err)},
                                  extra_tags="alert-warning")
         return HttpResponseRedirect(reverse(cfg["list_url"]))
-    add_breadcrumb(title=f"Edit {cfg['label']}", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit %(label)s") % {"label": cfg["label"]}, top_level=False, request=request)
     ctx = _context(cfg)
     ctx["form"] = form
     ctx["delete_form"] = delete_form

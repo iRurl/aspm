@@ -7,7 +7,7 @@ from django.contrib.postgres.search import SearchVector
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django_tagulous.models import TagField
 
 from dojo.base_models.base import BaseManager, BaseModel
@@ -40,14 +40,14 @@ class Engagement_Presets(models.Model):
         return self.title
 
 
-ENGAGEMENT_STATUS_CHOICES = (("Not Started", "Not Started"),
-                             ("Blocked", "Blocked"),
-                             ("Cancelled", "Cancelled"),
-                             ("Completed", "Completed"),
-                             ("In Progress", "In Progress"),
-                             ("On Hold", "On Hold"),
-                             ("Scheduled", "Scheduled"),
-                             ("Waiting for Resource", "Waiting for Resource"))
+ENGAGEMENT_STATUS_CHOICES = (("Not Started", _("Not Started")),
+                             ("Blocked", _("Blocked")),
+                             ("Cancelled", _("Cancelled")),
+                             ("Completed", _("Completed")),
+                             ("In Progress", _("In Progress")),
+                             ("On Hold", _("On Hold")),
+                             ("Scheduled", _("Scheduled")),
+                             ("Waiting for Resource", _("Waiting for Resource")))
 
 
 class Engagement(BaseModel):
@@ -86,8 +86,8 @@ class Engagement(BaseModel):
     done_testing = models.BooleanField(default=False, editable=False)
     engagement_type = models.CharField(editable=True, max_length=30, default="Interactive",
                                        null=True,
-                                       choices=(("Interactive", "Interactive"),
-                                                ("CI/CD", "CI/CD")))
+                                       choices=(("Interactive", _("Interactive")),
+                                                ("CI/CD", _("CI/CD"))))
     build_id = models.CharField(editable=True, max_length=150,
                                    null=True, blank=True, help_text=_("Build ID of the product the engagement tested."), verbose_name=_("Build ID"))
     commit_hash = models.CharField(editable=True, max_length=150,

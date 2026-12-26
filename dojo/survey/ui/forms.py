@@ -409,7 +409,7 @@ class AssignUserForm(forms.ModelForm):
             assignee = kwargs.pop("asignees")
         super().__init__(*args, **kwargs)
         if assignee is None:
-            self.fields["assignee"] = forms.ModelChoiceField(queryset=get_authorized_users("view"), empty_label="Not Assigned", required=False)
+            self.fields["assignee"] = forms.ModelChoiceField(queryset=get_authorized_users("view"), empty_label=_("Not Assigned"), required=False)
         else:
             self.fields["assignee"].initial = assignee
 

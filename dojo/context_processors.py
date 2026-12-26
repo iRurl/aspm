@@ -3,6 +3,7 @@ import contextlib
 # import the settings file
 from django.conf import settings
 from django.contrib import messages
+from django.utils.translation import gettext as _
 
 from dojo.announcement.github_star import should_show_github_star_prompt
 from dojo.announcement.os_message import OS_MESSAGE_DISMISSED_KEY, get_os_banner
@@ -79,8 +80,8 @@ def bind_system_settings(request):
             messages.add_message(
                 request,
                 messages.WARNING,
-                f"Warning: Unable to load system settings from database: {error_msg}. "
-                "Default values are being used. Please check your database configuration and run migrations if needed.",
+                _("Warning: Unable to load system settings from database: %(error_msg)s. "
+                  "Default values are being used. Please check your database configuration and run migrations if needed.") % {"error_msg": error_msg},
                 extra_tags="alert-warning",
             )
             # Clear after adding message

@@ -12,7 +12,7 @@
         {% if include_table_of_contents%}
 			<div class="row">
 				<div class="col-lg-12" id="toc">
-					<h3 id="table_of_contents">Table of Contents for {{ product_type.name }}</h3>
+					<h3 id="table_of_contents">{% trans "Table of Contents for" %} {{ product_type.name }}</h3>
 				</div>
 			</div>
 
@@ -23,9 +23,7 @@
                 <div class="col-lg-12">
                     <h3 id="executive">{% trans "Executive Summary" %}</h3>
                     <p>
-                        This report represents a security audit performed by the {{ team_name }} team.
-                        It contains confidential information about the state of your network and applications.
-                        Access to this information by unauthorized personnel may allow them to compromise your network.
+                        {% blocktrans with team=team_name %}This report represents a security audit performed by the {{ team }} team. It contains confidential information about the state of your network and applications. Access to this information by unauthorized personnel may allow them to compromise your network.{% endblocktrans %}
                     </p>
                 </div>
                 <div class="col-lg-12">
@@ -36,22 +34,23 @@
                                 {% for eng in prod.engagement_set.all %}
                                     {% if eng in context.engagements %}
                                         <p>
-                                            {% if eng.name  and eng.name|length > 0 %}
-                                                The {{ eng.name }}
-                                            {% else %}
-                                                An
-                                            {% endif %}
-                                            engagement ran from {{ eng.target_start|date:"SHORT_DATE_FORMAT" }}
                                             {% if eng.target_end %}
-                                                to {{ eng.target_end|date:"SHORT_DATE_FORMAT" }}.
+                                            {% if eng.name and eng.name|length > 0 %}
+                                            {% blocktrans with name=eng.name start=eng.target_start|date:"SHORT_DATE_FORMAT" end=eng.target_end|date:"SHORT_DATE_FORMAT" %}The {{ name }} engagement ran from {{ start }} to {{ end }}.{% endblocktrans %}
                                             {% else %}
-                                                and is ongoing.
+                                            {% blocktrans with start=eng.target_start|date:"SHORT_DATE_FORMAT" end=eng.target_end|date:"SHORT_DATE_FORMAT" %}An engagement ran from {{ start }} to {{ end }}.{% endblocktrans %}
+                                            {% endif %}
+                                            {% else %}
+                                            {% if eng.name and eng.name|length > 0 %}
+                                            {% blocktrans with name=eng.name start=eng.target_start|date:"SHORT_DATE_FORMAT" %}The {{ name }} engagement ran from {{ start }} and is ongoing.{% endblocktrans %}
+                                            {% else %}
+                                            {% blocktrans with start=eng.target_start|date:"SHORT_DATE_FORMAT" %}An engagement ran from {{ start }} and is ongoing.{% endblocktrans %}
+                                            {% endif %}
                                             {% endif %}
                                         </p>
                                         {% if eng.test_set %}
                                             <p>
-                                                The engagement also included the following tests which may be reported
-                                                here:
+                                                {% blocktrans %}The engagement also included the following tests which may be reported here:{% endblocktrans %}
                                             </p>
                                             <ul>
                                                 {% for t in eng.test_set.all %}
@@ -73,13 +72,12 @@
                                     {% endif %}
                                 {% endfor %}
                             {% else %}
-                                <p>No engagements found for {{ prod.name }}</p>
+                                <p>{% blocktrans with prod=prod.name %}No engagements found for {{ prod }}{% endblocktrans %}</p>
                             {% endif %}
                         {% endfor %}
                     {% endif %}
                     <p>
-                        A total of {{ findings|length|apnumber }} finding{{ findings|length|pluralize }} of varying
-                        severity are represented in this report.
+                        {% blocktrans count counter=findings|length with count=findings|length|apnumber %}A total of {{ count }} finding of varying severity are represented in this report.{% plural %}A total of {{ count }} findings of varying severity are represented in this report.{% endblocktrans %}
                     </p>
                 </div>
                 <div class="col-md-6">
@@ -113,7 +111,7 @@
         {% endif %}
         {% if include_disclaimer%}
             <div style="background-color:#DADCE2; border:1px solid #003333; padding:.8em; ">
-                <span style="font-size:16pt;  font-family: 'Cambria','times new roman','garamond',serif; color:#ff0000;">Disclaimer</span><br/>
+                <span style="font-size:16pt;  font-family: 'Cambria','times new roman','garamond',serif; color:#ff0000;">{% trans "Disclaimer" %}</span><br/>
                 <p style="font-size:11pt; line-height:10pt; font-family: 'Cambria','times roman',serif;">{{ disclaimer | bleach_with_a_tags }}</p>
             </div>
 		{% endif %}
@@ -121,7 +119,7 @@
             <div class="col-lg-12">
                 {% for prod in context.products %}
                     {% if prod|product_findings:findings %}
-                        <h3 id="findings">Findings in {{ prod.name}}</h3>
+                        <h3 id="findings">{% trans "Findings in" %} {{ prod.name }}</h3>
                     {% endif %}
                     {% for finding in prod|product_findings:findings %}
                         {% ifchanged finding.severity %}
@@ -131,7 +129,7 @@
                             <div class="panel-heading finding-title">
                                 <div class="clearfix">
                                     <h5>
-                                        Finding {{ finding.id }}: {{ finding.title }}
+                                        {% trans "Finding" %} {{ finding.id }}: {{ finding.title }}
                                         {% if finding.tags %}
                                             <sup>
                                                 {% for tag in finding.tags.all %}
@@ -145,15 +143,15 @@
                             <div class="table-responsive">
                                 <table id="notes" class="table-striped table table-condensed table-hover centered">
                                     <tr>
-                                        <th>Severity</th>
-                                        <th>EPSS Score / Percentile</th>
-                                        <th>Status</th>
+                                        <th>{% trans "Severity" %}</th>
+                                        <th>{% trans "EPSS Score / Percentile" %}</th>
+                                        <th>{% trans "Status" %}</th>
                                         {% if finding.risk_acceptance_set.all %}
-                                            <th>Acceptance</th>
+                                            <th>{% trans "Acceptance" %}</th>
                                         {% endif %}
                                         <th>{% trans "Date discovered" %}</th>
-                                        <th>Age</th>
-                                        <th>Reporter</th>
+                                        <th>{% trans "Age" %}</th>
+                                        <th>{% trans "Reporter" %}</th>
                                         {% if finding.mitigated %}
                                             <th>{% trans "Date Mitigated" %}</th>
                                             <th>{% trans "Mitigated By" %}</th>
@@ -167,9 +165,7 @@
                                             <span class="label severity severity-{{ finding.severity }}">
                                                 {% if finding.severity %}
                                                     {{ finding.severity }}
-                                                {% else %}
-                                                    Unknown
-                                                {% endif %}
+                                                {% else %} {% trans "Unknown" %} {% endif %}
                                             </span>
                                         </td>
                                         <td class="text-end">
@@ -183,12 +179,12 @@
                                                 {% comment %} for some reason the font-awesome icons don't work with the report template{% endcomment %}
                                                 {% for ra in finding.risk_acceptance_set.all|slice:":5" %}
                                                     <a href="{% url 'view_risk_acceptance' finding.test.engagement.id ra.id %}"
-                                                    class="{% if ra.is_expired %}lightgrey{% endif%}">acceptance</a>&nbsp;
+                                                    class="{% if ra.is_expired %}lightgrey{% endif%}">{% trans "acceptance" %}</a>&nbsp;
                                                 {% endfor %}
                                             </td>
                                         {% endif %}
                                         <td>{{ finding.date }}</td>
-                                        <td>{{ finding.age }} days</td>
+                                        <td>{{ finding.age }} {% trans "days" %}</td>
                                         <td>{{ finding.reporter }}</td>
                                         {% if finding.mitigated %}
                                             <td>{{ finding.mitigated }}</td>
@@ -215,28 +211,28 @@
                             <div class="report-field">{{ finding.cvssv3|markdown_render }}</div>
                         {% endif %}
 
-                        <h6>Description</h6>
+                        <h6>{% trans "Description" %}</h6>
                         <div class="report-field">{{ finding.description|markdown_render }}</div>
 
                         {% if finding.mitigation %}
-                            <h6>Mitigation</h6>
+                            <h6>{% trans "Mitigation" %}</h6>
                             <div class="report-field">{{ finding.mitigation|markdown_render }}</div>
                         {% endif %}
 
                         {% if finding.get_report_requests %}
-                            <h5>Sample Request(s): Displaying {{finding.get_report_requests.count}} of {{finding.burprawrequestresponse_set.count}}</h5>
+                            <h5>{% trans "Sample Request(s): Displaying" %} {{ finding.get_report_requests.count }} {% trans "of" %} {{ finding.burprawrequestresponse_set.count }}</h5>
                             {% for req in finding.get_report_requests %}
-                            <h6>Request {{forloop.counter}} </h6>
+                            <h6>{% trans "Request" %} {{ forloop.counter }} </h6>
                             <pre class="raw_request">{{ req.get_request }}</pre>
                                 {% if req.get_response != "" %}
-                                <h6>Response {{forloop.counter}}</h6>
+                                <h6>{% trans "Response" %} {{ forloop.counter }}</h6>
                                 <pre class="raw_request">{{ req.get_response|truncatechars_html:800 }}</pre>
                                 {% endif %}
                             {% endfor %}
                         {% endif %}
 
                         {% if finding.impact %}
-                            <h6>Impact</h6>
+                            <h6>{% trans "Impact" %}</h6>
                             <div class="report-field">{{ finding.impact|markdown_render }}</div>
                         {% endif %}
                         
@@ -251,7 +247,7 @@
                         {% endif %}
 
                         {% if finding.references %}
-                            <h6>References</h6>
+                            <h6>{% trans "References" %}</h6>
                             <div class="report-field">{{ finding.references|markdown_render }}</div>
                         {% endif %} 
                         
@@ -263,16 +259,16 @@
                             {% with notes=finding.notes.all|get_public_notes %}
                                 {% if notes.count > 0 %}
                                     {% with notes_with_type=notes|get_notetype_notes_count %}
-                                        <h6>Notes</h6>
+                                        <h6>{% trans "Notes" %}</h6>
                                         <table id="notes" class="tablesorter-bootstrap table table-condensed table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>User</th>
-                                                    <th>Date</th>
+                                                    <th>{% trans "User" %}</th>
+                                                    <th>{% trans "Date" %}</th>
                                                         {% if notes_with_type > 0 %}
                                                             <th>{% trans "Note Type" %}</th>
                                                         {% endif %}
-                                                    <th>Note</th>
+                                                    <th>{% trans "Note" %}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>

@@ -11,7 +11,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-inbox dd-card-icon" aria-hidden="true"></i>Engagements
+                        <i class="fa-solid fa-inbox dd-card-icon" aria-hidden="true"></i>{% trans "Engagements" %}
                         <div class="dropdown pull-right">
                             <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                         </div>
@@ -38,11 +38,11 @@
                             {% if system_settings.enable_jira %}
                                 <th>JIRA</th>
                             {% endif %}
-                            <th>Status</th>
-                            <th>Period</th>
-                            <th>Lead</th>
-                            <th>Tests</th>
-                            <th>Engagement</th>
+                            <th>{% trans "Status" %}</th>
+                            <th>{% trans "Period" %}</th>
+                            <th>{% trans "Lead" %}</th>
+                            <th>{% trans "Tests" %}</th>
+                            <th>{% trans "Engagement" %}</th>
                         </tr>
                         </thead>
 
@@ -57,12 +57,12 @@
                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuToggle" role="menu">
                                                     <li role="presentation">
                                                         <a class="" href="{% url 'view_engagement' e.id %}" role="menuitem">
-                                                            <i class="fa-solid fa-rectangle-list"></i> View
+                                                            <i class="fa-solid fa-rectangle-list"></i> {% trans "View" %}
                                                     </li>
                                                     {% if e|has_object_permission:"edit" %}
                                                     <li role="presentation">
                                                         <a class="" href="{% url 'edit_engagement' e.id %}" role="menuitem">
-                                                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                                                            <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit" %}
                                                         </a>
                                                     </li>
                                                     <li class="divider" role="separator"></li>
@@ -144,7 +144,7 @@
                                     <td> {{ e.status }} </td>
                                     <td> {{ e.target_start }} - {{ e.target_end }}
                                         {% if e.is_overdue and e.active and e.status != 'Completed' %}
-                                        <sup><div class="tag-label warning-color">{{ e.target_end|overdue }} overdue</div></sup>
+                                        <sup><div class="tag-label warning-color">{{ e.target_end|overdue }} {% trans "overdue" %}</div></sup>
                                         {% endif %}
                                     </td>
                                     <td> {{ e.lead.first_name }} {{ e.lead.last_name }}</td>
@@ -157,7 +157,7 @@
                                     <td>
                                         {% if p|has_object_permission:"add" %}
                                         <a class="btn btn-sm btn-success" href="{% url 'new_eng_for_prod' p.id %}">
-                                                <i class="fa-solid fa-plus"></i> Add
+                                                <i class="fa-solid fa-plus"></i> {% trans "Add" %}
                                         </a>
                                         {% endif %}
                                     </td>
@@ -236,7 +236,7 @@
                     orthogonal: 'export'
                 },
                 filename: fileDated,
-                title: 'Engagements List'
+                title: '{% trans "Engagements List" %}'
             };
 
             // Mapping of table columns to objects for proper cleanup and data formatting
@@ -264,7 +264,7 @@
                         $.extend( true, {}, buttonCommon, {
                             extend: 'excel',
                             autoFilter: true,
-                            sheetName: 'Exported data',
+                            sheetName: '{% trans "Exported data" %}',
                         }),
                         $.extend( true, {}, buttonCommon, {
                             extend: 'csv'

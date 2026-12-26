@@ -5,7 +5,7 @@
     {{ block.super }}
     <h3> {% trans "Add Tests" %}</h3>
 	<p>
-		<a href="https://docs.defectdojo.com/import_data/import_scan_files/os__import_scan_ui/">Documentation</a>
+		<a href="https://docs.defectdojo.com/import_data/import_scan_files/os__import_scan_ui/">{% trans "Documentation" %}</a>
 	</p>
     <form class="" action="" enctype="multipart/form-data" method="post">
 	{% csrf_token %}
@@ -16,7 +16,7 @@
         <hr>
 		<div class="form-group">
 			<label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
-				<i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this product or engagement">
+				<i class="fa-solid fa-circle-question has-popover" data-content="{% trans "JIRA URL connected to this product or engagement" %}">
 				</i>
 			</label>
 			<div class="col-sm-10 form-control-static">
@@ -33,13 +33,12 @@
     {% endif %}
 	<div class="form-group">
 	    <div class="col-sm-offset-2 col-sm-10">
-            <button class="btn btn-primary" type="submit">Import</button>
+            <button class="btn btn-primary" type="submit">{% trans "Import" %}</button>
 	    </div>
 	</div>
     </form>
     <div class="well">
-	<p>Upload your third party tool scan results and all the findings
-	    will be imported automatically.</p>
+	<p>{% blocktrans %}Upload your third party tool scan results and all the findings will be imported automatically.{% endblocktrans %}</p>
 
 	<p>{% trans "DefectDojo accepts:" %}</p>
     <ul>
@@ -50,7 +49,7 @@
 
 	{% if additional_message %}
 	    <p class="text-info">
-		<b>Note:</b> {{ additional_message }}
+		<b>{% trans "Note:" %}</b> {{ additional_message }}
 	    </p>
 	{% endif %}
     </div>

@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django_filters import BooleanFilter, CharFilter, NumberFilter, OrderingFilter
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
@@ -47,18 +48,18 @@ class ApiAssetFilter(DojoFilter):
     user_records = NumberInFilter(field_name="user_records", lookup_expr="in")
     regulations = NumberInFilter(field_name="regulations", lookup_expr="in")
 
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
     tags = CharFieldInFilter(
         field_name="tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
     tags__and = CharFieldFilterANDExpression(
         field_name="tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text="Not Tag name contains", exclude="True")
+        help_text=_("Comma separated list of exact tags to match with an AND expression"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Not Tag name contains"), exclude="True")
     not_tags = CharFieldInFilter(field_name="tags__name", lookup_expr="in",
                                  help_text=labels.ASSET_FILTERS_CSV_TAGS_NOT_HELP, exclude="True")
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
     outside_of_sla = extend_schema_field(OpenApiTypes.NUMBER)(ProductSLAFilter())
 
     # DateRangeFilter

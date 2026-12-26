@@ -19,9 +19,9 @@ def note_type(request):
     name_words = initial_queryset.values_list("name", flat=True)
     ntl = NoteTypesFilter(request.GET, queryset=initial_queryset)
     nts = get_page_items(request, ntl.qs, 25)
-    add_breadcrumb(title="Note Type List", top_level=True, request=request)
+    add_breadcrumb(title=_("Note Type List"), top_level=True, request=request)
     return render(request, "dojo/note_type.html", {
-        "name": "Note Type List",
+        "name": _("Note Type List"),
         "metric": False,
         "user": request.user,
         "nts": nts,
@@ -45,9 +45,9 @@ def edit_note_type(request, ntid):
             )
             return HttpResponseRedirect(reverse("note_type"))
 
-    add_breadcrumb(title="Edit Note Type", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit Note Type"), top_level=False, request=request)
     return render(request, "dojo/edit_note_type.html", {
-        "name": "Edit Note Type",
+        "name": _("Edit Note Type"),
         "metric": False,
         "user": request.user,
         "nt_form": nt_form,
@@ -69,9 +69,9 @@ def disable_note_type(request, ntid):
         )
         return HttpResponseRedirect(reverse("note_type"))
 
-    add_breadcrumb(title="Disable Note Type", top_level=False, request=request)
+    add_breadcrumb(title=_("Disable Note Type"), top_level=False, request=request)
     return render(request, "dojo/disable_note_type.html", {
-        "name": "Disable Note Type",
+        "name": _("Disable Note Type"),
         "metric": False,
         "user": request.user,
         "nt_form": nt_form,
@@ -92,9 +92,9 @@ def enable_note_type(request, ntid):
             extra_tags="alert-success",
         )
         return HttpResponseRedirect(reverse("note_type"))
-    add_breadcrumb(title="Enable Note Type", top_level=False, request=request)
+    add_breadcrumb(title=_("Enable Note Type"), top_level=False, request=request)
     return render(request, "dojo/enable_note_type.html", {
-        "name": "Enable Note Type",
+        "name": _("Enable Note Type"),
         "metric": False,
         "user": request.user,
         "nt_form": nt_form,
@@ -112,9 +112,9 @@ def add_note_type(request):
                                  _("Note Type added successfully."),
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse("note_type"))
-    add_breadcrumb(title="Add Note Type", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Note Type"), top_level=False, request=request)
     return render(request, "dojo/add_note_type.html", {
-        "name": "Add Note Type",
+        "name": _("Add Note Type"),
         "metric": False,
         "user": request.user,
         "form": form,

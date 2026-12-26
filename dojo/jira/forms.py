@@ -75,8 +75,8 @@ class BaseJiraForm(forms.ModelForm):
             logger.debug("valid JIRA config!")
         except Exception as e:
             # form only used by admins, so we can show full error message using str(e) which can help debug any problems
-            message = "Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. " + str(
-                e)
+            message = _("Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. %(error)s") % {"error": str(
+                e)}
             self.add_error("username", message)
             self.add_error("password", message)
 
@@ -88,7 +88,7 @@ class BaseJiraForm(forms.ModelForm):
 class AdvancedJIRAForm(BaseJiraForm):
     issue_template_dir = forms.ChoiceField(required=False,
                                        choices=JIRA_TEMPLATE_CHOICES,
-                                       help_text="Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")
+                                       help_text=_("Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates."))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -99,7 +99,7 @@ class AdvancedJIRAForm(BaseJiraForm):
         if self.instance and not self.cleaned_data["password"]:
             # A blank password on edit keeps the stored one, but only for the same URL.
             if self.instance.pk and not jira_services.url_unchanged(self.instance, self.cleaned_data.get("url")):
-                self.add_error("password", "Enter the password again when changing the URL.")
+                self.add_error("password", _("Enter the password again when changing the URL."))
                 return self.cleaned_data
             self.cleaned_data["password"] = self.instance.password
         return super().clean()
@@ -110,10 +110,10 @@ class AdvancedJIRAForm(BaseJiraForm):
 
 
 class JIRAForm(BaseJiraForm):
-    issue_key = forms.CharField(required=True, help_text="A valid issue ID is required to gather the necessary information.")
+    issue_key = forms.CharField(required=True, help_text=_("A valid issue ID is required to gather the necessary information."))
     issue_template_dir = forms.ChoiceField(required=False,
                                        choices=JIRA_TEMPLATE_CHOICES,
-                                       help_text="Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")
+                                       help_text=_("Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates."))
 
     class Meta:
         model = JIRA_Instance
@@ -159,7 +159,7 @@ class SlaNotificationCommentsField(forms.ChoiceField):
 
 
 class JIRAProjectForm(forms.ModelForm):
-    inherit_from_product = forms.BooleanField(label="inherit JIRA settings from product", required=False)
+    inherit_from_product = forms.BooleanField(label=_("inherit JIRA settings from product"), required=False)
     sla_notification_comments = SlaNotificationCommentsField(
         required=False,
         initial="inherit",
@@ -174,7 +174,7 @@ class JIRAProjectForm(forms.ModelForm):
     jira_instance = forms.ModelChoiceField(queryset=JIRA_Instance.objects.all(), label=_("JIRA Instance"), required=False)
     issue_template_dir = forms.ChoiceField(required=False,
                                        choices=JIRA_TEMPLATE_CHOICES,
-                                       help_text="Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")
+                                       help_text=_("Choose the folder containing the Django templates used to render the JIRA issue description. These are stored in dojo/templates/issue-trackers. Leave empty to use the default jira_full templates."))
 
     prefix = "jira-project-form"
 
@@ -193,7 +193,7 @@ class JIRAProjectForm(forms.ModelForm):
         if self.instance.pk:
             self.initial.setdefault("sla_notification_comments", sla_notification_comment_choice(self.instance))
 
-        self.fields["component"].help_text = (
+        self.fields["component"].help_text = _(
             "Comma-separate multiple components to assign more than one to the JIRA issue, "
             "e.g. 'Security, DevSecOps'."
         )
@@ -203,9 +203,9 @@ class JIRAProjectForm(forms.ModelForm):
         if self.target == "engagement":
             product_name = self.product.name if self.product else self.engagement.product.name if self.engagement.product else ""
 
-            self.fields["project_key"].widget = forms.TextInput(attrs={"placeholder": f"JIRA settings inherited from product '{product_name}'"})
-            self.fields["project_key"].help_text = f"JIRA settings are inherited from product '{product_name}', unless configured differently here."
-            self.fields["jira_instance"].help_text = f"JIRA settings are inherited from product '{product_name}' , unless configured differently here."
+            self.fields["project_key"].widget = forms.TextInput(attrs={"placeholder": _("JIRA settings inherited from product '%(product)s'") % {"product": product_name}})
+            self.fields["project_key"].help_text = _("JIRA settings are inherited from product '%(product)s', unless configured differently here.") % {"product": product_name}
+            self.fields["jira_instance"].help_text = _("JIRA settings are inherited from product '%(product)s' , unless configured differently here.") % {"product": product_name}
 
             # if we don't have an instance, django will insert a blank empty one :-(
             # so we have to check for id to make sure we only trigger this when there is a real instance from db
@@ -217,7 +217,7 @@ class JIRAProjectForm(forms.ModelForm):
                 # once a jira project config is attached to an engagement, we can't go back to inheriting
                 # because the config needs to remain in place for the existing jira issues
                 self.fields["inherit_from_product"].disabled = True
-                self.fields["inherit_from_product"].help_text = "Once an engagement has a JIRA Project stored, you cannot switch back to inheritance to avoid breaking existing JIRA issues"
+                self.fields["inherit_from_product"].help_text = _("Once an engagement has a JIRA Project stored, you cannot switch back to inheritance to avoid breaking existing JIRA issues")
                 self.fields["jira_instance"].disabled = False
                 self.fields["project_key"].disabled = False
                 self.fields["issue_template_dir"].disabled = False
@@ -327,9 +327,9 @@ class JIRAProjectForm(forms.ModelForm):
                 return cleaned_data
 
             if self.target == "engagement":
-                msg = "JIRA Project needs a JIRA Instance, JIRA Project Key, and Epic issue type name, or choose to inherit settings from product"
+                msg = _("JIRA Project needs a JIRA Instance, JIRA Project Key, and Epic issue type name, or choose to inherit settings from product")
                 raise ValidationError(msg)
-            msg = "JIRA Project needs a JIRA Instance, JIRA Project Key, and Epic issue type name, leave empty to have no JIRA integration setup"
+            msg = _("JIRA Project needs a JIRA Instance, JIRA Project Key, and Epic issue type name, leave empty to have no JIRA integration setup")
             raise ValidationError(msg)
         return None
 
@@ -344,22 +344,22 @@ class JIRAFindingForm(forms.Form):
         self.finding_form = kwargs.pop("finding_form", None)
 
         if self.instance is None and self.jira_project is None:
-            msg = "either and finding instance or jira_project is needed"
+            msg = _("either and finding instance or jira_project is needed")
             raise ValueError(msg)
 
         super().__init__(*args, **kwargs)
         self.fields["push_to_jira"] = forms.BooleanField()
         self.fields["push_to_jira"].required = False
         if is_finding_groups_enabled():
-            self.fields["push_to_jira"].help_text = "Checking this will overwrite content of your JIRA issue, or create one. If this finding is part of a Finding Group, the group will pushed instead of the finding."
+            self.fields["push_to_jira"].help_text = _("Checking this will overwrite content of your JIRA issue, or create one. If this finding is part of a Finding Group, the group will pushed instead of the finding.")
         else:
-            self.fields["push_to_jira"].help_text = "Checking this will overwrite content of your JIRA issue, or create one."
+            self.fields["push_to_jira"].help_text = _("Checking this will overwrite content of your JIRA issue, or create one.")
 
         self.fields["push_to_jira"].label = _("Push to JIRA")
         if self.push_all:
             # This will show the checkbox as checked and greyed out, this way the user is aware
             # that issues will be pushed to JIRA, given their product-level settings.
-            self.fields["push_to_jira"].help_text = (
+            self.fields["push_to_jira"].help_text = _(
                 "Push all issues is enabled on this product. If you do not wish to push all issues"
                 " to JIRA, please disable Push all issues on this product."
             )
@@ -371,13 +371,13 @@ class JIRAFindingForm(forms.Form):
                 self.initial["jira_issue"] = self.instance.jira_issue.jira_key
                 self.fields["push_to_jira"].widget.attrs["checked"] = "checked"
         if is_finding_groups_enabled():
-            self.fields["jira_issue"].widget = forms.TextInput(attrs={"placeholder": "Leave empty and check push to jira to create a new JIRA issue for this finding, or the group this finding is in."})
+            self.fields["jira_issue"].widget = forms.TextInput(attrs={"placeholder": _("Leave empty and check push to jira to create a new JIRA issue for this finding, or the group this finding is in.")})
         else:
-            self.fields["jira_issue"].widget = forms.TextInput(attrs={"placeholder": "Leave empty and check push to jira to create a new JIRA issue for this finding."})
+            self.fields["jira_issue"].widget = forms.TextInput(attrs={"placeholder": _("Leave empty and check push to jira to create a new JIRA issue for this finding.")})
 
         if self.instance and hasattr(self.instance, "has_jira_group_issue") and self.instance.has_jira_group_issue:
             self.fields["push_to_jira"].widget.attrs["checked"] = "checked"
-            self.fields["jira_issue"].help_text = "Changing the linked JIRA issue for finding groups is not (yet) supported."
+            self.fields["jira_issue"].help_text = _("Changing the linked JIRA issue for finding groups is not (yet) supported.")
             self.initial["jira_issue"] = self.instance.finding_group.jira_issue.jira_key
             self.fields["jira_issue"].disabled = True
 
@@ -408,7 +408,7 @@ class JIRAFindingForm(forms.Form):
             verified = self.finding_form["verified"].value()
             if not active or (not verified and (get_system_setting("enforce_verified_status", True) or get_system_setting("enforce_verified_status_jira", True))):
                 logger.debug("Findings must be active and verified to be pushed to JIRA")
-                error_message = "Findings must be active and verified to be pushed to JIRA"
+                error_message = _("Findings must be active and verified to be pushed to JIRA")
                 self.add_error("push_to_jira", ValidationError(error_message, code="not_active_or_verified"))
 
         if jira_issue_key_new and (not finding or not finding.has_jira_group_issue):
@@ -436,7 +436,7 @@ class JIRAFindingForm(forms.Form):
             if jira_issue_need_to_exist:
                 jira_issue_new = jira_services.jira_get_issue(jira_project, jira_issue_key_new)
                 if not jira_issue_new:
-                    raise ValidationError("JIRA issue " + jira_issue_key_new + " does not exist or cannot be retrieved")
+                    raise ValidationError(_("JIRA issue %(issue)s does not exist or cannot be retrieved") % {"issue": jira_issue_key_new})
 
                 logger.debug("checking if provided jira issue id already is linked to another finding")
                 jira_issues = JIRA_Issue.objects.filter(jira_id=jira_issue_new.id, jira_key=jira_issue_key_new).exclude(engagement__isnull=False)
@@ -446,12 +446,12 @@ class JIRAFindingForm(forms.Form):
                     jira_issues = jira_issues.exclude(finding=finding)
 
                 if len(jira_issues) > 0:
-                    raise ValidationError("JIRA issue " + jira_issue_key_new + " already linked to " + reverse("view_finding", args=(jira_issues[0].finding_id,)))
+                    raise ValidationError(_("JIRA issue %(issue)s already linked to %(url)s") % {"issue": jira_issue_key_new, "url": reverse("view_finding", args=(jira_issues[0].finding_id,))})
 
     jira_issue = forms.CharField(required=False, label=_("Linked JIRA Issue"),
                 validators=[validators.RegexValidator(
                     regex=r"^[A-Z][A-Z_0-9]+-\d+$",
-                    message="JIRA issue key must be in XXXX-nnnn format ([A-Z][A-Z_0-9]+-\\d+)")])
+                    message=_("JIRA issue key must be in XXXX-nnnn format ([A-Z][A-Z_0-9]+-\\d+)"))])
     push_to_jira = forms.BooleanField(required=False, label=_("Push to JIRA"))
 
 
@@ -463,14 +463,14 @@ class JIRAImportScanForm(forms.Form):
         if self.push_all:
             # This will show the checkbox as checked and greyed out, this way the user is aware
             # that issues will be pushed to JIRA, given their product-level settings.
-            self.fields["push_to_jira"].help_text = (
+            self.fields["push_to_jira"].help_text = _(
                 "Push all issues is enabled on this product. If you do not wish to push all issues"
                 " to JIRA, please disable Push all issues on this product."
             )
             self.fields["push_to_jira"].widget.attrs["checked"] = "checked"
             self.fields["push_to_jira"].disabled = True
 
-    push_to_jira = forms.BooleanField(required=False, label=_("Push to JIRA"), help_text="Checking this will create a new jira issue for each new finding.")
+    push_to_jira = forms.BooleanField(required=False, label=_("Push to JIRA"), help_text=_("Checking this will create a new jira issue for each new finding."))
 
 
 class JIRAEngagementForm(forms.Form):
@@ -484,9 +484,9 @@ class JIRAEngagementForm(forms.Form):
         if self.instance:
             if self.instance.has_jira_issue:
                 self.fields["push_to_jira"].widget.attrs["checked"] = "checked"
-                self.fields["push_to_jira"].label = "Update JIRA Epic"
-                self.fields["push_to_jira"].help_text = "Checking this will update the existing EPIC in JIRA."
+                self.fields["push_to_jira"].label = _("Update JIRA Epic")
+                self.fields["push_to_jira"].help_text = _("Checking this will update the existing EPIC in JIRA.")
 
-    push_to_jira = forms.BooleanField(required=False, label="Create EPIC", help_text="Checking this will create an EPIC in JIRA for this engagement.")
-    epic_name = forms.CharField(max_length=200, required=False, help_text="EPIC name in JIRA. If not specified, it defaults to the engagement name")
-    epic_priority = forms.CharField(max_length=200, required=False, help_text="EPIC priority. If not specified, the JIRA default priority will be used")
+    push_to_jira = forms.BooleanField(required=False, label=_("Create EPIC"), help_text=_("Checking this will create an EPIC in JIRA for this engagement."))
+    epic_name = forms.CharField(max_length=200, required=False, help_text=_("EPIC name in JIRA. If not specified, it defaults to the engagement name"))
+    epic_priority = forms.CharField(max_length=200, required=False, help_text=_("EPIC priority. If not specified, the JIRA default priority will be used"))

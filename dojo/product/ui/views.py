@@ -1285,8 +1285,8 @@ def manage_meta_data(request, pid):
             )
             return HttpResponseRedirect(reverse("view_product", args=(pid,)))
 
-    add_breadcrumb(parent=product, title="Manage Metadata", top_level=False, request=request)
-    product_tab = Product_Tab(product, "Edit Metadata", tab="products")
+    add_breadcrumb(parent=product, title=_("Manage Metadata"), top_level=False, request=request)
+    product_tab = Product_Tab(product, _("Edit Metadata"), tab="products")
     return render(
         request,
         "dojo/edit_metadata.html",
@@ -1433,7 +1433,7 @@ class AdHocFindingView(View):
             finding.save()
 
             return finding, request, True
-        add_error_message_to_response("The form has errors, please correct them below.")
+        add_error_message_to_response(_("The form has errors, please correct them below."))
         add_field_errors_to_response(context["form"])
 
         return finding, request, False

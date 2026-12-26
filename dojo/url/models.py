@@ -1,4 +1,5 @@
 from __future__ import annotations
+from django.utils.translation import gettext_lazy as _
 
 import ipaddress
 from contextlib import suppress
@@ -168,14 +169,14 @@ class URL(AbstractLocation):
         blank=True,
         default="",
         validators=[validate_protocol],
-        help_text="The protocol of the URL (e.g., http, https, ftp, etc.)",
+        help_text=_("The protocol of the URL (e.g., http, https, ftp, etc.)"),
     )
     user_info = CharField(
         max_length=512,
         blank=True,
         default="",
         validators=[validate_user_info],
-        help_text="Connection details for a given user",
+        help_text=_("Connection details for a given user"),
     )
     host = CharField(
         max_length=256,
@@ -188,7 +189,7 @@ class URL(AbstractLocation):
             # validate_host_or_ip,
             validate_not_empty,
         ],
-        help_text="The host of the URL, which can be a domain name or an IP address",
+        help_text=_("The host of the URL, which can be a domain name or an IP address"),
     )
     port = PositiveIntegerField(
         validators=[
@@ -197,32 +198,32 @@ class URL(AbstractLocation):
         ],
         blank=True,
         null=True,
-        help_text="The port number of the URL (optional)",
+        help_text=_("The port number of the URL (optional)"),
     )
     path = CharField(
         max_length=2048,
         blank=True,
         default="",
-        help_text="The path of the URL (optional),",
+        help_text=_("The path of the URL (optional),"),
     )
     query = CharField(
         max_length=2048,
         blank=True,
         default="",
         validators=[validate_query],
-        help_text="The query string of the URL (optional)",
+        help_text=_("The query string of the URL (optional)"),
     )
     fragment = CharField(
         max_length=2048,
         blank=True,
         default="",
         validators=[validate_fragment],
-        help_text="The fragment identifier of the URL (optional)",
+        help_text=_("The fragment identifier of the URL (optional)"),
     )
     host_validation_failure = BooleanField(
         default=False,
         blank=False,
-        help_text="Dictates whether the endpoint was found to have host validation issues during creation",
+        help_text=_("Dictates whether the endpoint was found to have host validation issues during creation"),
     )
 
     objects = URLManager().from_queryset(URLQueryset)()
@@ -231,7 +232,7 @@ class URL(AbstractLocation):
 
         """Metaclass for the URL model."""
 
-        verbose_name = "Locations - URL"
+        verbose_name = _("Locations - URL")
         verbose_name_plural = "Locations - URLs"
         indexes = (Index(fields=["host", "identity_hash"]),)
 

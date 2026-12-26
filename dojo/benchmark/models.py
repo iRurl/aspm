@@ -1,5 +1,5 @@
 from django.db import models
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 
 class Benchmark_Type(models.Model):
@@ -74,9 +74,9 @@ class Benchmark_Product(models.Model):
 class Benchmark_Product_Summary(models.Model):
     product = models.ForeignKey("dojo.Product", on_delete=models.CASCADE)
     benchmark_type = models.ForeignKey("dojo.Benchmark_Type", on_delete=models.CASCADE)
-    asvs_level = (("Level 1", "Level 1"),
-                    ("Level 2", "Level 2"),
-                    ("Level 3", "Level 3"))
+    asvs_level = (("Level 1", _("Level 1")),
+                    ("Level 2", _("Level 2")),
+                    ("Level 3", _("Level 3")))
     desired_level = models.CharField(max_length=15,
                                      null=False, choices=asvs_level,
                                      default="Level 1")

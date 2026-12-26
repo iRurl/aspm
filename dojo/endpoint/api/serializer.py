@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 import logging
 
 from django.core.exceptions import ValidationError
@@ -189,7 +190,7 @@ class EndpointMetaImporterSerializer(serializers.Serializer):
     product_name = serializers.CharField(required=False)
     # Alias, translated to product_name before the permission classes run (dojo.importers.name_aliases)
     asset_name = serializers.CharField(
-        required=False, write_only=True, help_text="Same as product_name. Send one or the other, or both with the same value.",
+        required=False, write_only=True, help_text=_("Same as product_name. Send one or the other, or both with the same value."),
     )
     product = serializers.PrimaryKeyRelatedField(
         queryset=Product.objects.all(), required=False,

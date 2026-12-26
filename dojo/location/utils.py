@@ -8,6 +8,7 @@ from dojo.location.status import rollup_finding_location_status
 from dojo.models import Finding
 from dojo.url.models import URL
 from dojo.url.validators import DEFAULT_PORTS
+from django.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -64,7 +65,7 @@ def validate_locations_to_add(locations_to_add: str) -> tuple[list[AbstractLocat
         try:
             locations.append(URL.from_value(location_string))
         except ValidationError as ves:
-            errors.extend(ValidationError(f"Invalid location {location_string}: {ve}") for ve in ves)
+            errors.extend(ValidationError(_("Invalid location %(location)s: %(error)s") % {"location": location_string, "error": ve}) for ve in ves)
 
     return locations, errors
 

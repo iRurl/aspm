@@ -94,7 +94,7 @@
             {% endif %}
             {% if generic %}
                 <li role="presentation" :class="activeTab === 'tabs-11' && 'active'">
-                    <a href="#tabs-11" role="tab" @click.prevent="activeTab = 'tabs-11'">Experimental ({{ generic|length }})</a>
+                    <a href="#tabs-11" role="tab" @click.prevent="activeTab = 'tabs-11'">{% trans "Experimental" %} ({{ generic|length }})</a>
                 </li>
             {% endif %}
         </ul>

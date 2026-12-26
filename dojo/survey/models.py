@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from django.db import models
 from django.utils import timezone
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
 from polymorphic.base import ManagerInheritanceWarning
 from polymorphic.managers import PolymorphicManager

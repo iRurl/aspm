@@ -10,7 +10,7 @@
                     <div class="panel-heading tight">
                         <h4>
                             <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>{% trans "PostgreSQL History (pghistory)" %}<div class="dropdown pull-right">
-                                <button id="show-pghistory-filters" data-toggle="collapse" data-target="#pghistory-filters" class="btn btn-primary toggle-filters" aria-label="Filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
+                                <button id="show-pghistory-filters" data-toggle="collapse" data-target="#pghistory-filters" class="btn btn-primary toggle-filters" aria-label="{% trans "Filters" %}"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             </div>
                         </h4>
                     </div>
@@ -23,16 +23,16 @@
                     <div class="table-responsive">
                         <table class="tablesorter-bootstrap table table-bordered table-condensed table-striped table-hover">
                             <tr>
-                                <th>Timestamp</th>
-                                <th>Label</th>
-                                <th>Object</th>
-                                <th>User</th>
+                                <th>{% trans "Timestamp" %}</th>
+                                <th>{% trans "Label" %}</th>
+                                <th>{% trans "Object" %}</th>
+                                <th>{% trans "User" %}</th>
                                 <th>URL</th>
                                 <th>{% trans "IP Address" %}</th>
-                                <th>Data</th>
-                                <th>Context</th>
+                                <th>{% trans "Data" %}</th>
+                                <th>{% trans "Context" %}</th>
                                 <th>{% trans "Object ID" %}</th>
-                                <th>Changes</th>
+                                <th>{% trans "Changes" %}</th>
                             </tr>
                             {% for h in pghistory_history %}
                                 <tr>
@@ -57,7 +57,7 @@
                                     <td>
                                         <details>
                                             <summary style="cursor: pointer; color: #007bff; text-decoration: underline; font-weight: 500;">
-                                                <i class="fa fa-plus-circle" style="margin-right: 5px;"></i>View
+                                                <i class="fa fa-plus-circle" style="margin-right: 5px;"></i>{% trans "View" %}
                                             </summary>
                                             <pre>{{ h.pgh_data|pprint|default:"N/A" }}</pre>
                                         </details>
@@ -66,12 +66,12 @@
                                         {% if h.pgh_context %}
                                             <details>
                                                 <summary style="cursor: pointer; color: #007bff; text-decoration: underline; font-weight: 500;">
-                                                    <i class="fa fa-plus-circle" style="margin-right: 5px;"></i>View
+                                                    <i class="fa fa-plus-circle" style="margin-right: 5px;"></i>{% trans "View" %}
                                                 </summary>
                                                 <pre>{{ h.pgh_context|pprint|default:"N/A" }}</pre>
                                             </details>
                                         {% else %}
-                                            <span class="text-muted">None</span>
+                                            <span class="text-muted">{% trans "None" %}</span>
                                         {% endif %}
                                     </td>
                                     <td>
@@ -91,7 +91,7 @@
                                                         <strong>{{ field }}:</strong>
                                                         <span class="text-danger">
                                                             {% if values.0 is None %}
-                                                                <em>None</em>
+                                                                <em>{% trans "None" %}</em>
                                                             {% elif values.0 == "" %}
                                                                 <em>''</em>
                                                             {% else %}
@@ -101,7 +101,7 @@
                                                         to
                                                         <span class="text-success">
                                                             {% if values.1 is None %}
-                                                                <em>None</em>
+                                                                <em>{% trans "None" %}</em>
                                                             {% elif values.1 == "" %}
                                                                 <em>''</em>
                                                             {% else %}
@@ -130,7 +130,7 @@
                     <div class="panel-heading tight">
                         <h4>
                             <i class="fa-solid fa-clock-rotate-left dd-card-icon" aria-hidden="true"></i>{% trans "Audit Log History (django-auditlog)" %}<div class="dropdown pull-right">
-                                <button id="show-filters" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters" aria-label="Filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
+                                <button id="show-filters" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters" aria-label="{% trans "Filters" %}"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             </div>
                         </h4>
                     </div>
@@ -143,10 +143,10 @@
                     <div class="table-responsive">
                         <table class="tablesorter-bootstrap table table-bordered table-condensed table-striped table-hover">
                             <tr>
-                                <th>Action</th>
-                                <th>Actor</th>
-                                <th>Date/Time</th>
-                                <th>Changes</th>
+                                <th>{% trans "Action" %}</th>
+                                <th>{% trans "Actor" %}</th>
+                                <th>{% trans "Date/Time" %}</th>
+                                <th>{% trans "Changes" %}</th>
                             </tr>
                             {% for h in auditlog_history %}
                                 <tr>

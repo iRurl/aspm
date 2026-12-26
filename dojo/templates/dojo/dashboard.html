@@ -102,9 +102,7 @@
                         <!-- /.panel-heading -->
                         <div class="panel-body">
                             <p id="chart-description" class="sr-only">
-                                This pie chart represents findings categorized by severity: 
-                                critical ({{critical}}), high ({{high}}), medium ({{medium}}), 
-                                low ({{low}}), and informational ({{info}}).
+                                {% blocktrans %}This pie chart represents findings categorized by severity: critical ({{critical}}), high ({{high}}), medium ({{medium}}), low ({{low}}), and informational ({{info}}).{% endblocktrans %}
                             </p>
                             <div 
                                 aria-describedby="chart-description"
@@ -127,8 +125,7 @@
                             <i class="fa-solid fa-chart-line dd-card-icon" aria-hidden="true"></i>{% trans "Reported Finding Severity by Month" %}
                         </div>
                         <p id="severity-chart-description" class="sr-only">
-                            This severity trend chart shows monthly data for findings categorized by severity:
-                            critical, high, medium, and low. The table below the chart provides the data in text format.
+                            {% trans "This severity trend chart shows monthly data for findings categorized by severity: critical, high, medium, and low. The table below the chart provides the data in text format." %}
                         </p>
                         <!-- /.panel-heading -->
                         <div class="panel-body">
@@ -188,7 +185,7 @@
                                             <th>{% trans "Engagement" %}</th>
                                             <th>{% trans "Responder" %}</th>
                                             <th>{% trans "Status" %}</th>
-                                            <th>{% trans "Completion" %} Date</th>
+                                            <th>{% trans "Completion" %} {% trans "Date" %}</th>
                                             <th>{% trans "Actions" %}</th>
                                         </tr>
                                     </thead>
@@ -261,8 +258,7 @@
                         </div>
                         <div class="panel-body">
                             <p id="punchcard-description" class="sr-only">
-                                This punchcard chart represents findings distribution over time by week.
-                                The table below the chart provides the data in text format.
+                                {% blocktrans %}This punchcard chart represents findings distribution over time by week. The table below the chart provides the data in text format.{% endblocktrans %}
                             </p>
                             <div class="chart" id="punchcard" role="img" aria-labelledby="punchcard-heading"
                                 aria-describedby="punchcard-description">
@@ -271,14 +267,14 @@
                                 <caption id="punchcard-table-caption">{% trans "Weekly findings activity breakdown" %}</caption>
                                 <thead>
                                     <tr>
-                                        <th scope="col">Week</th>
-                                        <th scope="col">Monday</th>
-                                        <th scope="col">Tuesday</th>
-                                        <th scope="col">Wednesday</th>
-                                        <th scope="col">Thursday</th>
-                                        <th scope="col">Friday</th>
-                                        <th scope="col">Saturday</th>
-                                        <th scope="col">Sunday</th>
+                                        <th scope="col">{% trans "Week" %}</th>
+                                        <th scope="col">{% trans "Monday" %}</th>
+                                        <th scope="col">{% trans "Tuesday" %}</th>
+                                        <th scope="col">{% trans "Wednesday" %}</th>
+                                        <th scope="col">{% trans "Thursday" %}</th>
+                                        <th scope="col">{% trans "Friday" %}</th>
+                                        <th scope="col">{% trans "Saturday" %}</th>
+                                        <th scope="col">{% trans "Sunday" %}</th>
                                     </tr>
                                 </thead>
                                 <tbody>

@@ -6,13 +6,13 @@
     {{ block.super }}
     <h3> {% trans "Clear Finding Review" %}</h3>
     <h4>{{ finding.title }}</h4>
-    <p>Set the appropriate status for this finding.  Please add notes to help document.</p>
+    <p>{% trans "Set the appropriate status for this finding.  Please add notes to help document." %}</p>
     <form class="" action="{% url 'clear_finding_review' finding.id %}" method="post">
         {% csrf_token %}
         {% include "dojo/form_fields.html" with form=form %}
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
-                <input class="btn btn-primary" name="submit" type="submit" value="Clear Review"/>
+                <input class="btn btn-primary" name="submit" type="submit" value="{% trans "Clear Review" %}"/>
             </div>
         </div>
     </form>

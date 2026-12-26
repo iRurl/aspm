@@ -6,7 +6,7 @@
 {% if finding|has_object_permission:"edit" %}
     {% comment %} {{ similar_finding.related_actions }} {% endcomment %}
     {% if similar_finding.related_actions.0.action == 'None'%}
-        <span title="{{similar_finding.related_actions.0.reason}}">None</span>
+        <span title="{{similar_finding.related_actions.0.reason}}">{% trans "None" %}</span>
     {% else %}
     <div class="dropdown">
         {{ intro }}
@@ -32,7 +32,7 @@
     </div>
     {% endif %}
 {% else %}
-    <span title="You're not authorized to edit this finding">None</span>
+    <span title="{% trans "You're not authorized to edit this finding" %}">{% trans "None" %}</span>
 {% endif %}
 
 

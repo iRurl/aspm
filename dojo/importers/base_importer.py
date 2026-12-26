@@ -27,6 +27,7 @@ from django.db.models.signals import m2m_changed, post_save, pre_save
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.timezone import make_aware
+from django.utils.translation import gettext as _
 
 import dojo.finding.helper as finding_helper
 import dojo.risk_acceptance.helper as ra_helper
@@ -408,7 +409,7 @@ class BaseImporter(ImporterOptions):
         # Ensure that a test is present when calling this method as there are cases where
         # the test will be created by this function in a child class
         if self.test is None or not isinstance(self.test, Test):
-            msg = "A test must be supplied to parse the file"
+            msg = _("A test must be supplied to parse the file")
             raise ValidationError(msg)
         try:
             findings = parser.get_findings(scan, self.test)
@@ -495,9 +496,8 @@ class BaseImporter(ImporterOptions):
             expected_test_type_name = self.resolve_dynamic_test_type_name(test_raw.type)
             if self.test.test_type.name not in accepted_test_type_names(test_raw.type, self.scan_type):
                 msg = (
-                    f"Test type mismatch: Test {self.test.id} has test_type '{self.test.test_type.name}', "
-                    f"but the report contains test_type '{expected_test_type_name}'. "
-                    f"Reimport with matching test_type or create a new test."
+                    _("Test type mismatch: Test %(test_id)s has test_type '%(actual)s', but the report contains test_type '%(expected)s'. Reimport with matching test_type or create a new test.") % {
+                        "test_id": self.test.id, "actual": self.test.test_type.name, "expected": expected_test_type_name}
                 )
                 raise ValidationError(msg)
         # This part change the name of the Test
@@ -897,26 +897,26 @@ class BaseImporter(ImporterOptions):
         # Only construct this message if there is any change in finding status
         if finding_count > 0:
             # Set the base message to indicate how many findings were parsed from the report
-            message = f"{self.scan_type} processed a total of {finding_count} findings"
+            message = _("%(scan_type)s processed a total of %(count)s findings") % {"scan_type": self.scan_type, "count": finding_count}
             if self.import_type == Test_Import.IMPORT_TYPE:
                 # Check for close old findings context to determine if more detail should be added
                 if self.close_old_findings_toggle:
-                    message += f" and closed {closed_finding_count} findings"
+                    message += _(" and closed %(count)s findings") % {"count": closed_finding_count}
             if self.import_type == Test_Import.REIMPORT_TYPE:
                 # Add more details for any status changes recorded
                 if new_finding_count:
-                    message += f" created {new_finding_count} findings"
+                    message += _(" created %(count)s findings") % {"count": new_finding_count}
                 if closed_finding_count:
-                    message += f" closed {closed_finding_count} findings"
+                    message += _(" closed %(count)s findings") % {"count": closed_finding_count}
                 if reactivated_finding_count:
-                    message += f" reactivated {reactivated_finding_count} findings"
+                    message += _(" reactivated %(count)s findings") % {"count": reactivated_finding_count}
                 if untouched_finding_count:
-                    message += f" did not touch {untouched_finding_count} findings"
+                    message += _(" did not touch %(count)s findings") % {"count": untouched_finding_count}
             # Drop a period at the end
-            message += "."
+            message += _(".")
         else:
             # Set the message to convey that all findings processed are identical to the last time an import/reimport occurred
-            message = "No findings were added/updated/closed/reactivated as the report is empty or the findings in Defect Dojo are identical to those in the uploaded report."
+            message = _("No findings were added/updated/closed/reactivated as the report is empty or the findings in Defect Dojo are identical to those in the uploaded report.")
 
         return message
 
@@ -1149,8 +1149,8 @@ class BaseImporter(ImporterOptions):
         # Ensure the final severity is one of the supported options
         if finding.severity not in SEVERITIES:
             msg = (
-                f'Finding severity "{finding.severity}" is not supported. '
-                f"Any of the following are supported: {SEVERITIES}."
+                _('Finding severity "%(severity)s" is not supported. Any of the following are supported: %(severities)s.') % {
+                    "severity": finding.severity, "severities": SEVERITIES}
             )
             raise ValidationError(msg)
         # Set the numerical severity on the finding based on the cleaned severity

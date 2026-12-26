@@ -951,7 +951,7 @@
                     {% trans "Your session is about to expire due to inactivity." %}
                 </div>
                 <div class="modal-footer">
-                    <button onclick="this.closest('dialog').close()" class="btn btn-primary">Close</button>
+                    <button onclick="this.closest('dialog').close()" class="btn btn-primary">{% trans "Close" %}</button>
                 </div>
             </dialog>
 
@@ -973,7 +973,7 @@
                             {% trans "DefectDojo is licensed under the" %} <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/LICENSE.md" class="text-dd-interactive-700 hover:underline">{% trans "3-Clause BSD License" %}</a>.
                             | <a href="https://github.com/DefectDojo/django-DefectDojo/blob/master/NOTICE" class="text-dd-interactive-700 hover:underline">{% trans "Dependencies Notice." %}</a>
                         </p>
-                        <p>&copy; 2015-{% now "Y" %} DefectDojo, Inc. All rights reserved. DefectDojo is trademark of DefectDojo, Inc.</p>
+                        <p>&copy; 2015-{% now "Y" %} {% trans "DefectDojo, Inc. All rights reserved." %} {% trans "DefectDojo is trademark of DefectDojo, Inc." %}</p>
                     </div>
                 </footer>
             {% endblock %}
@@ -982,6 +982,84 @@
         <!-- end #wrapper -->
 
         <!-- our JS -->
+{% trans "Back to Top" as t_back_to_top %}
+        {% trans "Critical" as t_critical %}
+        {% trans "High" as t_high %}
+        {% trans "Medium" as t_medium %}
+        {% trans "Low" as t_low %}
+        {% trans "Info" as t_info %}
+        {% trans "Informational" as t_informational %}
+        {% trans "Findings" as t_findings %}
+        {% trans "Days Open" as t_days_open %}
+        {% trans "Number of Findings" as t_number_of_findings %}
+        {% trans "Unknown Date" as t_unknown_date %}
+        {% trans "Opened" as t_opened %}
+        {% trans "Closed" as t_closed %}
+        {% trans "Accepted" as t_accepted %}
+        {% trans "Monday" as t_monday %}
+        {% trans "Tuesday" as t_tuesday %}
+        {% trans "Wednesday" as t_wednesday %}
+        {% trans "Thursday" as t_thursday %}
+        {% trans "Friday" as t_friday %}
+        {% trans "Saturday" as t_saturday %}
+        {% trans "Sunday" as t_sunday %}
+        {% trans "Week %(week)s, starting on %(date)s" as t_week_start %}
+        {% trans "Search:" as t_dt_search %}
+        {% trans "Show _MENU_ entries" as t_dt_length_menu %}
+        {% trans "Showing _START_ to _END_ of _TOTAL_ entries" as t_dt_info %}
+        {% trans "Showing 0 to 0 of 0 entries" as t_dt_info_empty %}
+        {% trans "(filtered from _MAX_ total entries)" as t_dt_info_filtered %}
+        {% trans "No matching records found" as t_dt_zero_records %}
+        {% trans "No data available in table" as t_dt_empty_table %}
+        {% trans "Previous" as t_dt_previous %}
+        {% trans "Next" as t_dt_next %}
+        {% trans "First" as t_dt_first %}
+        {% trans "Last" as t_dt_last %}
+        {% trans "Copy" as t_dt_copy %}
+        {% trans "PDF" as t_dt_pdf %}
+        {% trans "Print" as t_dt_print %}
+        {% trans "Column visibility" as t_dt_colvis %}
+        <script>
+            window.DD_I18N = {
+                backToTop: "{{ t_back_to_top|escapejs }}",
+                critical: "{{ t_critical|escapejs }}",
+                high: "{{ t_high|escapejs }}",
+                medium: "{{ t_medium|escapejs }}",
+                low: "{{ t_low|escapejs }}",
+                info: "{{ t_info|escapejs }}",
+                informational: "{{ t_informational|escapejs }}",
+                findings: "{{ t_findings|escapejs }}",
+                daysOpen: "{{ t_days_open|escapejs }}",
+                numberOfFindings: "{{ t_number_of_findings|escapejs }}",
+                unknownDate: "{{ t_unknown_date|escapejs }}",
+                opened: "{{ t_opened|escapejs }}",
+                closed: "{{ t_closed|escapejs }}",
+                accepted: "{{ t_accepted|escapejs }}",
+                monday: "{{ t_monday|escapejs }}",
+                tuesday: "{{ t_tuesday|escapejs }}",
+                wednesday: "{{ t_wednesday|escapejs }}",
+                thursday: "{{ t_thursday|escapejs }}",
+                friday: "{{ t_friday|escapejs }}",
+                saturday: "{{ t_saturday|escapejs }}",
+                sunday: "{{ t_sunday|escapejs }}",
+                weekStart: "{{ t_week_start|escapejs }}",
+                dtSearch: "{{ t_dt_search|escapejs }}",
+                dtLengthMenu: "{{ t_dt_length_menu|escapejs }}",
+                dtInfo: "{{ t_dt_info|escapejs }}",
+                dtInfoEmpty: "{{ t_dt_info_empty|escapejs }}",
+                dtInfoFiltered: "{{ t_dt_info_filtered|escapejs }}",
+                dtZeroRecords: "{{ t_dt_zero_records|escapejs }}",
+                dtEmptyTable: "{{ t_dt_empty_table|escapejs }}",
+                dtPrevious: "{{ t_dt_previous|escapejs }}",
+                dtNext: "{{ t_dt_next|escapejs }}",
+                dtFirst: "{{ t_dt_first|escapejs }}",
+                dtLast: "{{ t_dt_last|escapejs }}",
+                dtCopy: "{{ t_dt_copy|escapejs }}",
+                dtPdf: "{{ t_dt_pdf|escapejs }}",
+                dtPrint: "{{ t_dt_print|escapejs }}",
+                dtColvis: "{{ t_dt_colvis|escapejs }}"
+            };
+        </script>
         <script src="{% static "dojo/js/index.js" %}?v={% static_v "dojo/js/index.js" %}"></script>
 
         <!-- CVSS -->

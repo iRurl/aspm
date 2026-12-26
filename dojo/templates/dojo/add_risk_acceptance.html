@@ -12,8 +12,7 @@
         <p>
         </p>
         <p>
-            A risk acceptance can consist of compensating control(s) and documentation.
-            Documentation can be in the form of an image or PDF file.<br/>
+            {% blocktrans %}A risk acceptance can consist of compensating control(s) and documentation. Documentation can be in the form of an image or PDF file.{% endblocktrans %}<br/>
             {% trans "Select the findings that apply to this acceptance. These findings will be automatically deactivated." %}
         </p>
         <br/>
@@ -22,7 +21,7 @@
             {% include "dojo/form_fields.html" with form=form %}
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
-                    <input class="btn btn-primary" type="submit" value="Save"/>
+                    <input class="btn btn-primary" type="submit" value="{% trans "Save" %}"/>
                 </div>
             </div>
             <br/><br/>

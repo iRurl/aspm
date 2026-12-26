@@ -107,7 +107,7 @@ def action_history(request, cid, oid):
 
     product_tab = None
     if product_id:
-        product_tab = Product_Tab(get_object_or_404(Product, id=product_id), title="History", tab=active_tab)
+        product_tab = Product_Tab(get_object_or_404(Product, id=product_id), title=_("History"), tab=active_tab)
         if active_tab == "engagements":
             if ct.model == "engagement":
                 product_tab.setEngagement(object_value)

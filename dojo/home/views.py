@@ -7,6 +7,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from dojo.authorization.authorization import user_has_configuration_permission
 from dojo.engagement.queries import get_authorized_engagements
@@ -69,7 +70,7 @@ def dashboard(request: HttpRequest) -> HttpResponse:
 
 
 def support(request: HttpRequest) -> HttpResponse:
-    add_breadcrumb(title="Support", top_level=not len(request.GET), request=request)
+    add_breadcrumb(title=_("Support"), top_level=not len(request.GET), request=request)
     return render(request, "dojo/support.html", {})
 
 

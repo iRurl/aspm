@@ -49,8 +49,8 @@ class TestForm(forms.ModelForm):
         if not valid:
             return valid
         if self.cleaned_data["target_start"] > self.cleaned_data["target_end"]:
-            self.add_error("target_start", "Your target start date exceeds your target end date")
-            self.add_error("target_end", "Your target start date exceeds your target end date")
+            self.add_error("target_start", _("Your target start date exceeds your target end date"))
+            self.add_error("target_end", _("Your target start date exceeds your target end date"))
             return False
         return True
 

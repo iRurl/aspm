@@ -5,22 +5,22 @@
 </div>
 <table id="{{prefix}}_findings_table" class="table table-striped table-hover centered no-bottom-margin">
     <thead>
-        <th>Relationship</th>
-        <th>Severity</th>
-        <th>Title</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th>Test</th>
-        <th>Engagement</th>
+        <th>{% trans "Relationship" %}</th>
+        <th>{% trans "Severity" %}</th>
+        <th>{% trans "Title" %}</th>
+        <th>{% trans "Date" %}</th>
+        <th>{% trans "Status" %}</th>
+        <th>{% trans "Test" %}</th>
+        <th>{% trans "Engagement" %}</th>
         <th>CWE</th>
         <th>{% trans "Vulnerability Id" %}</th>
         <th>{% trans "EPSS Score" %}</th>
         <th>{% trans "EPSS Percentile" %}</th>
-        <th>File</th>
+        <th>{% trans "File" %}</th>
         {% if system_settings.enable_jira %}
             <th>JIRA</th>
         {% endif %}
-        <th>Action</th>
+        <th>{% trans "Action" %}</th>
     </thead>
 
     {% if finding_first_related %}

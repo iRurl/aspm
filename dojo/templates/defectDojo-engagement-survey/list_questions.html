@@ -20,9 +20,9 @@
                     <table id="groups" class="tablesorter-bootstrap table table-condensed table-striped">
                         <thead>
                         <tr>
-                            <th>Text</th>
-                            <th>Optional</th>
-                            <th>Type</th>
+                            <th>{% trans "Text" %}</th>
+                            <th>{% trans "Optional" %}</th>
+                            <th>{% trans "Type" %}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -46,21 +46,21 @@
                     {% include "dojo/paging_snippet.html" with page=questions page_size=True %}
                 </div>
             {% else %}
-                No Questionnaires found.
+                {% trans "No Questionnaires found." %}
             {% endif %}
         </div>
         <div class="col-md-2">
             <div class="panel panel-default filters">
                 {% if filtered.form %}
                     {% if "dojo.add_question"|has_configuration_permission:request %}
-                        <div class="panel-heading"><i class="fa-solid fa-bolt dd-card-icon" aria-hidden="true"></i>Actions</div>
+                        <div class="panel-heading"><i class="fa-solid fa-bolt dd-card-icon" aria-hidden="true"></i>{% trans "Actions" %}</div>
                         <div class="panel-body centered">
                             <a class="btn btn-sm btn-secondary" href="{% url 'create_question' %}">
                                 {% trans "Create Question" %}
                             </a>
                         </div>
                     {% endif %}
-                    <div class="panel-heading"><i class="fa-solid fa-filter dd-card-icon" aria-hidden="true"></i>Filters</div>
+                    <div class="panel-heading"><i class="fa-solid fa-filter dd-card-icon" aria-hidden="true"></i>{% trans "Filters" %}</div>
                     <form method="get" class="panel-body">
                         {% for field in filtered.form.visible_fields %}
                             <div class="form-group">
@@ -72,7 +72,7 @@
                             </div>
                         {% endfor %}
                         <div class="centered">
-                            <input type="submit" class="btn btn-secondary inline top" label="submit" value="Apply"/><br/><br/>
+                            <input type="submit" class="btn btn-secondary inline top" label="submit" value="{% trans "Apply" %}"/><br/><br/>
                             <a href="{% url 'questions' %}"> {% trans "[Clear Filters]" %} </a>
                         </div>
                     </form>

@@ -172,11 +172,11 @@ class NotificationWebhooksView(View):
 class ListNotificationWebhooksView(NotificationWebhooksView):
     template = "notifications/view_notification_webhooks.html"
     permission = "dojo.view_notification_webhooks"
-    breadcrumb = "Notification Webhook List"
+    breadcrumb = _("Notification Webhook List")
 
     def get_initial_context(self, request: HttpRequest, nwhs: Notification_Webhooks):
         return {
-            "name": "Notification Webhook List",
+            "name": _("Notification Webhook List"),
             "metric": False,
             "user": request.user,
             "nwhs": nwhs,
@@ -203,13 +203,13 @@ class ListNotificationWebhooksView(NotificationWebhooksView):
 class AddNotificationWebhooksView(NotificationWebhooksView):
     template = "notifications/add_notification_webhook.html"
     permission = "dojo.add_notification_webhooks"
-    breadcrumb = "Add Notification Webhook"
+    breadcrumb = _("Add Notification Webhook")
 
     # TODO: Disable Owner if not superadmin
 
     def get_initial_context(self, request: HttpRequest):
         return {
-            "name": "Add Notification Webhook",
+            "name": _("Add Notification Webhook"),
             "user": request.user,
             "form": self.get_form(request),
         }
@@ -274,7 +274,7 @@ class EditNotificationWebhooksView(NotificationWebhooksView):
     template = "notifications/edit_notification_webhook.html"
     permission = "dojo.change_notification_webhooks"
     # TODO: this could be better: @user_is_authorized(Finding, "delete", 'fid')
-    breadcrumb = "Edit Notification Webhook"
+    breadcrumb = _("Edit Notification Webhook")
 
     def get_notification_webhook(self, nwhid: int):
         return get_object_or_404(Notification_Webhooks, id=nwhid)
@@ -283,7 +283,7 @@ class EditNotificationWebhooksView(NotificationWebhooksView):
 
     def get_initial_context(self, request: HttpRequest, nwh: Notification_Webhooks):
         return {
-            "name": "Edit Notification Webhook",
+            "name": _("Edit Notification Webhook"),
             "user": request.user,
             "form": self.get_form(request, instance=nwh),
             "nwh": nwh,
@@ -364,7 +364,7 @@ class DeleteNotificationWebhooksView(NotificationWebhooksView):
     template = "notifications/delete_notification_webhook.html"
     permission = "dojo.delete_notification_webhooks"
     # TODO: this could be better: @user_is_authorized(Finding, "delete", 'fid')
-    breadcrumb = "Edit Notification Webhook"
+    breadcrumb = _("Edit Notification Webhook")
 
     def get_notification_webhook(self, nwhid: int):
         return get_object_or_404(Notification_Webhooks, id=nwhid)

@@ -820,7 +820,7 @@ def view_engineer(request, eid):
         prefix="details",
     )
 
-    add_breadcrumb(title=f"{user.get_full_name()} Metrics", top_level=False, request=request)
+    add_breadcrumb(title=_("%(user)s Metrics") % {"user": user.get_full_name()}, top_level=False, request=request)
 
     return render(
         request,

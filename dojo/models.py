@@ -18,19 +18,19 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.deconstruct import deconstructible
 from django.utils.timezone import now
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django_tagulous.models import TagField
 from django_tagulous.models.managers import FakeTagRelatedManager  # noqa: F401 -- backward compat re-export
 
 logger = logging.getLogger(__name__)
 deduplicationLogger = logging.getLogger("dojo.specific-loggers.deduplication")
 
-SEVERITY_CHOICES = (("Info", "Info"), ("Low", "Low"), ("Medium", "Medium"),
-                    ("High", "High"), ("Critical", "Critical"))
+SEVERITY_CHOICES = (("Info", _("Info")), ("Low", _("Low")), ("Medium", _("Medium")),
+                    ("High", _("High")), ("Critical", _("Critical")))
 
 SEVERITIES = [s[0] for s in SEVERITY_CHOICES]
 
-EFFORT_FOR_FIXING_CHOICES = (("", ""), ("Low", "Low"), ("Medium", "Medium"), ("High", "High"))
+EFFORT_FOR_FIXING_CHOICES = (("", ""), ("Low", _("Low")), ("Medium", _("Medium")), ("High", _("High")))
 
 # fields returned in statistics, typically all status fields
 STATS_FIELDS = ["active", "verified", "duplicate", "false_p", "out_of_scope", "is_mitigated", "risk_accepted", "total"]
@@ -252,10 +252,10 @@ class DojoMeta(models.Model):
                 ids_count += 1
 
         if ids_count == 0:
-            msg = "Metadata entries need either a product, endpoint, location or a finding"
+            msg = _("Metadata entries need either a product, endpoint, location or a finding")
             raise ValidationError(msg)
         if ids_count > 1:
-            msg = "Metadata entries may not have more than one relation, either a product, endpoint, location or a finding"
+            msg = _("Metadata entries may not have more than one relation, either a product, endpoint, location or a finding")
             raise ValidationError(msg)
 
 
@@ -382,7 +382,7 @@ class SLA_Configuration(models.Model):
         if self.id != 1:
             super().delete(*args, **kwargs)
         else:
-            msg = "Unable to delete default SLA Configuration"
+            msg = _("Unable to delete default SLA Configuration")
             raise ValidationError(msg)
 
     def get_summary(self):
@@ -491,7 +491,7 @@ class Check_List(models.Model):
 
     def get_breadcrumb(self):
         bc = self.engagement.get_breadcrumb()
-        bc += [{"title": "Check List",
+        bc += [{"title": _("Check List"),
                 "url": reverse("complete_checklist",
                                args=(self.engagement.id,))}]
         return bc

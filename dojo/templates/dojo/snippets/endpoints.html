@@ -12,12 +12,12 @@
                     <div class="col-md-12">
                         <div class="panel panel-info endpoints table-responsive">
                             <div class="panel-heading">
-                                <h6><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Vulnerable Endpoints / Systems ({{ finding.active_endpoint_count }})</h6>
+                                <h6><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% blocktrans with count=finding.active_endpoint_count %}Vulnerable Endpoints / Systems ({{ count }}){% endblocktrans %}</h6>
                             </div>
                             <table id="vuln_endpoints" class="table-striped table">
                                 <thead>
-                                    <th>Endpoint</th>
-                                    <th>Status</th>
+                                    <th>{% trans "Endpoint" %}</th>
+                                    <th>{% trans "Status" %}</th>
                                     <th>{% trans "Date Discovered" %}</th>
                                     <th>{% trans "Last Modified" %}</th>
                                 </thead>
@@ -52,18 +52,18 @@
                     <div class="col-md-12">
                         <div class="panel panel-info endpoints table-responsive">
                             <div class="panel-heading">
-                                <h6><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Mitigated Endpoints / Systems ({{ finding.mitigated_endpoint_count }})</h6>
+                                <h6><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% blocktrans with count=finding.mitigated_endpoint_count %}Mitigated Endpoints / Systems ({{ count }}){% endblocktrans %}</h6>
                             </div>
                             <table id="remd_endpoints" class="table-striped table table-hover">
                                 <thead>
-                                    <th>Endpoint</th>
-                                    <th>Status</th>
+                                    <th>{% trans "Endpoint" %}</th>
+                                    <th>{% trans "Status" %}</th>
                                     {% if V3_FEATURE_LOCATIONS %}
-                                        <th>Auditor</th>
+                                        <th>{% trans "Auditor" %}</th>
                                         <th>{% trans "Audit Time" %}</th>
                                     {% else %}
                                         {% comment %} TODO: Delete this after the move to Locations {% endcomment %}
-                                        <th>Mitigator</th>
+                                        <th>{% trans "Mitigator" %}</th>
                                         <th>{% trans "Mitigation Time" %}</th>
                                     {% endif %}
                                 </thead>
@@ -97,18 +97,18 @@
             <div class="col-md-12">
                 <div class="panel panel-info endpoints table-responsive">
                     <div class="panel-heading">
-                        <h6> <i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Location </h6>
+                        <h6> <i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% trans "Location" %} </h6>
                     </div>
                     <table class="table-striped table table table-condensed table-hover finding-endpoints">
                         <tr>
                             {% if finding.service %}
-                                <th style="text-align: left;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">Service</th>
+                                <th style="text-align: left;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "Service" %}</th>
                             {% endif %}
                             {% if finding.component_name %}
-                                <th style="text-align: left;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">Component</th>
+                                <th style="text-align: left;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "Component" %}</th>
                             {% endif %}
                             {% if finding.component_version %}
-                                <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">Version</th>
+                                <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "Version" %}</th>
                             {% endif %}
                             {% if finding.line > 0 %}
                                 <th style="text-align: center;padding: 4px;vertical-align: top;border: 1px solid #DDDDDD;">{% trans "Line Number" %}</th>
@@ -148,7 +148,7 @@
                 <div class="col-md-12">
                     <div class="panel panel-default table-responsive">
                         <div class="panel-heading">
-                            <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Vulnerable Endpoints / Systems ({{ finding.active_endpoint_count }})
+                            <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% blocktrans with count=finding.active_endpoint_count %}Vulnerable Endpoints / Systems ({{ count }}){% endblocktrans %}
                                 <span class="pull-right"><a data-toggle="collapse" href="#vuln_endpoints"><i
                                         class="fa-solid fa-chevron-up"></i></a></span>
                             </h4>
@@ -164,8 +164,8 @@
                                         <span>{% trans "Select All" %}</span>
                                     </th>
                                 {% endif %}
-                                <th>Endpoint</th>
-                                <th>Status</th>
+                                <th>{% trans "Endpoint" %}</th>
+                                <th>{% trans "Status" %}</th>
                                 <th>{% trans "Date Discovered" %}</th>
                                 <th>{% trans "Last Modified" %}</th>
                             </thead>
@@ -214,7 +214,7 @@
                 <div class="col-md-12">
                     <div class="panel panel-default table-responsive">
                         <div class="panel-heading">
-                            <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Mitigated Endpoints / Systems ({{ finding.mitigated_endpoint_count }})
+                            <h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% blocktrans with count=finding.mitigated_endpoint_count %}Mitigated Endpoints / Systems ({{ count }}){% endblocktrans %}
                                 <span class="pull-right"><a data-toggle="collapse" href="#remd_endpoints"><i
                                         class="fa-solid fa-chevron-up"></i></a></span>
                             </h4>
@@ -229,14 +229,14 @@
                                         <span>{% trans "Select All" %}</span>
                                     </th>
                                 {% endif %}
-                                <th>Endpoint</th>
-                                <th>Status</th>
+                                <th>{% trans "Endpoint" %}</th>
+                                <th>{% trans "Status" %}</th>
                                 {% if V3_FEATURE_LOCATIONS %}
-                                    <th>Auditor</th>
+                                    <th>{% trans "Auditor" %}</th>
                                     <th>{% trans "Audit Time" %}</th>
                                 {% else %}
                                     {% comment %} TODO: Delete this after the move to Locations {% endcomment %}
-                                    <th>Mitigator</th>
+                                    <th>{% trans "Mitigator" %}</th>
                                     <th>{% trans "Mitigation Time" %}</th>
                                 {% endif %}
                             </thead>

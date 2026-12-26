@@ -9,21 +9,21 @@
             <div class="row">
                 <div style="display: inline-block;">
                     <select data-placeholder="{% trans 'Calendar type' %}" id="caltype" class="chosen-select">
-                        <option value="engagements">Engagements</option>
-                        <option value="tests">Tests</option>
+                        <option value="engagements">{% trans "Engagements" %}</option>
+                        <option value="tests">{% trans "Tests" %}</option>
                     </select>
                 </div>
                 <div style="display: inline-block;">
                     <select data-placeholder="{% trans 'All users' %}" multiple id="lead" name="lead" class="chosen-select">
                         <option value="0">{% trans "All users" %}</option>
-                        <option value="-1">Unassigned</option>
+                        <option value="-1">{% trans "Unassigned" %}</option>
                         {% for u in users %}
                             <option value="{{ u.id }}">{{ u.username }}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div style="display: inline-block;">
-                    <input class="btn btn-primary" type="submit" value="Apply" />
+                    <input class="btn btn-primary" type="submit" value="{% trans "Apply" %}" />
                 </div>
             </div>
         </div>

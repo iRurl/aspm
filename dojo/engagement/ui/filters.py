@@ -30,14 +30,14 @@ labels = get_labels()
 
 
 class EngagementDirectFilterHelper(FilterSet):
-    name = CharFilter(lookup_expr="icontains", label="Engagement name contains")
-    version = CharFilter(field_name="version", lookup_expr="icontains", label="Engagement version")
-    test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
+    name = CharFilter(lookup_expr="icontains", label=_("Engagement name contains"))
+    version = CharFilter(field_name="version", lookup_expr="icontains", label=_("Engagement version"))
+    test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label=_("Test version"))
     product__name = CharFilter(lookup_expr="icontains", label=labels.ASSET_FILTERS_NAME_CONTAINS_LABEL)
     status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label=_("Status"))
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
     target_start = DateRangeFilter()
     target_end = DateRangeFilter()
     test__engagement__product__lifecycle = MultipleChoiceFilter(
@@ -56,7 +56,7 @@ class EngagementDirectFilterHelper(FilterSet):
         ),
         field_labels={
             "target_start": "Start date",
-            "name": "Engagement",
+            "name": _("Engagement"),
             "product__name": labels.ASSET_FILTERS_NAME_LABEL,
             "product__prod_type__name": labels.ORG_FILTERS_LABEL,
             "lead__first_name": "Lead",
@@ -65,7 +65,7 @@ class EngagementDirectFilterHelper(FilterSet):
 
 
 class EngagementDirectFilter(EngagementDirectFilterHelper, DojoFilter):
-    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label="Lead")
+    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label=_("Lead"))
     product__prod_type = ModelMultipleChoiceFilter(
         queryset=Product_Type.objects.none(),
         label=labels.ORG_FILTERS_LABEL)
@@ -94,13 +94,13 @@ class EngagementDirectFilterWithoutObjectLookups(EngagementDirectFilterHelper):
     lead = CharFilter(
         field_name="lead__username",
         lookup_expr="iexact",
-        label="Lead Username",
-        help_text="Search for Lead username that are an exact match")
+        label=_("Lead Username"),
+        help_text=_("Search for Lead username that are an exact match"))
     lead_contains = CharFilter(
         field_name="lead__username",
         lookup_expr="icontains",
-        label="Lead Username Contains",
-        help_text="Search for Lead username that contain a given pattern")
+        label=_("Lead Username Contains"),
+        help_text=_("Search for Lead username that contain a given pattern"))
     product__prod_type__name = CharFilter(
         field_name="product__prod_type__name",
         lookup_expr="iexact",
@@ -119,12 +119,12 @@ class EngagementDirectFilterWithoutObjectLookups(EngagementDirectFilterHelper):
 
 class EngagementFilterHelper(FilterSet):
     name = CharFilter(lookup_expr="icontains", label=labels.ASSET_FILTERS_NAME_CONTAINS_LABEL)
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
-    engagement__name = CharFilter(lookup_expr="icontains", label="Engagement name contains")
-    engagement__version = CharFilter(field_name="engagement__version", lookup_expr="icontains", label="Engagement version")
-    engagement__test__version = CharFilter(field_name="engagement__test__version", lookup_expr="icontains", label="Test version")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
+    engagement__name = CharFilter(lookup_expr="icontains", label=_("Engagement name contains"))
+    engagement__version = CharFilter(field_name="engagement__version", lookup_expr="icontains", label=_("Engagement version"))
+    engagement__test__version = CharFilter(field_name="engagement__test__version", lookup_expr="icontains", label=_("Test version"))
     engagement__product__lifecycle = MultipleChoiceFilter(
         field_name="engagement__product__lifecycle__value",
         choices=lifecycle_value_choices,
@@ -149,7 +149,7 @@ class EngagementFilterHelper(FilterSet):
 class EngagementFilter(EngagementFilterHelper, DojoFilter):
     engagement__lead = ModelChoiceFilter(
         queryset=Dojo_User.objects.none(),
-        label="Lead")
+        label=_("Lead"))
     prod_type = ModelMultipleChoiceFilter(
         queryset=Product_Type.objects.none(),
         label=labels.ORG_FILTERS_LABEL)
@@ -177,10 +177,10 @@ class EngagementFilter(EngagementFilterHelper, DojoFilter):
 
 
 class ProductEngagementsFilter(DojoFilter):
-    engagement__name = CharFilter(field_name="name", lookup_expr="icontains", label="Engagement name contains")
-    engagement__lead = ModelChoiceFilter(field_name="lead", queryset=Dojo_User.objects.none(), label="Lead")
-    engagement__version = CharFilter(field_name="version", lookup_expr="icontains", label="Engagement version")
-    engagement__test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
+    engagement__name = CharFilter(field_name="name", lookup_expr="icontains", label=_("Engagement name contains"))
+    engagement__lead = ModelChoiceFilter(field_name="lead", queryset=Dojo_User.objects.none(), label=_("Lead"))
+    engagement__version = CharFilter(field_name="version", lookup_expr="icontains", label=_("Engagement version"))
+    engagement__test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label=_("Test version"))
     engagement__status = MultipleChoiceFilter(field_name="status", choices=ENGAGEMENT_STATUS_CHOICES,
                                               label=_("Status"))
 
@@ -198,21 +198,21 @@ class ProductEngagementsFilterWithoutObjectLookups(ProductEngagementsFilter):
     engagement__lead = CharFilter(
         field_name="lead__username",
         lookup_expr="iexact",
-        label="Lead Username",
-        help_text="Search for Lead username that are an exact match")
+        label=_("Lead Username"),
+        help_text=_("Search for Lead username that are an exact match"))
 
 
 class EngagementFilterWithoutObjectLookups(EngagementFilterHelper):
     engagement__lead = CharFilter(
         field_name="engagement__lead__username",
         lookup_expr="iexact",
-        label="Lead Username",
-        help_text="Search for Lead username that are an exact match")
+        label=_("Lead Username"),
+        help_text=_("Search for Lead username that are an exact match"))
     engagement__lead_contains = CharFilter(
         field_name="engagement__lead__username",
         lookup_expr="icontains",
-        label="Lead Username Contains",
-        help_text="Search for Lead username that contain a given pattern")
+        label=_("Lead Username Contains"),
+        help_text=_("Search for Lead username that contain a given pattern"))
     prod_type__name = CharFilter(
         field_name="prod_type__name",
         lookup_expr="iexact",
@@ -230,14 +230,14 @@ class EngagementFilterWithoutObjectLookups(EngagementFilterHelper):
 
 
 class ProductEngagementFilterHelper(FilterSet):
-    version = CharFilter(lookup_expr="icontains", label="Engagement version")
-    test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label="Test version")
+    version = CharFilter(lookup_expr="icontains", label=_("Engagement version"))
+    test__version = CharFilter(field_name="test__version", lookup_expr="icontains", label=_("Test version"))
     name = CharFilter(lookup_expr="icontains")
     status = MultipleChoiceFilter(choices=ENGAGEMENT_STATUS_CHOICES, label=_("Status"))
     target_start = DateRangeFilter()
     target_end = DateRangeFilter()
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
     o = OrderingFilter(
         # tuple-mapping retains order
         fields=(
@@ -249,7 +249,7 @@ class ProductEngagementFilterHelper(FilterSet):
             ("lead", "lead"),
         ),
         field_labels={
-            "name": "Engagement Name",
+            "name": _("Engagement Name"),
         },
     )
 
@@ -259,7 +259,7 @@ class ProductEngagementFilterHelper(FilterSet):
 
 
 class ProductEngagementFilter(ProductEngagementFilterHelper, DojoFilter):
-    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label="Lead")
+    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label=_("Lead"))
     tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
         to_field_name="name",
@@ -280,25 +280,25 @@ class ProductEngagementFilterWithoutObjectLookups(ProductEngagementFilterHelper,
     lead = CharFilter(
         field_name="lead__username",
         lookup_expr="iexact",
-        label="Lead Username",
-        help_text="Search for Lead username that are an exact match")
+        label=_("Lead Username"),
+        help_text=_("Search for Lead username that are an exact match"))
     lead_contains = CharFilter(
         field_name="lead__username",
         lookup_expr="icontains",
-        label="Lead Username Contains",
-        help_text="Search for Lead username that contain a given pattern")
+        label=_("Lead Username Contains"),
+        help_text=_("Search for Lead username that contain a given pattern"))
 
 
 class EngagementTestFilterHelper(FilterSet):
     version = CharFilter(lookup_expr="icontains", label=_("Version"))
     # Declared always and dropped per request when the instance does not track import history
     # (_drop_untracked_filters): a class body runs once per process.
-    test_import__version = CharFilter(field_name="test_import__version", lookup_expr="icontains", label="Reimported Version")
+    test_import__version = CharFilter(field_name="test_import__version", lookup_expr="icontains", label=_("Reimported Version"))
     target_start = DateRangeFilter()
     target_end = DateRangeFilter()
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
-    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label="Has tags")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
+    has_tags = BooleanFilter(field_name="tags", lookup_expr="isnull", exclude=True, label=_("Has tags"))
     o = OrderingFilter(
         # tuple-mapping retains order
         fields=(
@@ -309,7 +309,7 @@ class EngagementTestFilterHelper(FilterSet):
             ("lead", "lead"),
         ),
         field_labels={
-            "name": "Test Name",
+            "name": _("Test Name"),
         },
     )
 
@@ -319,7 +319,7 @@ class EngagementTestFilterHelper(FilterSet):
 
 
 class EngagementTestFilter(EngagementTestFilterHelper, DojoFilter):
-    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label="Lead")
+    lead = ModelChoiceFilter(queryset=Dojo_User.objects.none(), label=_("Lead"))
     tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
         to_field_name="name",
@@ -351,34 +351,34 @@ class EngagementTestFilterWithoutObjectLookups(EngagementTestFilterHelper):
     lead = CharFilter(
         field_name="lead__username",
         lookup_expr="iexact",
-        label="Lead Username",
-        help_text="Search for Lead username that are an exact match")
+        label=_("Lead Username"),
+        help_text=_("Search for Lead username that are an exact match"))
     lead_contains = CharFilter(
         field_name="lead__username",
         lookup_expr="icontains",
-        label="Lead Username Contains",
-        help_text="Search for Lead username that contain a given pattern")
+        label=_("Lead Username Contains"),
+        help_text=_("Search for Lead username that contain a given pattern"))
     tags_contains = CharFilter(
-        label="Test Tag Contains",
+        label=_("Test Tag Contains"),
         field_name="tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Test that contain a given pattern")
+        help_text=_("Search for tags on a Test that contain a given pattern"))
     tags = CharFilter(
-        label="Test Tag",
+        label=_("Test Tag"),
         field_name="tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Test that are an exact match")
+        help_text=_("Search for tags on a Test that are an exact match"))
     not_tags_contains = CharFilter(
-        label="Test Tag Does Not Contain",
+        label=_("Test Tag Does Not Contain"),
         field_name="tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Test that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Test that contain a given pattern, and exclude them"),
         exclude=True)
     not_tags = CharFilter(
-        label="Not Test Tag",
+        label=_("Not Test Tag"),
         field_name="tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Test that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Test that are an exact match, and exclude them"),
         exclude=True)
 
     class Meta:

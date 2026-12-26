@@ -2,7 +2,11 @@
  * DefectDojo Chart Rendering — Chart.js v4
  *
  * Drop-in replacement for the legacy Flot-based charting.
- * Every public function signature is preserved so that Django templates
+ * Every public 
+function _T(key, fallback) {
+    return (window.DD_I18N && window.DD_I18N[key]) || fallback;
+}
+function signature is preserved so that Django templates
  * continue to work without modification.
  *
  * Depends on:
@@ -234,11 +238,11 @@ function _sevStackedBar(id, d1, d2, d3, d4, d5, ticks, opts) {
         data: {
             labels: labels,
             datasets: [
-                { label: 'Critical', data: _valsAt(d1, ticks), backgroundColor: SEV.critical },
-                { label: 'High',     data: _valsAt(d2, ticks), backgroundColor: SEV.high },
-                { label: 'Medium',   data: _valsAt(d3, ticks), backgroundColor: SEV.medium },
-                { label: 'Low',      data: _valsAt(d4, ticks), backgroundColor: SEV.low },
-                { label: 'Info',     data: _valsAt(d5, ticks), backgroundColor: SEV.info },
+                { label: _T('critical', 'Critical'), data: _valsAt(d1, ticks), backgroundColor: SEV.critical },
+                { label: _T('high', 'High'),     data: _valsAt(d2, ticks), backgroundColor: SEV.high },
+                { label: _T('medium', 'Medium'),   data: _valsAt(d3, ticks), backgroundColor: SEV.medium },
+                { label: _T('low', 'Low'),      data: _valsAt(d4, ticks), backgroundColor: SEV.low },
+                { label: _T('info', 'Info'),     data: _valsAt(d5, ticks), backgroundColor: SEV.info },
             ],
         },
         options: {
@@ -335,20 +339,20 @@ function _categoryBar(id, data, opts) {
 
 function homepage_pie_chart(critical, high, medium, low, info) {
     _pie('#homepage_pie_chart', [
-        { label: 'Critical',      value: critical, color: SEV.critical },
-        { label: 'High',          value: high,     color: SEV.high },
-        { label: 'Medium',        value: medium,   color: SEV.medium },
-        { label: 'Low',           value: low,      color: SEV.low },
-        { label: 'Informational', value: info,     color: SEV.info },
+        { label: _T('critical', 'Critical'),      value: critical, color: SEV.critical },
+        { label: _T('high', 'High'),          value: high,     color: SEV.high },
+        { label: _T('medium', 'Medium'),        value: medium,   color: SEV.medium },
+        { label: _T('low', 'Low'),           value: low,      color: SEV.low },
+        { label: _T('informational', 'Informational'), value: info,     color: SEV.info },
     ], { donut: true });
 }
 
 function homepage_severity_plot(critical, high, medium, low) {
     _sevTimeLine('#homepage_severity_plot', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeUnit: 'month' });
 }
 
@@ -364,37 +368,37 @@ function getTicks(critical, high, medium, low) {
 
 function opened_per_month(critical, high, medium, low) {
     _sevTimeLine('#opened_per_month', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: false, timeFmt: 'MM/YY' });
 }
 
 function accepted_per_month(critical, high, medium, low) {
     _sevTimeLine('#accepted_per_month', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: false, timeFmt: 'MM/YY' });
 }
 
 function opened_per_week(critical, high, medium, low) {
     _sevTimeLine('#opened_per_week', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM/DD/YYYY' });
 }
 
 function accepted_per_week(critical, high, medium, low) {
     _sevTimeLine('#accepted_per_week', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: false, timeFmt: 'MM/DD/YYYY' });
 }
 
@@ -404,28 +408,28 @@ function top_ten_products(critical, high, medium, low, ticks) {
 
 function severity_pie(critical, high, medium, low) {
     _pie('#opened_in_period', [
-        { label: 'Critical', value: critical, color: SEV.critical },
-        { label: 'High',     value: high,     color: SEV.high },
-        { label: 'Medium',   value: medium,   color: SEV.medium },
-        { label: 'Low',      value: low,      color: SEV.low },
+        { label: _T('critical', 'Critical'), value: critical, color: SEV.critical },
+        { label: _T('high', 'High'),     value: high,     color: SEV.high },
+        { label: _T('medium', 'Medium'),   value: medium,   color: SEV.medium },
+        { label: _T('low', 'Low'),      value: low,      color: SEV.low },
     ]);
 }
 
 function total_accepted_pie(critical, high, medium, low) {
     _pie('#total_accepted_in_period', [
-        { label: 'Critical', value: critical, color: SEV.critical },
-        { label: 'High',     value: high,     color: SEV.high },
-        { label: 'Medium',   value: medium,   color: SEV.medium },
-        { label: 'Low',      value: low,      color: SEV.low },
+        { label: _T('critical', 'Critical'), value: critical, color: SEV.critical },
+        { label: _T('high', 'High'),     value: high,     color: SEV.high },
+        { label: _T('medium', 'Medium'),   value: medium,   color: SEV.medium },
+        { label: _T('low', 'Low'),      value: low,      color: SEV.low },
     ]);
 }
 
 function total_closed_pie(critical, high, medium, low) {
     _pie('#total_closed_in_period', [
-        { label: 'Critical', value: critical, color: SEV.critical },
-        { label: 'High',     value: high,     color: SEV.high },
-        { label: 'Medium',   value: medium,   color: SEV.medium },
-        { label: 'Low',      value: low,      color: SEV.low },
+        { label: _T('critical', 'Critical'), value: critical, color: SEV.critical },
+        { label: _T('high', 'High'),     value: high,     color: SEV.high },
+        { label: _T('medium', 'Medium'),   value: medium,   color: SEV.medium },
+        { label: _T('low', 'Low'),      value: low,      color: SEV.low },
     ]);
 }
 
@@ -436,48 +440,48 @@ function total_closed_pie(critical, high, medium, low) {
 function opened_per_month_2(critical, high, medium, low) {
     var maxTicks = critical.length < 7 ? critical.length : 7;
     _sevTimeLine('#opened_per_month_2', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM-DD-YYYY', maxTicks: maxTicks });
 }
 
 function active_per_month(critical, high, medium, low) {
     var maxTicks = critical.length < 7 ? critical.length : 7;
     _sevTimeLine('#active_per_month', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM-DD-YYYY', maxTicks: maxTicks });
 }
 
 function accepted_per_month_2(critical, high, medium, low) {
     var maxTicks = critical.length < 7 ? critical.length : 7;
     _sevTimeLine('#accepted_per_month_2', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM-DD-YYYY', maxTicks: maxTicks });
 }
 
 function opened_per_week_2(critical, high, medium, low) {
     _sevTimeLine('#opened_per_week_2', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM-DD-YYYY', maxTicks: 7 });
 }
 
 function accepted_per_week_2(critical, high, medium, low) {
     _sevTimeLine('#accepted_per_week_2', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.low),
     ], { tooltip: true, timeFmt: 'MM-DD-YYYY', maxTicks: 7 });
 }
 
@@ -489,7 +493,7 @@ function updatePunchcardTable(punchcardData, ticks) {
     var tableBody = document.querySelector('#punchcard-table tbody');
     if (!tableBody) return;
 
-    var daysMap = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var daysMap = [_T('monday', 'Monday'), _T('tuesday', 'Tuesday'), _T('wednesday', 'Wednesday'), _T('thursday', 'Thursday'), _T('friday', 'Friday'), _T('saturday', 'Saturday'), _T('sunday', 'Sunday')];
     var formattedData = {};
 
     if (!punchcardData || punchcardData.length === 0 || !ticks || ticks.length === 0) return;
@@ -506,8 +510,8 @@ function updatePunchcardTable(punchcardData, ticks) {
     var maxWeekOffset = ticks[ticks.length - 1][0];
 
     for (var weekOffset = minWeekOffset; weekOffset <= maxWeekOffset; weekOffset++) {
-        var formattedDate = ticksMap[String(weekOffset)] || 'Unknown Date';
-        var formattedWeek = 'Week ' + (weekOffset - minWeekOffset + 1) + ', starting on ' + formattedDate;
+        var formattedDate = ticksMap[String(weekOffset)] || _T('unknownDate', 'Unknown Date');
+        var formattedWeek = _T('weekStart', 'Week %(week)s, starting on %(date)s').replace('%(week)s', weekOffset - minWeekOffset + 1).replace('%(date)s', formattedDate);
         formattedData[formattedWeek] = {
             Monday: 0, Tuesday: 0, Wednesday: 0,
             Thursday: 0, Friday: 0, Saturday: 0, Sunday: 0
@@ -518,8 +522,8 @@ function updatePunchcardTable(punchcardData, ticks) {
         var wOffset = entry[0];
         var day = daysMap[entry[1]];
         var value = entry[3] || 0;
-        var fDate = ticksMap[String(wOffset)] || 'Unknown Date';
-        var fWeek = 'Week ' + (wOffset - minWeekOffset + 1) + ', starting on ' + fDate;
+        var fDate = ticksMap[String(wOffset)] || _T('unknownDate', 'Unknown Date');
+        var fWeek = _T('weekStart', 'Week %(week)s, starting on %(date)s').replace('%(week)s', wOffset - minWeekOffset + 1).replace('%(date)s', fDate);
         if (formattedData[fWeek]) {
             formattedData[fWeek][day] = value;
         }
@@ -547,11 +551,11 @@ function updatePunchcardTable(punchcardData, ticks) {
 
 function open_findings_burndown(critical, high, medium, low, info, y_max, y_min) {
     _sevTimeLine('#open_findings_burndown', [
-        _timeDS('Critical', critical, SEV.critical),
-        _timeDS('High',     high,     SEV.high),
-        _timeDS('Medium',   medium,   SEV.medium),
-        _timeDS('Low',      low,      SEV.green),
-        _timeDS('Info',     info,     SEV.low),
+        _timeDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _timeDS(_T('high', 'High'),     high,     SEV.high),
+        _timeDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _timeDS(_T('low', 'Low'),      low,      SEV.green),
+        _timeDS(_T('info', 'Info'),     info,     SEV.low),
     ], { tooltip: true, timeFmt: 'YYYY/MM/DD', legendPos: 'top', yMax: y_max, yMin: y_min });
 }
 
@@ -594,20 +598,20 @@ function new_objs(d1, d2, d3, d4, d5, ticks) {
 function open_close_weekly(opened, closed, accepted, ticks) {
     var labels = _tickLabels(ticks);
     _sevTickLine('#open_close_weekly', [
-        _tickDS('Opened',   opened,   SEV.critical),
-        _tickDS('Closed',   closed,   SEV.high),
-        _tickDS('Accepted', accepted, SEV.accepted),
+        _tickDS(_T('opened', 'Opened'),   opened,   SEV.critical),
+        _tickDS(_T('closed', 'Closed'),   closed,   SEV.high),
+        _tickDS(_T('accepted', 'Accepted'), accepted, SEV.accepted),
     ], labels, { tooltip: true });
 }
 
 function severity_weekly(critical, high, medium, low, info, ticks) {
     var labels = _tickLabels(ticks);
     _sevTickLine('#severity_weekly', [
-        _tickDS('Critical', critical, SEV.critical),
-        _tickDS('High',     high,     SEV.high),
-        _tickDS('Medium',   medium,   SEV.medium),
-        _tickDS('Low',      low,      SEV.low),
-        _tickDS('Info',     info,     SEV.info),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _tickDS(_T('high', 'High'),     high,     SEV.high),
+        _tickDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _tickDS(_T('low', 'Low'),      low,      SEV.low),
+        _tickDS(_T('info', 'Info'),     info,     SEV.info),
     ], labels, { tooltip: true });
 }
 
@@ -615,15 +619,15 @@ function severity_counts_weekly(critical, high, medium, ticks) {
     var labels = _tickLabels(ticks);
 
     _sevTickLine('#severity_critical', [
-        _tickDS('Critical', critical, SEV.critical),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
     ], labels, { tooltip: true });
 
     _sevTickLine('#severity_high', [
-        _tickDS('High', high, SEV.high),
+        _tickDS(_T('high', 'High'), high, SEV.high),
     ], labels, { tooltip: true });
 
     _sevTickLine('#severity_medium', [
-        _tickDS('Medium', medium, SEV.medium),
+        _tickDS(_T('medium', 'Medium'), medium, SEV.medium),
     ], labels, { tooltip: true });
 }
 
@@ -641,37 +645,37 @@ function draw_vulnerabilities_graph(tag, data) {
 
 function open_bug_count_by_month(critical, high, medium, low, ticks) {
     _sevTickLine('#chart_div', [
-        _tickDS('Critical', critical, SEV.critical),
-        _tickDS('High',     high,     SEV.high),
-        _tickDS('Medium',   medium,   SEV.medium),
-        _tickDS('Low',      low,      SEV.low),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _tickDS(_T('high', 'High'),     high,     SEV.high),
+        _tickDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _tickDS(_T('low', 'Low'),      low,      SEV.low),
     ], ticks, { tooltip: false });
 }
 
 function accepted_bug_count_by_month(critical, high, medium, low, ticks) {
     _sevTickLine('#chart_div2', [
-        _tickDS('Critical', critical, SEV.critical),
-        _tickDS('High',     high,     SEV.high),
-        _tickDS('Medium',   medium,   SEV.medium),
-        _tickDS('Low',      low,      SEV.low),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _tickDS(_T('high', 'High'),     high,     SEV.high),
+        _tickDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _tickDS(_T('low', 'Low'),      low,      SEV.low),
     ], ticks, { tooltip: false });
 }
 
 function open_bug_count_by_week(critical, high, medium, low, ticks) {
     _sevTickLine('#chart_div3', [
-        _tickDS('Critical', critical, SEV.critical),
-        _tickDS('High',     high,     SEV.high),
-        _tickDS('Medium',   medium,   SEV.medium),
-        _tickDS('Low',      low,      SEV.low),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _tickDS(_T('high', 'High'),     high,     SEV.high),
+        _tickDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _tickDS(_T('low', 'Low'),      low,      SEV.low),
     ], ticks, { tooltip: false });
 }
 
 function accepted_bug_count_by_week(critical, high, medium, low, ticks) {
     _sevTickLine('#chart_div4', [
-        _tickDS('Critical', critical, SEV.critical),
-        _tickDS('High',     high,     SEV.high),
-        _tickDS('Medium',   medium,   SEV.medium),
-        _tickDS('Low',      low,      SEV.low),
+        _tickDS(_T('critical', 'Critical'), critical, SEV.critical),
+        _tickDS(_T('high', 'High'),     high,     SEV.high),
+        _tickDS(_T('medium', 'Medium'),   medium,   SEV.medium),
+        _tickDS(_T('low', 'Low'),      low,      SEV.low),
     ], ticks, { tooltip: false });
 }
 
@@ -703,7 +707,7 @@ function finding_age(data_1, ticks) {
         data: {
             labels: labels,
             datasets: [{
-                label: 'Findings',
+                label: _T('findings', 'Findings'),
                 data: _vals(data_1),
                 backgroundColor: SEV.low,
                 borderWidth: 0,
@@ -718,12 +722,12 @@ function finding_age(data_1, ticks) {
             },
             scales: {
                 x: {
-                    title: { display: true, text: 'Days Open' },
+                    title: { display: true, text: _T('daysOpen', 'Days Open') },
                     grid: { display: false },
                     ticks: { maxRotation: 45 },
                 },
                 y: {
-                    title: { display: true, text: 'Number of Findings' },
+                    title: { display: true, text: _T('numberOfFindings', 'Number of Findings') },
                     beginAtZero: true,
                     grid: { color: '#ecdecc' },
                 },

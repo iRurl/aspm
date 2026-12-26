@@ -24,7 +24,7 @@
                 </div>
                 <div class="panel-footer">
                     <div class="clearfix">
-                        <a class="btn btn-success disabled pull-right run_report" href="#" data-toggle="tooltip" title="{% trans 'Add at least one section from Available Widgets before running.' %}" style="pointer-events: auto;">Run</a>
+                        <a class="btn btn-success disabled pull-right run_report" href="#" data-toggle="tooltip" title="{% trans 'Add at least one section from Available Widgets before running.' %}" style="pointer-events: auto;">{% trans "Run" %}</a>
                     </div>
                 </div>
             </div>
@@ -88,15 +88,15 @@
                 var $run = $('a.run_report');
                 $run.removeClass('disabled')
                     .css('pointer-events', '')
-                    .attr('title', 'Run the report')
-                    .attr('data-original-title', 'Run the report');
+                    .attr('title', '{% trans "Run the report" %}')
+                    .attr('data-original-title', '{% trans "Run the report" %}');
             }
             else {
                 var $run = $('a.run_report');
                 $run.addClass('disabled')
                     .css('pointer-events', 'auto')
-                    .attr('title', 'Add at least one section from "Available Widgets" before running.')
-                    .attr('data-original-title', 'Add at least one section from "Available Widgets" before running.');
+                    .attr("title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}")
+                    .attr("data-original-title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}");
             }
         }
 
@@ -120,7 +120,7 @@
             }
             item.find(".icon").removeClass("icon-grab-reorder").addClass("fa-arrows");
             item.find('[data-toggle="tooltip"]').tooltip('destroy');
-            item.find('[data-toggle="tooltip"]').attr('title', 'Click and drag to move')
+            item.find('[data-toggle="tooltip"]').attr('title', '{% trans "Click and drag to move" %}')
             item.find('[data-toggle="tooltip"]').tooltip();
             item.find('[data-toggle="tooltip"]').tooltip('hide');
             item.find('.delete-widget').remove();
@@ -140,12 +140,12 @@
             const $removeButton = $('<i/>')
                 .addClass('fa-solid fa-trash pull-right delete-widget')
                 .css('margin-right', '10px')
-                .attr('title', 'Click to remove this widget.')
+                .attr('title', '{% trans "Click to remove this widget." %}')
                 .attr('data-toggle', 'tooltip')
                 .click((evt) => {
                     evt.preventDefault();
                     evt.stopPropagation();
-                    if (confirm('Are you sure you want to remove this widget?'))
+                    if (confirm('{% trans "Are you sure you want to remove this widget?" %}'))
                     {
                         removeInUseWidget($(evt.target).closest('li'));
                     }
@@ -162,7 +162,7 @@
 
             // Require at least one content widget (exclude report options)
             if ($('.in-use-widgets ul#sortable2 li').not('.report-options').length === 0) {
-                alert('Please add at least one section from "Available Widgets" before running.');
+                alert('{% trans 'Please add at least one section from "Available Widgets" before running.' %}');
                 event.preventDefault();
                 return;
             }
@@ -176,8 +176,8 @@
                     const $el = $(this);
                     const $parentForm = $el.closest('form');
                     const $label = $el.closest('.form-group').find('label');
-                    const fieldLabel = $label.text().trim().replace(/\*$/, '').trim() || $el.attr('name') || $el.attr('id') || 'Unknown field';
-                    const formTitle = $parentForm.closest('.panel-available-widget').find('.panel-heading h5').text().trim() || $parentForm.attr('id') || 'Unknown form';
+                    const fieldLabel = $label.text().trim().replace(/\*$/, '').trim() || $el.attr('name') || $el.attr('id') || '{% trans "Unknown field" %}';
+                    const formTitle = $parentForm.closest('.panel-available-widget').find('.panel-heading h5').text().trim() || $parentForm.attr('id') || '{% trans "Unknown form" %}';
                     missingFields.push(`${fieldLabel} (${formTitle})`);
                     valid = false;
                 }
@@ -208,11 +208,11 @@
                 $('form#custom_report').removeClass('hidden').submit();
             }
             else {
-                let errorMessage = 'Please complete all required fields:\n\n';
+                let errorMessage = "{% trans "Please complete all required fields:" %}\n\n";
                 if (missingFields.length > 0) {
                     errorMessage += missingFields.join('\n');
                 } else {
-                    errorMessage += 'One or more required fields are empty.';
+                    errorMessage += '{% trans "One or more required fields are empty." %}';
                 }
                 alert(errorMessage);
             }
@@ -255,16 +255,16 @@
                         var $run = $('a.run_report');
                         $run.removeClass('disabled')
                             .css('pointer-events', '')
-                            .attr('title', 'Run the report')
-                            .attr('data-original-title', 'Run the report')
+                            .attr('title', '{% trans "Run the report" %}')
+                            .attr('data-original-title', '{% trans "Run the report" %}')
                             .tooltip('fixTitle');
                     }
                     else {
                         var $run = $('a.run_report');
                         $run.addClass('disabled')
                             .css('pointer-events', 'auto')
-                            .attr('title', 'Add at least one section from "Available Widgets" before running.')
-                            .attr('data-original-title', 'Add at least one section from "Available Widgets" before running.')
+                            .attr("title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}")
+                            .attr("data-original-title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}")
                             .tooltip('fixTitle');
                     }
                 },
@@ -273,7 +273,7 @@
                     ui.item.find('[data-toggle="tooltip"]').tooltip('destroy');
 
                     if (ui.item.find('[data-toggle="tooltip"]').next().length) {
-                        ui.item.find('[data-toggle="tooltip"]').attr('title', 'Click and drag to move, click to collapse.')
+                        ui.item.find('[data-toggle="tooltip"]').attr('title', '{% trans "Click and drag to move, click to collapse." %}')
                     }
                     ui.item.find('[data-toggle="tooltip"]').tooltip();
                     ui.item.find('[data-toggle="tooltip"]').tooltip('hide');
@@ -282,16 +282,16 @@
                         var $run = $('a.run_report');
                         $run.removeClass('disabled')
                             .css('pointer-events', '')
-                            .attr('title', 'Run the report')
-                            .attr('data-original-title', 'Run the report')
+                            .attr('title', '{% trans "Run the report" %}')
+                            .attr('data-original-title', '{% trans "Run the report" %}')
                             .tooltip('fixTitle');
                     }
                     else {
                         var $run = $('a.run_report');
                         $run.addClass('disabled')
                             .css('pointer-events', 'auto')
-                            .attr('title', 'Add at least one section from "Available Widgets" before running.')
-                            .attr('data-original-title', 'Add at least one section from "Available Widgets" before running.')
+                            .attr("title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}")
+                            .attr("data-original-title", "{% trans 'Add at least one section from "Available Widgets" before running.' %}")
                             .tooltip('fixTitle');
                     }
 

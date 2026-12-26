@@ -11,12 +11,12 @@ logger = logging.getLogger(__name__)
 
 class TestImportFilter(DojoFilter):
     version = CharFilter(field_name="version", lookup_expr="icontains")
-    version_exact = CharFilter(field_name="version", lookup_expr="iexact", label="Version Exact")
+    version_exact = CharFilter(field_name="version", lookup_expr="iexact", label=_("Version Exact"))
     branch_tag = CharFilter(lookup_expr="icontains", label=_("Branch/Tag"))
     build_id = CharFilter(lookup_expr="icontains", label=_("Build ID"))
-    commit_hash = CharFilter(lookup_expr="icontains", label="Commit hash")
+    commit_hash = CharFilter(lookup_expr="icontains", label=_("Commit hash"))
 
-    findings_affected = BooleanFilter(field_name="findings_affected", lookup_expr="isnull", exclude=True, label="Findings affected")
+    findings_affected = BooleanFilter(field_name="findings_affected", lookup_expr="isnull", exclude=True, label=_("Findings affected"))
 
     o = OrderingFilter(
         # tuple-mapping retains order

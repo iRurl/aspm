@@ -13,7 +13,7 @@ from django.db import connection, models
 from django.db.models import F, Q
 from django.db.models.functions import Lower
 from django.urls import reverse
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django_tagulous.models import TagField
 
 # get_current_date/get_current_datetime/copy_model_util are defined early in dojo.models,
@@ -283,13 +283,13 @@ class Endpoint(models.Model):
         db_type = connection.vendor
         if self.protocol is not None:
             if not re.match(r"^[A-Za-z][A-Za-z0-9\.\-\+]+$", self.protocol):  # https://tools.ietf.org/html/rfc3986#section-3.1
-                errors.append(ValidationError(f'Protocol "{self.protocol}" has invalid format'))
+                errors.append(ValidationError(_('Protocol "%(protocol)s" has invalid format') % {"protocol": self.protocol}))
             if not self.protocol:
                 self.protocol = None
 
         if self.userinfo is not None:
             if not re.match(r"^[A-Za-z0-9\.\-_~%\!\$&\'\(\)\*\+,;=:]+$", self.userinfo):  # https://tools.ietf.org/html/rfc3986#section-3.2.1
-                errors.append(ValidationError(f'Userinfo "{self.userinfo}" has invalid format'))
+                errors.append(ValidationError(_('Userinfo "%(userinfo)s" has invalid format') % {"userinfo": self.userinfo}))
             if not self.userinfo:
                 self.userinfo = None
 
@@ -298,18 +298,18 @@ class Endpoint(models.Model):
                 try:
                     validate_ipv46_address(self.host)
                 except ValidationError:
-                    errors.append(ValidationError(f'Host "{self.host}" has invalid format'))
+                    errors.append(ValidationError(_('Host "%(host)s" has invalid format') % {"host": self.host}))
         else:
-            errors.append(ValidationError("Host must not be empty"))
+            errors.append(ValidationError(_("Host must not be empty")))
 
         if self.port is not None:
             try:
                 int_port = int(self.port)
                 if not (0 <= int_port < 65536):
-                    errors.append(ValidationError(f'Port "{self.port}" has invalid format - out of range'))
+                    errors.append(ValidationError(_('Port "%(port)s" has invalid format - out of range') % {"port": self.port}))
                 self.port = int_port
             except ValueError:
-                errors.append(ValidationError(f'Port "{self.port}" has invalid format - it is not a number'))
+                errors.append(ValidationError(_('Port "%(port)s" has invalid format - it is not a number') % {"port": self.port}))
 
         if self.path is not None:
             while len(self.path) > 0 and self.path[0] == "/":  # Endpoint store "root-less" path

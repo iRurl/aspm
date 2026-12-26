@@ -1,4 +1,5 @@
 from __future__ import annotations
+from django.utils.translation import gettext_lazy as _
 
 from django_filters import NumberFilter
 
@@ -9,19 +10,19 @@ from dojo.location.status import FindingLocationStatus, ProductLocationStatus
 
 
 class AbstractedLocationFilter(StaticMethodFilters):
-    StaticMethodFilters.create_integer_filters("id", "ID", locals())
-    StaticMethodFilters.create_char_filters("location__tags__name", "Tags", locals())
+    StaticMethodFilters.create_integer_filters("id", _("ID"), locals())
+    StaticMethodFilters.create_char_filters("location__tags__name", _("Tags"), locals())
     StaticMethodFilters.create_char_filters(
-        "location__created_at", "Created At", locals(), model_field_name="location__created")
+        "location__created_at", _("Created At"), locals(), model_field_name="location__created")
     StaticMethodFilters.create_char_filters(
-        "location__updated_at", "Updated At", locals(), model_field_name="location__updated")
-    StaticMethodFilters.create_integer_filters("location__products__product", "Product ID", locals())
-    StaticMethodFilters.create_integer_filters("location__findings__finding", "Finding ID", locals())
+        "location__updated_at", _("Updated At"), locals(), model_field_name="location__updated")
+    StaticMethodFilters.create_integer_filters("location__products__product", _("Product ID"), locals())
+    StaticMethodFilters.create_integer_filters("location__findings__finding", _("Finding ID"), locals())
 
     product = NumberFilter(
         field_name="location__products__product",
         lookup_expr="exact",
-        help_text="Product ID: Equals",
+        help_text=_("Product ID: Equals"),
     )
 
 
@@ -32,9 +33,9 @@ class LocationFilter(OutwardRelationScopedFilterSet, CommonFilters):
     # ordering (the order of the fields is enforced)
     CommonFilters.create_char_filters("location_type", "Location Type", locals())
     CommonFilters.create_char_filters("location_value", "Location Value", locals())
-    create_readable_tag_filters("Tags", locals())
-    CommonFilters.create_integer_filters("products__product", "Product ID", locals())
-    CommonFilters.create_integer_filters("findings__finding", "Finding ID", locals())
+    create_readable_tag_filters(_("Tags"), locals())
+    CommonFilters.create_integer_filters("products__product", _("Product ID"), locals())
+    CommonFilters.create_integer_filters("findings__finding", _("Finding ID"), locals())
     CommonFilters.create_ordering_filters(
         locals(),
         (

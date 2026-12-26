@@ -10,6 +10,7 @@ from django.http import Http404, HttpRequest, HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.views import View
+from django.utils.translation import gettext as _
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
@@ -90,7 +91,7 @@ def report_url_resolver(request):
 
 class ReportBuilder(View):
     def get(self, request: HttpRequest) -> HttpResponse:
-        add_breadcrumb(title="Report Builder", top_level=True, request=request)
+        add_breadcrumb(title=_("Report Builder"), top_level=True, request=request)
         return render(request, self.get_template(), self.get_context(request))
 
     def get_findings(self, request: HttpRequest):
@@ -331,7 +332,7 @@ def product_endpoint_report(request, pid):
     if include_disclaimer and len(disclaimer) == 0:
         disclaimer = "Please configure in System Settings."
     generate = "_generate" in request.GET
-    add_breadcrumb(parent=product, title="Vulnerable Product Endpoints Report", top_level=False, request=request)
+    add_breadcrumb(parent=product, title=_("Vulnerable Product Endpoints Report"), top_level=False, request=request)
     report_form = ReportOptionsForm()
     template = "dojo/product_endpoint_pdf_report.html"
 
@@ -354,18 +355,18 @@ def product_endpoint_report(request, pid):
                            "include_disclaimer": include_disclaimer,
                            "disclaimer": disclaimer,
                            "user": request.user,
-                           "title": "Generate Report",
+                           "title": _("Generate Report"),
                            })
         raise Http404
 
-    product_tab = Product_Tab(product, "Product Endpoint Report", tab="endpoints")
+    product_tab = Product_Tab(product, _("Product Endpoint Report"), tab="endpoints")
     return render(request,
                   "dojo/request_endpoint_report.html",
                   {"endpoints": paged_endpoints,
                    "filtered": endpoints,
                    "product_tab": product_tab,
                    "report_form": report_form,
-                   "name": "Vulnerable Product Endpoints",
+                   "name": _("Vulnerable Product Endpoints"),
                    })
 
 
@@ -386,7 +387,7 @@ def generate_report(request, obj, *, host_view=False):
         pass
     else:
         if obj is None:
-            msg = "No object is given to generate report for"
+            msg = _("No object is given to generate report for")
             raise Exception(msg)
         msg = f"Report cannot be generated for object of type {type(obj).__name__}"
         raise Exception(msg)
@@ -405,7 +406,7 @@ def generate_report(request, obj, *, host_view=False):
     report_name = str(obj)
     filter_string_matching = get_system_setting("filter_string_matching", False)
     report_finding_filter_class = ReportFindingFilterWithoutObjectLookups if filter_string_matching else ReportFindingFilter
-    add_breadcrumb(title="Generate Report", top_level=False, request=request)
+    add_breadcrumb(title=_("Generate Report"), top_level=False, request=request)
 
     if isinstance(obj, Product_Type):
         product_type = obj
@@ -495,9 +496,9 @@ def generate_report(request, obj, *, host_view=False):
         engagement = obj
         findings = report_finding_filter_class(request.GET, engagement=engagement,
                                        queryset=prefetch_related_findings_for_report(Finding.objects.filter(test__engagement=engagement)))
-        report_name = "Engagement Report: " + str(engagement)
+        report_name = _("Engagement Report: %(name)s") % {"name": str(engagement)}
         template = "dojo/engagement_pdf_report.html"
-        report_title = "Engagement Report"
+        report_title = _("Engagement Report")
 
         ids = findings.qs.values_list("id", flat=True)
         tests = Test.objects.filter(finding__id__in=ids).distinct()
@@ -529,8 +530,8 @@ def generate_report(request, obj, *, host_view=False):
         findings = report_finding_filter_class(request.GET, engagement=test.engagement,
                                        queryset=prefetch_related_findings_for_report(Finding.objects.filter(test=test)))
         template = "dojo/test_pdf_report.html"
-        report_name = "Test Report: " + str(test)
-        report_title = "Test Report"
+        report_name = _("Test Report: %(name)s") % {"name": str(test)}
+        report_title = _("Test Report")
 
         context = {"test": test,
                    "report_name": report_name,
@@ -551,14 +552,14 @@ def generate_report(request, obj, *, host_view=False):
     elif isinstance(obj, Endpoint):
         endpoint = obj
         if host_view:
-            report_name = "Endpoint Host Report: " + endpoint.host
+            report_name = _("Endpoint Host Report: %(name)s") % {"name": endpoint.host}
             endpoints = Endpoint.objects.filter(host=endpoint.host,
                                                 product=endpoint.product).distinct()
-            report_title = "Endpoint Host Report"
+            report_title = _("Endpoint Host Report")
         else:
-            report_name = "Endpoint Report: " + str(endpoint)
+            report_name = _("Endpoint Report: %(name)s") % {"name": str(endpoint)}
             endpoints = Endpoint.objects.filter(pk=endpoint.id).distinct()
-            report_title = "Endpoint Report"
+            report_title = _("Endpoint Report")
         template = "dojo/endpoint_pdf_report.html"
         findings = report_finding_filter_class(request.GET,
                                     queryset=prefetch_related_findings_for_report(Finding.objects.filter(endpoints__in=endpoints)))
@@ -588,11 +589,11 @@ def generate_report(request, obj, *, host_view=False):
                 queryset=Location.objects.prefetch_related("url").filter(url__host=endpoint.url.host),
                 user=request.user,
             ).distinct()
-            report_title = "Endpoint Host Report"
+            report_title = _("Endpoint Host Report")
         else:
-            report_name = "Endpoint Report: " + str(endpoint)
+            report_name = _("Endpoint Report: %(name)s") % {"name": str(endpoint)}
             endpoints = Location.objects.filter(id=endpoint.id).distinct()
-            report_title = "Endpoint Report"
+            report_title = _("Endpoint Report")
         template = "dojo/endpoint_pdf_report.html"
         # Reduce the finding queryset to the requesting user's product scope --
         # a shared Location's auth check passes for any associated product the
@@ -625,9 +626,9 @@ def generate_report(request, obj, *, host_view=False):
 
     elif type(obj).__name__ in {"QuerySet", "CastTaggedQuerySet", "TagulousCastTaggedQuerySet"}:
         findings = report_finding_filter_class(request.GET, queryset=prefetch_related_findings_for_report(obj).distinct())
-        report_name = "Finding"
+        report_name = _("Finding")
         template = "dojo/finding_pdf_report.html"
-        report_title = "Finding Report"
+        report_title = _("Finding Report")
 
         context = {"findings": findings.qs.distinct().order_by("numerical_severity"),
                    "report_name": report_name,
@@ -681,10 +682,10 @@ def generate_report(request, obj, *, host_view=False):
 
     product_tab = None
     if engagement:
-        product_tab = Product_Tab(engagement.product, title="Engagement Report", tab="engagements")
+        product_tab = Product_Tab(engagement.product, title=_("Engagement Report"), tab="engagements")
         product_tab.setEngagement(engagement)
     elif test:
-        product_tab = Product_Tab(test.engagement.product, title="Test Report", tab="engagements")
+        product_tab = Product_Tab(test.engagement.product, title=_("Test Report"), tab="engagements")
         product_tab.setEngagement(test.engagement)
     elif product:
         product_tab = Product_Tab(product, title=str(labels.ASSET_REPORT_LABEL), tab="findings")
@@ -692,9 +693,9 @@ def generate_report(request, obj, *, host_view=False):
         # TODO: Delete this after the move to Locations
         if not locations_enabled():
             if host_view:
-                product_tab = Product_Tab(endpoint.product, title="Endpoint Host Report", tab="endpoints")
+                product_tab = Product_Tab(endpoint.product, title=_("Endpoint Host Report"), tab="endpoints")
             else:
-                product_tab = Product_Tab(endpoint.product, title="Endpoint Report", tab="endpoints")
+                product_tab = Product_Tab(endpoint.product, title=_("Endpoint Report"), tab="endpoints")
 
     return render(request, "dojo/request_report.html",
                   {"product_type": product_type,
@@ -722,7 +723,7 @@ def get_list_index(full_list, index):
 def get_findings(request):
     url = request.META.get("QUERY_STRING")
     if not url:
-        msg = "Please use the report button when viewing findings"
+        msg = _("Please use the report button when viewing findings")
         raise Http404(msg)
     url = url.removeprefix("url=")
 
@@ -764,19 +765,19 @@ def get_findings(request):
     filter_name = None
     if view:
         if view == "open":
-            filter_name = "Open"
+            filter_name = _("Open")
         elif view == "inactive":
-            filter_name = "Inactive"
+            filter_name = _("Inactive")
         elif view == "verified":
-            filter_name = "Verified"
+            filter_name = _("Verified")
         elif view == "closed":
-            filter_name = "Closed"
+            filter_name = _("Closed")
         elif view == "accepted":
-            filter_name = "Accepted"
+            filter_name = _("Accepted")
         elif view == "out_of_scope":
-            filter_name = "Out of Scope"
+            filter_name = _("Out of Scope")
         elif view == "false_positive":
-            filter_name = "False Positive"
+            filter_name = _("False Positive")
 
     obj = pid = eid = tid = None
     if obj_id:
@@ -829,14 +830,14 @@ class QuickReportView(View):
                 test = obj
 
         return render(request, self.get_template(), {
-                        "report_name": "Finding Report",
+                        "report_name": _("Finding Report"),
                         "product": product,
                         "engagement": engagement,
                         "test": test,
                         "findings": findings,
                         "user": request.user,
                         "team_name": behaviour_team_name(),
-                        "title": "Finding Report",
+                        "title": _("Finding Report"),
                         "user_id": request.user.id,
                   })
 
@@ -960,7 +961,7 @@ class CSVExportView(View):
                     fields.append(value)
                 except Exception as exc:
                     logger.error("Error in attribute: " + str(exc))
-                    fields.append("Value not supported")
+                    fields.append(_("Value not supported"))
                     continue
             fields.extend((
                 finding.test.title,
@@ -1048,7 +1049,7 @@ class ExcelExportView(View):
         workbook = Workbook()
         workbook.iso_dates = True
         worksheet = workbook.active
-        worksheet.title = "Findings"
+        worksheet.title = _("Findings")
         self.worksheet = worksheet
         font_bold = Font(bold=True)
         self.font_bold = font_bold
@@ -1102,7 +1103,7 @@ class ExcelExportView(View):
                     col_num += 1
                 except Exception as exc:
                     logger.warning(f"Error in attribute: {key}" + str(exc))
-                    worksheet.cell(row=row_num, column=col_num, value="Value not supported")
+                    worksheet.cell(row=row_num, column=col_num, value=_("Value not supported"))
                     col_num += 1
                     continue
             worksheet.cell(row=row_num, column=col_num, value=finding.test.test_type.name)

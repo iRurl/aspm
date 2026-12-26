@@ -14,7 +14,7 @@
     {% if risk_acceptance.is_expired %}
         <div class="danger-zone panel panel-danger">
             <div class="panel-heading">
-                <h3><i class="fa-solid fa-hourglass-end dd-card-icon" aria-hidden="true"></i>Expired</h3>
+                <h3><i class="fa-solid fa-hourglass-end dd-card-icon" aria-hidden="true"></i>{% trans "Expired" %}</h3>
             </div>
         </div>
     {% endif %}
@@ -36,7 +36,7 @@
                 {% include "dojo/form_fields.html" with form=risk_acceptance_form %}
                 <div class="form-group">
                     <div class="col-sm-offset-2 col-sm-10">
-                        <input class="btn" type="submit" value="Save"/>
+                        <input class="btn" type="submit" value="{% trans "Save" %}"/>
                     </div>
                 </div>
             </form>
@@ -46,7 +46,7 @@
             <div class="panel-heading tight">
                 <div class="clearfix">
                     <h3 class="pull-left">
-                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>{% trans "Risk Acceptance" %} <small>added by {{ risk_acceptance.owner.get_full_name }}, Updated {{ risk_acceptance.updated|naturaltime|default_if_none:"" }}, Created {{ risk_acceptance.created|naturaltime|default_if_none:"" }}</small>
+                        <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>{% trans "Risk Acceptance" %} <small>{% trans "added by" %} {{ risk_acceptance.owner.get_full_name }}, {% trans "Updated" %} {{ risk_acceptance.updated|naturaltime|default_if_none:"" }}, {% trans "Created" %} {{ risk_acceptance.created|naturaltime|default_if_none:"" }}</small>
                     </h3>
 
                     <div class="dropdown pull-right">
@@ -64,28 +64,28 @@
             <div class="table-responsive">
                 <table class="table-striped table table-condensed table-hover centered">
                     <tr>
-                        <th>Date</th>
+                        <th>{% trans "Date" %}</th>
                         <th>{% trans "Accepted By" %}</th>
-                        <th>Name</th>
-                        <th>Decision</th>
+                        <th>{% trans "Name" %}</th>
+                        <th>{% trans "Decision" %}</th>
                         <!-- <th>Decision Details</th> -->
-                        <th>Expiration</th>
+                        <th>{% trans "Expiration" %}</th>
                         <th>{% trans "Expiration handled" %}</th>
-                        <th>Findings</th>
-                        <th>Proof</th>
-                        <th>Reactivate
-                            <i class="fa-solid fa-circle-question has-popover" data-content="Reactivate findings when risk acceptance expires?">
+                        <th>{% trans "Findings" %}</th>
+                        <th>{% trans "Proof" %}</th>
+                        <th>{% trans "Reactivate" %}
+                            <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "Reactivate findings when risk acceptance expires?" %}">
                             </i>
                         </th>
                         <th>{% trans "Restart SLA" %}
-                            <i class="fa-solid fa-circle-question has-popover" data-content="Restart SLA for findings when risk acceptance expires?">
+                            <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "Restart SLA for findings when risk acceptance expires?" %}">
                             </i>
                         </th>
                         <th>{% trans "Restore Verified" %}
-                            <i class="fa-solid fa-circle-question has-popover" data-content="Mark reactivated findings Verified when risk acceptance expires?">
+                            <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "Mark reactivated findings Verified when risk acceptance expires?" %}">
                             </i>
                         </th>
-                        <th>Owner</th>
+                        <th>{% trans "Owner" %}</th>
                     </tr>
                     <tr>
                         <td>{{ risk_acceptance.created|date }}</td>
@@ -97,7 +97,7 @@
                             {% if risk_acceptance.expiration_date %}
                                 {{ risk_acceptance.expiration_date|date }}
                             {% else %}
-                                Never
+                                {% trans "Never" %}
                             {% endif %}
                         </td>
                         <td>{{ risk_acceptance.expiration_date_handled|date }}</td>
@@ -105,7 +105,7 @@
                         {% if risk_acceptance.filename %}
                             <td><a href="{% url 'download_risk_acceptance' eng.id risk_acceptance.id %}">{{ risk_acceptance.filename }}</a></td>
                         {% else %}
-                            <td>No</a></td>
+                            <td>{% trans "No" %}</a></td>
                         {% endif %}
                         <td>
                             {{ risk_acceptance.reactivate_expired }}
@@ -129,10 +129,10 @@
             <table class="table table-condensed">
                 <thead>
                     <tr>
-                        <th>Recommendation</th>
-                        <th>Details</th>
-                        <th>Decision</th>
-                        <th>Details</th>
+                        <th>{% trans "Recommendation" %}</th>
+                        <th>{% trans "Details" %}</th>
+                        <th>{% trans "Decision" %}</th>
+                        <th>{% trans "Details" %}</th>
                     <tr>
                 </thead>
                 <tbody>
@@ -163,12 +163,12 @@
             <table id="open_findings" class="table table-condensed table-striped">
                 <thead>
                 <tr>
-                    <th>Severity</th>
-                    <th>EPSS Score / Percentile</th>
-                    <th>Name</th>
-                    <th>Date</th>
-                    <th>Active</th>
-                    <th>Actions</th>
+                    <th>{% trans "Severity" %}</th>
+                    <th>{% trans "EPSS Score / Percentile" %}</th>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Active" %}</th>
+                    <th>{% trans "Actions" %}</th>
                 </thead>
                 <tbody>
                 {% for finding in accepted_findings %}
@@ -194,10 +194,10 @@
                                     {% csrf_token %}
                                     <input type="hidden" name="remove_finding_id" value="{{ finding.id }}"/>
                                     <input class="btn btn-sm btn-warning" type="submit" name="remove_finding"
-                                           value="Remove"/>
+                                           value="{% trans "Remove" %}"/>
                                 </form>
                             {% else %}
-                                Not Authorized
+                                {% trans "Not Authorized" %}
                             {% endif %}
                             </td>
                     </tr>
@@ -230,7 +230,7 @@
                 </div>
                 <div class="form-group">
                     <div class="col-sm-offset-2 col-sm-10">
-                        <input class="btn" name="add_findings" type="submit" value="Add Selected Findings"/>
+                        <input class="btn" name="add_findings" type="submit" value="{% trans "Add Selected Findings" %}"/>
                     </div>
                 </div>
             </form>
@@ -246,7 +246,7 @@
             <tr>
                 <th>{% trans "Current File" %}</th>
                 <th>{% trans "Date Added" %}</th>
-                <th>Actions</th>
+                <th>{% trans "Actions" %}</th>
             </thead>
             <tbody>
             <tr>
@@ -268,13 +268,13 @@
                                 <input type="hidden" name="replace_file" value="Replace File"/>
                             </form>
                         {% else %}
-                            Not Authorized
+                            {% trans "Not Authorized" %}
                         {% endif %}
                     </td>
                 {% else %}
-                    <td>None</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td>{% trans "None" %}</td>
+                    <td>{% trans "None" %}</td>
+                    <td>{% trans "None" %}</td>
                 {% endif %}
             </tr>
             </tbody>
@@ -283,16 +283,16 @@
 
     <div class="panel panel-default">
         <div class="panel-heading">
-            <h3><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>Notes</h3>
+            <h3><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>{% trans "Notes" %}</h3>
         </div>
         {% if notes %}
             <table id="notes" class="tablesorter-bootstrap table table-condensed table-striped">
                 <thead>
                 <tr>
-                    <th>User</th>
-                    <th>Date</th>
-                    <th>Note</th>
-                    <th>Actions</th>
+                    <th>{% trans "User" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Note" %}</th>
+                    <th>{% trans "Actions" %}</th>
                 </thead>
                 <tbody>
                 {% for note in notes %}
@@ -312,10 +312,10 @@
                                     {% csrf_token %}
                                     <input type="hidden" name="delete_note_id" value="{{ note.id }}"/>
                                     <input class="btn btn-sm btn-danger" type="submit" name="delete_note"
-                                           value="Delete"/>
+                                           value="{% trans "Delete" %}"/>
                                 </form>
                             {% else %}
-                                Not Authorized
+                                {% trans "Not Authorized" %}
                             {% endif %}
                         </td>
                     </tr>
@@ -331,7 +331,7 @@
             {% include "dojo/form_fields.html" with form=note_form %}
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
-                    <input class="btn" type="submit" value="Add Note"/>
+                    <input class="btn" type="submit" value="{% trans "Add Note" %}"/>
                 </div>
             </div>
         </form>
@@ -409,15 +409,15 @@
                     scrollY: '30vh',
                     columns: [
                         { title: '' },
-                        { title: 'ID' },
-                        { title: 'Severity' },
-                        { title: 'Name' },
-                        { title: 'CWE' },
-                        { title: 'Vulnerability Id' },
-                        { title: 'EPSS Score' },
-                        { title: 'EPSS Precentile' },
+                        { title: '{% trans "ID" %}' },
+                        { title: '{% trans "Severity" %}' },
+                        { title: '{% trans "Name" %}' },
+                        { title: '{% trans "CWE" %}' },
+                        { title: '{% trans "Vulnerability Id" %}' },
+                        { title: '{% trans "EPSS Score" %}' },
+                        { title: '{% trans "EPSS Percentile" %}' },
                         { 
-                            title: 'Date', 
+                            title: '{% trans "Date" %}', 
                             render: function(data) {
                                 var date = new Date(data);
                                 var year = date.getFullYear();

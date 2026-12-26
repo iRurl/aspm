@@ -8,11 +8,11 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-infinity dd-card-icon" aria-hidden="true"></i>CI/CD Infrastructure
+                        <i class="fa-solid fa-infinity dd-card-icon" aria-hidden="true"></i>{% trans "CI/CD Infrastructure" %}
                         <div class="dropdown pull-right">
                             {% if "dojo.add_cicdinfrastructure"|has_configuration_permission:request %}
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
-                                    data-toggle="dropdown" aria-expanded="true" aria-label="CI/CD infrastructure options">
+                                    data-toggle="dropdown" aria-expanded="true" aria-label="{% trans "CI/CD infrastructure options" %}">
                                 <span class="fa-solid fa-server"></span>
                                 <span class="caret"></span>
                             </button>
@@ -20,7 +20,7 @@
                                 aria-labelledby="dropdownMenu1">
                                     <li role="presentation">
                                         <a href="{% url 'add_cicd_infrastructure' %}">
-                                            <i class="fa-solid fa-plus"></i> Add CI/CD Infrastructure
+                                            <i class="fa-solid fa-plus"></i> {% trans "Add CI/CD Infrastructure" %}
                                         </a>
                                     </li>
                             </ul>
@@ -35,11 +35,11 @@
                            class="tablesorter-bootstrap table table-condensed table-striped">
                         <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Description</th>
+                            <th>{% trans "Name" %}</th>
+                            <th>{% trans "Description" %}</th>
                             <th>URL</th>
-                            <th>Type</th>
-                            <th>Actions</th>
+                            <th>{% trans "Type" %}</th>
+                            <th>{% trans "Actions" %}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -63,7 +63,7 @@
                                 </td>
                                 <td>
                                     {% if "dojo.delete_cicdinfrastructure"|has_configuration_permission:request %}
-                                        <a href="{% url 'delete_cicd_infrastructure' conf.id %}" class="btn btn-xs" title="Delete">
+                                        <a href="{% url 'delete_cicd_infrastructure' conf.id %}" class="btn btn-xs" title="{% trans "Delete" %}">
                                             <i class="fa-solid fa-trash"></i>
                                         </a>
                                     {% endif %}
@@ -74,7 +74,7 @@
                     </table>
                 </div>
             {% else %}
-                <p class="text-center">No CI/CD infrastructure found.</p>
+                <p class="text-center">{% trans "No CI/CD infrastructure found." %}</p>
             {% endif %}
         </div>
     </div>

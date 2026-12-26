@@ -54,7 +54,7 @@ def view_finding_group(request, fgid):
         pid = finding_group.test.engagement.product.id
         product = get_object_or_404(Product, id=pid)
         user_has_permission_or_403(request.user, product, "view")
-        product_tab = Product_Tab(product, title="Findings", tab="findings")
+        product_tab = Product_Tab(product, title=_("Findings"), tab="findings")
         jira_project = jira_services.get_project(product)
         github_config = GITHUB_PKey.objects.filter(product=pid).first()
         findings_filter = finding_filter_class(request.GET, findings, user=request.user, pid=pid)
@@ -152,7 +152,7 @@ def delete_finding_group(request, fgid):
         collector = NestedObjects(using=DEFAULT_DB_ALIAS)
         collector.collect([finding_group])
         rels = collector.nested()
-    product_tab = Product_Tab(finding_group.test.engagement.product, title="Product", tab="settings")
+    product_tab = Product_Tab(finding_group.test.engagement.product, title=_("Product"), tab="settings")
 
     return render(request, "dojo/delete_finding_group.html", {
         "finding_group": finding_group,
@@ -210,7 +210,7 @@ def push_to_jira(request, fgid):
             messages.add_message(
                 request,
                 messages.SUCCESS,
-                message="Action queued to create or update linked JIRA issue, check alerts for background errors.",
+                message=_("Action queued to create or update linked JIRA issue, check alerts for background errors."),
                 extra_tags="alert-success")
         else:
             messages.add_message(
@@ -309,7 +309,7 @@ class ListFindingGroups(View):
             "finding_groups": paginated_finding_groups,
         }
 
-        add_breadcrumb(title="Finding Group", top_level=not request.GET, request=request)
+        add_breadcrumb(title=_("Finding Group"), top_level=not request.GET, request=request)
         return render(request, self.get_template(), context)
 
 

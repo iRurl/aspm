@@ -49,7 +49,7 @@ def view_objects(request, pid):
     product = get_object_or_404(Product, id=pid)
     object_queryset = Objects_Product.objects.filter(product=pid).order_by("path", "folder", "artifact")
 
-    product_tab = Product_Tab(product, title="Tracked Files, Paths and Artifacts", tab="settings")
+    product_tab = Product_Tab(product, title=_("Tracked Files, Paths and Artifacts"), tab="settings")
     return render(request,
                   "dojo/view_objects.html",
                   {
@@ -78,7 +78,7 @@ def edit_object(request, pid, ttid):
     else:
         tform = ObjectSettingsForm(instance=object_prod)
 
-    product_tab = Product_Tab(product, title="Edit Tracked Files", tab="settings")
+    product_tab = Product_Tab(product, title=_("Edit Tracked Files"), tab="settings")
     return render(request,
                   "dojo/edit_object.html",
                   {
@@ -103,7 +103,7 @@ def delete_object(request, pid, ttid):
         return HttpResponseRedirect(reverse("view_objects", args=(pid,)))
     tform = DeleteObjectsSettingsForm(instance=object_prod)
 
-    product_tab = Product_Tab(product, title="Delete Tracked File", tab="settings")
+    product_tab = Product_Tab(product, title=_("Delete Tracked File"), tab="settings")
     return render(request,
                   "dojo/delete_object.html",
                   {

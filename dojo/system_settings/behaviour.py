@@ -278,12 +278,12 @@ def jira_timeout() -> tuple:
 
 
 DEFAULT_JIRA_ISSUE_TYPES = (
-    ("Task", "Task"),
-    ("Story", "Story"),
-    ("Epic", "Epic"),
-    ("Spike", "Spike"),
-    ("Bug", "Bug"),
-    ("Security", "Security"),
+    ("Task", _("Task")),
+    ("Story", _("Story")),
+    ("Epic", _("Epic")),
+    ("Spike", _("Spike")),
+    ("Bug", _("Bug")),
+    ("Security", _("Security")),
 )
 
 

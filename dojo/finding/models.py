@@ -19,7 +19,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.html import escape
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
 from django_tagulous.models import TagField
 from titlecase import titlecase
@@ -1665,11 +1665,11 @@ class Finding_CWE(models.Model):
 
 class Finding_Group(TimeStampedModel):
 
-    GROUP_BY_OPTIONS = [("component_name", "Component Name"),
-                        ("component_name+component_version", "Component Name + Version"),
-                        ("file_path", "File path"),
-                        ("finding_title", "Finding Title"),
-                        ("vuln_id_from_tool", "Vulnerability ID from Tool")]
+    GROUP_BY_OPTIONS = [("component_name", _("Component Name")),
+                        ("component_name+component_version", _("Component Name + Version")),
+                        ("file_path", _("File path")),
+                        ("finding_title", _("Finding Title")),
+                        ("vuln_id_from_tool", _("Vulnerability ID from Tool"))]
 
     name = models.CharField(max_length=255, blank=False, null=False)
     test = models.ForeignKey("dojo.Test", on_delete=models.CASCADE)
@@ -1762,8 +1762,8 @@ class Finding_Template(models.Model):
     cve = models.CharField(max_length=50,
                            null=True,
                            blank=False,
-                           verbose_name="Vulnerability Id",
-                           help_text="An id of a vulnerability in a security advisory associated with this finding. Can be a Common Vulnerabilities and Exposures (CVE) or from other sources.")
+                           verbose_name=_("Vulnerability Id"),
+                           help_text=_("An id of a vulnerability in a security advisory associated with this finding. Can be a Common Vulnerabilities and Exposures (CVE) or from other sources."))
     cvssv3 = models.TextField(help_text=_("Common Vulnerability Scoring System version 3 (CVSSv3) score associated with this finding."), validators=[cvss3_validator], max_length=117, null=True, verbose_name=_("CVSS v3 vector"))
     cvssv3_score = models.FloatField(null=True, blank=True, help_text=_("CVSSv3 score"))
     cvssv4 = models.TextField(help_text=_("Common Vulnerability Scoring System version 4 (CVSS4) score associated with this finding."), validators=[cvss4_validator], max_length=255, null=True, verbose_name=_("CVSS4 vector"))

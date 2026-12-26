@@ -11,9 +11,9 @@
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
                         <i class="fa-solid fa-bell dd-card-icon" aria-hidden="true"></i>{% trans "Notification Webhook List" %}<div class="dropdown pull-right">
-                            <button id="show-filters" name="show filter" aria-label="show filter" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
+                            <button id="show-filters" name="show filter" aria-label="{% trans "show filter" %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             {% if "dojo.add_notification_webhook"|has_configuration_permission:request %}
-                            <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" name="show filter" aria-label="show filter"
+                            <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1" name="show filter" aria-label="{% trans "show filter" %}"
                                   data-toggle="dropdown" aria-expanded="true">
                               <span class="fa-solid fa-screwdriver-wrench"></span>
                               <span class="caret"></span>
@@ -46,9 +46,9 @@
                         <tr>
                             <th>{% dojo_sort request 'Notification Webhook Name' 'name' 'asc' %}</th>
                             <th>URL</th>
-                            <th>Status</th>
-                            <th>Note</th>
-                            <th>Owner</th>
+                            <th>{% trans "Status" %}</th>
+                            <th>{% trans "Note" %}</th>
+                            <th>{% trans "Owner" %}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -58,22 +58,22 @@
                               <td><a>{{ nwh.url }}</a></td>
                               <td><a>{{ nwh.get_status_display }}
                                 {% if nwh.first_error or nwh.last_error %}
-                                    <i class="fa-solid fa-circle-question has-popover" data-content="First error: {{ nwh.first_error | display_date_with_secs }}, Last error: {{ nwh.last_error | display_date_with_secs }}"></i>
+                                    <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "First error:" %} {{ nwh.first_error | display_date_with_secs }}, {% trans "Last error:" %} {{ nwh.last_error | display_date_with_secs }}"></i>
                                 {% endif %}    
                               </a></td>
                               <td><a>{{ nwh.note }}</a></td>
-                              <td><a>{% if nwh.owner %}<a class="" href="{% url 'view_user' nwh.owner.id %}">{{ nwh.owner }}</a>{% else %}System Webhook{% endif %}</a></td>
+                              <td><a>{% if nwh.owner %}<a class="" href="{% url 'view_user' nwh.owner.id %}">{{ nwh.owner }}</a>{% else %}{% trans "System Webhook" %}{% endif %}</a></td>
                               {% if "dojo.edit_notification_webhook"|has_configuration_permission:request %}
                                 <td>
                                     <div class="centered">
                                         <div class="btn-group" role="group">
                                             <a class="btn btn-sm btn-warning"
                                                href="{% url 'edit_notification_webhook' nwh.id %}">
-                                                <i class="fa-solid fa-file"></i> Edit / activate / deactivate
+                                                <i class="fa-solid fa-file"></i> {% trans "Edit / activate / deactivate" %}
                                             </a>
                                             <a class="btn btn-sm btn-danger"
                                                href="{% url 'delete_notification_webhook' nwh.id %}">
-                                                <i class="fa-solid fa-trash"></i> Delete
+                                                <i class="fa-solid fa-trash"></i> {% trans "Delete" %}
                                             </a>
                                         </div>
                                     </div>

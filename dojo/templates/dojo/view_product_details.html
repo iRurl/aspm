@@ -114,23 +114,23 @@
       <tbody>
         <tr>
           <td class="col-sm-2 bg-vuln-critical vuln-count text-center">
-              <a aria-label="{{ critical }} critical findings" href="{% url 'product_open_findings' prod.id %}?severity=Critical" style="color:inherit;text-decoration:none">{{ critical }}<span class="hidden-xs"><br>
+              <a aria-label="{% blocktrans with count=critical %}{{ count }} critical findings{% endblocktrans %}" href="{% url 'product_open_findings' prod.id %}?severity=Critical" style="color:inherit;text-decoration:none">{{ critical }}<span class="hidden-xs"><br>
               <small>{% trans "CRITICAL" %}</small></span></a>
           </td>
           <td class="col-sm-2 bg-vuln-high vuln-count text-center">
-              <a aria-label="{{ high }} high severity findings" href="{% url 'product_open_findings' prod.id %}?severity=High" style="color:inherit;text-decoration:none">{{ high }}<span class="hidden-xs"><br>
+              <a aria-label="{% blocktrans with count=high %}{{ count }} high severity findings{% endblocktrans %}" href="{% url 'product_open_findings' prod.id %}?severity=High" style="color:inherit;text-decoration:none">{{ high }}<span class="hidden-xs"><br>
               <small>{% trans "HIGH" %}</small></span></a>
           </td>
           <td class="col-sm-2 bg-vuln-medium vuln-count text-center">
-              <a aria-label="{{ medium }} medium severity findings" href="{% url 'product_open_findings' prod.id %}?severity=Medium" style="color:inherit;text-decoration:none">{{ medium }}<span class="hidden-xs"><br>
+              <a aria-label="{% blocktrans with count=medium %}{{ count }} medium severity findings{% endblocktrans %}" href="{% url 'product_open_findings' prod.id %}?severity=Medium" style="color:inherit;text-decoration:none">{{ medium }}<span class="hidden-xs"><br>
               <small>{% trans "MEDIUM" %}</small></span></a>
           </td>
           <td class="col-sm-2 bg-vuln-low vuln-count text-center">
-              <a aria-label="{{ low }} low severity findings" href="{% url 'product_open_findings' prod.id %}?severity=Low" style="color:inherit;text-decoration:none">{{ low }}<span class="hidden-xs"><br>
+              <a aria-label="{% blocktrans with count=low %}{{ count }} low severity findings{% endblocktrans %}" href="{% url 'product_open_findings' prod.id %}?severity=Low" style="color:inherit;text-decoration:none">{{ low }}<span class="hidden-xs"><br>
               <small>{% trans "LOW" %}</small></span></a>
           </td>
           <td class="col-sm-2 bg-vuln-info vuln-count text-center">
-              <a aria-label="{{ info }} info severity findings" href="{% url 'product_open_findings' prod.id %}?severity=Info" style="color:inherit;text-decoration:none">{{ info }}<span class="hidden-xs"><br>
+              <a aria-label="{% blocktrans with count=info %}{{ count }} info severity findings{% endblocktrans %}" href="{% url 'product_open_findings' prod.id %}?severity=Info" style="color:inherit;text-decoration:none">{{ info }}<span class="hidden-xs"><br>
               <small>{% trans "INFO" %}</small></span></a>
           </td>
           <td class="col-sm-2 bg-muted vuln-count text-center">
@@ -414,40 +414,40 @@
       <table class="table table-striped" >
         <tbody>
           <tr>
-            <td style="width: 160px;"><strong>Critical</strong></td>
+            <td style="width: 160px;"><strong>{% trans "Critical" %}</strong></td>
             <td>
               {% if sla.enforce_critical %}
-                {{ sla.critical }} days to remediate
+                {{ sla.critical }} {% trans "days to remediate" %}
               {% else %}
                 <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
           <tr>
-            <td style="width: 160px;"><strong>High</strong></td>
+            <td style="width: 160px;"><strong>{% trans "High" %}</strong></td>
             <td>
               {% if sla.enforce_high %}
-                {{ sla.high }} days to remediate
+                {{ sla.high }} {% trans "days to remediate" %}
               {% else %}
                 <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
           <tr>
-            <td style="width: 160px;"><strong>Medium</strong></td>
+            <td style="width: 160px;"><strong>{% trans "Medium" %}</strong></td>
             <td>
               {% if sla.enforce_medium %}
-                {{ sla.medium }} days to remediate
+                {{ sla.medium }} {% trans "days to remediate" %}
               {% else %}
                 <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}
             </td>
           </tr>
           <tr>
-            <td style="width: 160px;"><strong>Low</strong></td>
+            <td style="width: 160px;"><strong>{% trans "Low" %}</strong></td>
             <td>
               {% if sla.enforce_low %}
-                {{ sla.low }} days to remediate
+                {{ sla.low }} {% trans "days to remediate" %}
               {% else %}
                 <em class="text-muted">{% trans "Not Enforced" %}</em>
               {% endif %}

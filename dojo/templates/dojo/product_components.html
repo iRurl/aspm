@@ -10,7 +10,7 @@
         <div class="panel panel-default">
             <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-table-cells-large dd-card-icon" aria-hidden="true"></i>Components
+                        <i class="fa-solid fa-table-cells-large dd-card-icon" aria-hidden="true"></i>{% trans "Components" %}
                         <div class="dropdown pull-right">
                             <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                         </div>
@@ -27,11 +27,11 @@
             <table id="components-table" class="tablesorter-bootstrap table table-condensed table-striped">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Version</th>
-                        <th class="text-center">Active</th>
-                        <th class="text-center">Duplicate</th>
-                        <th class="text-center">Total</th>
+                        <th>{% trans "Name" %}</th>
+                        <th>{% trans "Version" %}</th>
+                        <th class="text-center">{% trans "Active" %}</th>
+                        <th class="text-center">{% trans "Duplicate" %}</th>
+                        <th class="text-center">{% trans "Total" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -118,7 +118,7 @@
                 orthogonal: 'export'
             },
             filename: fileDated,
-            title: 'Product Components'
+            title: '{% trans "Product Components" %}'
         };
 
         // Mapping of table columns to objects for proper cleanup and data formatting
@@ -157,7 +157,7 @@
                     $.extend( true, {}, buttonCommon, {
                         extend: 'excel',
                         autoFilter: true,
-                        sheetName: 'Exported data',
+                        sheetName: '{% trans "Exported data" %}',
                     }),
                     $.extend( true, {}, buttonCommon, {
                         extend: 'csv'

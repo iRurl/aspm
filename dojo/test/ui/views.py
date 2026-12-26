@@ -338,7 +338,7 @@ def copy_test(request, tid):
             _("Unable to copy test, please try again."),
             extra_tags="alert-danger")
 
-    product_tab = Product_Tab(product, title="Copy Test", tab="engagements")
+    product_tab = Product_Tab(product, title=_("Copy Test"), tab="engagements")
     return render(request, "dojo/copy_object.html", {
         "source": test,
         "source_label": "Test",
@@ -497,7 +497,7 @@ class AddFindingView(View):
             finding.save()
 
             return finding, request, True
-        add_error_message_to_response("The form has errors, please correct them below.")
+        add_error_message_to_response(_("The form has errors, please correct them below."))
         add_field_errors_to_response(context["form"])
 
         return finding, request, False
@@ -695,7 +695,7 @@ def add_finding_from_template(request, tid, fid):
                     if jform.cleaned_data.get("push_to_jira"):
                         jira_services.push(new_finding)
                 else:
-                    add_error_message_to_response(f"jira form validation failed: {jform.errors}")
+                    add_error_message_to_response(_("jira form validation failed: %(errors)s") % {"errors": jform.errors})
             if "request" in form.cleaned_data or "response" in form.cleaned_data:
                 burp_rr = BurpRawRequestResponse(
                     finding=new_finding,

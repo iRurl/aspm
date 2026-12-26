@@ -18,7 +18,7 @@
         {% endif %}
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
-                <input class="btn btn-primary" name="_Finished" type="submit" value="Finished"/>
+                <input class="btn btn-primary" name="_Finished" type="submit" value="{% trans "Finished" %}"/>
             </div>
         </div>
     </form>
@@ -84,7 +84,7 @@
                 }
             });
 
-            if (!isFormValid) alert("Please fill in all the required fields (indicated by *)");
+            if (!isFormValid) alert("{% trans "Please fill in all the required fields (indicated by *)" %}");
 
             return isFormValid;
         });

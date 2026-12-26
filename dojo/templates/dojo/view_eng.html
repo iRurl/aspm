@@ -18,7 +18,7 @@
                 <div class="panel-heading">
                     <div class="clearfix">
                         <h4 class="pull-left">
-                            <i class="fa-solid fa-align-left dd-card-icon" aria-hidden="true"></i>Description
+                            <i class="fa-solid fa-align-left dd-card-icon" aria-hidden="true"></i>{% trans "Description" %}
                         </h4>
                         <div class="dropdown pull-right">
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
@@ -54,7 +54,7 @@
                                 {% endif %}
                                 <li role="presentation">
                                     <a href="{% url 'engagement_report' eng.id %}?title=&active=1&verified=1&false_p=2&duplicate=2" data-testid="report-link">
-                                    <i class="fa-solid fa-file-lines"></i> Report
+                                    <i class="fa-solid fa-file-lines"></i> {% trans "Report" %}
                                     </a>
                                 </li>
                                 <li role="presentation">
@@ -71,8 +71,7 @@
                                     <li role="separator" class="divider"></li>
                                     <li role="presentation">
                                         {% if eng.test_strategy %}
-                                            <a target="_blank" href="{{ eng.test_strategy }}"><i class="fa-solid fa-file-lines"></i> View Test
-                                            Strategy </a>
+                                            <a target="_blank" href="{{ eng.test_strategy }}"><i class="fa-solid fa-file-lines"></i> {% trans "View Test Strategy" %}</a>
                                         {% else %}
                                             <a href="{% url 'edit_engagement' eng.id %}"><i class="fa-solid fa-file-lines"></i> {% trans "Add a Test Strategy" %}</a>
                                         {% endif %}
@@ -147,7 +146,7 @@
                                     <thead>
                                         <tr>
                                             <th>{% trans "Test Type" %}</th>
-                                            <th>Network</th>
+                                            <th>{% trans "Network" %}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -176,12 +175,12 @@
                             </div>
                             <div class="panel-body">
                                 {% if eng.preset.notes %}
-                                    <strong>Notes: </strong>{{ eng.preset.notes|markdown_render }}
+                                    <strong>{% trans "Notes:" %} </strong>{{ eng.preset.notes|markdown_render }}
                                 {% else %}
                                     <small class="text-muted"><em>{% trans "No test notes found." %}</em></small>
                                 {% endif %}
                                 {% if eng.preset.scope %}
-                                    <strong>Scope: </strong>{{ eng.preset.scope|markdown_render }}
+                                    <strong>{% trans "Scope:" %} </strong>{{ eng.preset.scope|markdown_render }}
                                 {% else %}
                                     <small class="text-muted"><em>{% trans "Testing scope not specified." %}</em></small>
                                 {% endif %}
@@ -248,16 +247,16 @@
                                     <tr>
                                         {% block tests_header %}
                                         <th></th>
-                                        <th>Title / Type</th>
-                                        <th>Date</th>
-                                        <th>Lead</th>
+                                        <th>{% trans "Title / Type" %}</th>
+                                        <th>{% trans "Date" %}</th>
+                                        <th>{% trans "Lead" %}</th>
                                         <th>{% trans "Total Findings" %}</th>
-                                        <th>Active (Verified / Fixable)</th>
-                                        <th>Mitigated</th>
-                                        <th>Duplicates</th>
-                                        <th>Notes</th>
+                                        <th>{% trans "Active (Verified / Fixable)" %}</th>
+                                        <th>{% trans "Mitigated" %}</th>
+                                        <th>{% trans "Duplicates" %}</th>
+                                        <th>{% trans "Notes" %}</th>
                                         {% if 'TRACK_IMPORT_HISTORY'|setting_enabled %}
-                                            <th>Reimports</th>
+                                            <th>{% trans "Reimports" %}</th>
                                         {% endif %}
                                         {% endblock tests_header %}
                                     </tr>
@@ -272,16 +271,16 @@
                                                     <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
                                                         <li role="presentation">
                                                             <a class="" href="{% url 'view_test' test.id %}" role="menuitem">
-                                                            <i class="fa-solid fa-rectangle-list"></i> View</a>
+                                                            <i class="fa-solid fa-rectangle-list"></i> {% trans "View" %}</a>
                                                         </li>
                                                         {% if test|has_object_permission:"edit" %}
                                                             <li role="presentation">
                                                                 <a class="" href="{% url 'edit_test' test.id %}" role="menuitem">
-                                                                <i class="fa-solid fa-pen-to-square"></i> Edit</a>
+                                                                <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit" %}</a>
                                                             </li>
                                                             <li role="presentation">
                                                                 <a class="" href="{% url 'copy_test' test.id %}" role="menuitem">
-                                                                <i class="fa-solid fa-copy"></i> Copy</a>
+                                                                <i class="fa-solid fa-copy"></i> {% trans "Copy" %}</a>
                                                             </li>
                                                         {% endif %}
                                                         {% if test|has_object_permission:"add" %}
@@ -314,7 +313,7 @@
                                                             <li class="divider" role="separator"></li>
                                                             <li>
                                                                 <a class="text-danger" href="{% url 'delete_test' test.id %}" role="menuitem">
-                                                                <i class="fa-solid fa-trash"></i> Delete</a>
+                                                                <i class="fa-solid fa-trash"></i> {% trans "Delete" %}</a>
                                                             </li>
                                                         {% endif %}
                                                     </ul>
@@ -323,7 +322,7 @@
                                             <td><a title="{{ test.description }}" href="{% url 'view_test' test.id %}">{{ test }}</a>
                                                 {% if test.version %}
                                                     <sup>
-                                                    <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" title="Product Version: {{ test.version }}">
+                                                    <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" title="{% blocktrans with version=test.version %}Product Version: {{ version }}{% endblocktrans %}">
                                                     {{ test.version }}</a>
                                                     </sup>
                                                 {% endif %}
@@ -347,7 +346,7 @@
                                             <td><a href="{% url 'view_test' test.id %}?duplicate=1">{{ test.count_findings_test_dups }}</a></td>
                                             <td class="nowrap">
                                                 {% if test.notes.count %}
-                                                    <a href="{% url 'view_test' test.id %}#vuln_notes" alt="{{ test.notes.count }} comment{{ test.notes.count|pluralize }}">
+                                                    <a href="{% url 'view_test' test.id %}#vuln_notes" alt="{% blocktrans count counter=test.notes.count %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktrans %}">
                                                     <i class="fa-solid fa-comment"></i> {{ test.notes.count }}
                                                     </a>
                                                 {% endif %}
@@ -378,7 +377,7 @@
                 <div id="risk" class="col-md-12">
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <h4> <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>Risk Acceptance
+                            <h4> <i class="fa-solid fa-handshake dd-card-icon" aria-hidden="true"></i>{% trans "Risk Acceptance" %}
                                 {% if eng.product.enable_full_risk_acceptance %}
                                     {% if eng|has_object_permission:"edit" %}
                                         <a title="{% trans 'Add Risk Acceptance...' %}" class="pull-right btn btn-sm btn-primary"
@@ -396,15 +395,15 @@
                                         <tr>
                                             {% block risk_acceptance_header %}
                                             <th></th>
-                                            <th>Date</th>
+                                            <th>{% trans "Date" %}</th>
                                             <th>{% trans "Accepted By" %}</th>
-                                            <th>Name</th>
-                                            <th>Decision</th>
+                                            <th>{% trans "Name" %}</th>
+                                            <th>{% trans "Decision" %}</th>
                                             <!-- <th>Decision Details</th> -->
-                                            <th>Expiration</th>
-                                            <th>Findings</th>
-                                            <th>Proof</th>
-                                            <th>Owner</th>
+                                            <th>{% trans "Expiration" %}</th>
+                                            <th>{% trans "Findings" %}</th>
+                                            <th>{% trans "Proof" %}</th>
+                                            <th>{% trans "Owner" %}</th>
                                             {% endblock risk_acceptance_header %}
                                         </tr>
                                     </thead>
@@ -439,17 +438,17 @@
                                                     {% if risk_acceptance.expiration_date %}
                                                         {{ risk_acceptance.expiration_date|date }}
                                                     {% else %}
-                                                        Never
+                                                        {% trans "Never" %}
                                                     {% endif %}
                                                 </td>
                                                 <td><a href="{% url 'view_risk_acceptance' eng.id risk_acceptance.id %}">{{ risk_acceptance.accepted_findings_count }}</a></td>
                                                 {% if risk_acceptance.filename %}
-                                                    <td><a href="{% url 'download_risk_acceptance' eng.id risk_acceptance.id %}">Yes</a>
+                                                    <td><a href="{% url 'download_risk_acceptance' eng.id risk_acceptance.id %}">{% trans "Yes" %}</a>
                                                         &nbsp;<i style="position:absolute;" class="fa has-popover fa-info-circle" title="{% trans 'Uploaded proof' %}"
                                                             data-content="{{ risk_acceptance.filename }}"></i>
                                                     </td>
                                                 {% else %}
-                                                    <td>No</a></td>
+                                                    <td>{% trans "No" %}</a></td>
                                                 {% endif %}
                                                 <td>{{ risk_acceptance.owner.get_full_name }}</td>
                                                 {% endblock risk_acceptances %}
@@ -477,7 +476,7 @@
                     {% if eng.engagement_type == "Interactive" and system_settings.enable_checklists %}
                         <div class="panel panel-default">
                             <div class="panel-heading">
-                                <h4> <i class="fa-solid fa-list-check dd-card-icon" aria-hidden="true"></i>Checklist<span class="pull-right">
+                                <h4> <i class="fa-solid fa-list-check dd-card-icon" aria-hidden="true"></i>{% trans "Checklist" %}<span class="pull-right">
                                     &nbsp;
                                     <a name="collapsible" data-toggle="collapse" href="#add_feat_check_list">
                                     <i class="fa-solid fa-chevron-down"></i></a></span>
@@ -501,14 +500,14 @@
                                             <table class="tablesorter-bootstrap table table-condensed table-striped">
                                                 <thead>
                                                     <tr>
-                                                        <th>Session</th>
-                                                        <th>Encryption</th>
-                                                        <th>Configuration</th>
-                                                        <th>Authentication</th>
-                                                        <th>Authorization</th>
+                                                        <th>{% trans "Session" %}</th>
+                                                        <th>{% trans "Encryption" %}</th>
+                                                        <th>{% trans "Configuration" %}</th>
+                                                        <th>{% trans "Authentication" %}</th>
+                                                        <th>{% trans "Authorization" %}</th>
                                                         <th>{% trans "Data Input" %}</th>
                                                         <th>{% trans "Sensitive Data" %}</th>
-                                                        <th>Other</th>
+                                                        <th>{% trans "Other" %}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -547,7 +546,7 @@
                     {% if system_settings.enable_questionnaires %}
                         <div class="panel panel-default">
                             <div class="panel-heading">
-                                <h4><i class="fa-solid fa-clipboard-list dd-card-icon" aria-hidden="true"></i>Questionnaires<span class="pull-right">
+                                <h4><i class="fa-solid fa-clipboard-list dd-card-icon" aria-hidden="true"></i>{% trans "Questionnaires" %}<span class="pull-right">
                                     &nbsp;
                                     <a name="collapsible" data-toggle="collapse" href="#add_feat_survey">
                                     <i class="fa-solid fa-chevron-down"></i></a></span>
@@ -573,12 +572,11 @@
                                             <div class="modal-body">
                                                 <p id="questionnaireURL"></p>
                                                 <div class="alert alert-info" role="alert">
-                                                    <b>Note:</b> Only users that are authorized for {{ eng.product}} will be allowed to answer
-                                                    this questionnaire.
+                                                    <b>{% trans "Note:" %}</b> {% blocktrans with product=eng.product %}Only users that are authorized for {{ product }} will be allowed to answer this questionnaire.{% endblocktrans %}
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-primary" onclick="this.closest('dialog').close()">Close</button>
+                                                <button type="button" class="btn btn-primary" onclick="this.closest('dialog').close()">{% trans "Close" %}</button>
                                             </div>
                                         </div>
                                     </dialog>
@@ -588,7 +586,7 @@
                     {% endif %}
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <h4><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>Notes<span class="pull-right">
+                            <h4><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>{% trans "Notes" %}<span class="pull-right">
                                 <a name="collapsible" data-toggle="collapse" href="#add_feat_notes">
                                 <i class="fa-solid fa-chevron-down"></i></a></span>
                             </h4>
@@ -600,7 +598,7 @@
                                     {% include "dojo/form_fields.html" with form=form %}
                                     <div class="form-group">
                                         <div class="col-sm-offset-2 col-sm-10">
-                                            <input class="btn btn-secondary" type="submit" id="add_note" label="Add Notes" value="Add Note"/>
+                                            <input class="btn btn-secondary" type="submit" id="add_note" label="Add Notes" value="{% trans "Add Note" %}"/>
                                         </div>
                                     </div>
                                 </form>
@@ -652,12 +650,12 @@
                                                     {% endif %}
                                                     <div class="row-sm-2">
                                                         <strong>{{ note.author.username }}</strong>
-                                                        <span class="text-muted">commented {{ note.date }}</span>
+                                                        <span class="text-muted">{% blocktrans with date=note.date %}commented {{ date }}{% endblocktrans %}</span>
                                                     </div>
                                                     {% if note.edited %}
                                                         <div class="row-sm-2">
                                                             <strong>{{ note.editor.username }}</strong>
-                                                            <span class="text-muted">edited {{ note.edit_time }}</span>
+                                                            <span class="text-muted">{% blocktrans with time=note.edit_time %}edited {{ time }}{% endblocktrans %}</span>
                                                         </div>
                                                     {% endif %}
                                                     {% if note.private %}
@@ -668,7 +666,7 @@
                                                 </div>
                                                 <div class="panel-body">
                                                     {% if note.note_type != None %}
-                                                        <strong>Note type : {{ note.note_type }}</strong>
+                                                        <strong>{% trans "Note type :" %} {{ note.note_type }}</strong>
                                                         <br><br>
                                                     {% endif %}
                                                     {{ note|linebreaks }}
@@ -682,7 +680,7 @@
                     </div>
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <h4><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>Files<span class="pull-right">
+                            <h4><i class="fa-solid fa-paperclip dd-card-icon" aria-hidden="true"></i>{% trans "Files" %}<span class="pull-right">
                                 &nbsp;
                                 <a data-toggle="collapse" href="#add_feat_files">
                                 <i class="fa-solid fa-chevron-down"></i></a></span>
@@ -724,11 +722,11 @@
                         {% if eng.name %}
                             {{ eng.name }}
                         {% else %}
-                            Engagement for <a href="{% url 'view_product' eng.product.id %}">{{ eng.product }}</a>
+                            {% trans "Engagement for" %} <a href="{% url 'view_product' eng.product.id %}">{{ eng.product }}</a>
                         {% endif %}
                         {% if eng.version %}
                             <sup>
-                            <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" title="Product Version: {{ eng.version }}">
+                            <a target="_blank" class="tag-label tag-version" data-toggle="tooltip" title="{% blocktrans with version=eng.version %}Product Version: {{ version }}{% endblocktrans %}">
                             {{ eng.version }}</a>
                             </sup>
                         {% endif %}
@@ -739,7 +737,7 @@
                     <table class="table table-striped">
                         <tbody>
                             <tr>
-                                <td style="width: 150px;"><strong>Status</strong></td>
+                                <td style="width: 150px;"><strong>{% trans "Status" %}</strong></td>
                                 <td>
                                     {% if eng.status == "Blocked" %}
                                         <em class="text-danger">
@@ -753,14 +751,14 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Dates</strong></td>
+                                <td><strong>{% trans "Dates" %}</strong></td>
                                 <td><a target="#" data-toggle="tooltip" title="{{ eng.target_start|date:"l, jS F Y" }} - {{ eng.target_end|date:"l, jS F Y" }}">
                                     {{ eng.target_start|date:"jS F" }} - {{ eng.target_end|date:"jS F" }}
                                     </a>
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Length</strong></td>
+                                <td><strong>{% trans "Length" %}</strong></td>
                                 <td>
                                     {{ eng.target_start|datediff_time:eng.target_end }}
                                     {% if eng.is_overdue and eng.status != 'Completed'%}
@@ -776,9 +774,9 @@
                                 <td>
                                     <strong>
                                         {% if eng.engagement_type == "Interactive" %}
-                                            Lead
+                                            {% trans "Lead" %}
                                         {% else %}
-                                            Service Account
+                                            {% trans "Service Account" %}
                                         {% endif %}
                                     </strong>
                                 </td>
@@ -788,12 +786,12 @@
                                     {% elif eng.lead %}
                                         {{ eng.lead }}
                                     {% else %}
-                                        None Assigned
+                                        {% trans "None Assigned" %}
                                     {% endif %}
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Tracker</strong></td>
+                                <td><strong>{% trans "Tracker" %}</strong></td>
                                 <td>
                                     {% if eng.tracker %}
                                         <a target="_blank" data-toggle="tooltip" title="{{ eng.tracker }}" href="{{ eng.tracker }}" alt="{% trans 'Development epic or ticket for development requirements.' %}">
@@ -804,7 +802,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Repo</strong></td>
+                                <td><strong>{% trans "Repo" %}</strong></td>
                                 <td>
                                     {% if eng.source_code_management_uri %}
                                         <a target="_blank" data-toggle="tooltip" title="{{ eng.source_code_management_uri }}" href="{{ eng.source_code_management_uri }}">
@@ -832,7 +830,7 @@
                                 <td><strong>Jira</strong></td>
                                 <td>
                                     <a href="{{ eng | jira_issue_url }}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> {{ eng | jira_key }}
-                                        <small>(epic)</small>
+                                        <small>{% trans "(epic)" %}</small>
                                     </a>
                                     {% if eng|has_object_permission:"edit" %}
                                         &nbsp;
@@ -846,22 +844,22 @@
                                     <td>
                                         <a href="{{ eng | jira_project_url }}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> {{ eng | jira_key }}
                                             {% if jira_project.engagement is not eng %}
-                                                <small>(inherited)</small>
+                                                <small>{% trans "(inherited)" %}</small>
                                             {% else %}
-                                                <small>(project)</small>
+                                                <small>{% trans "(project)" %}</small>
                                             {% endif %}
                                         </a>
                                     </td>
                                 </tr>
                             {% endif %}
                             <tr>
-                                <td><strong>Updated</strong></td>
+                                <td><strong>{% trans "Updated" %}</strong></td>
                                 <td><a target="_blank" data-toggle="tooltip" title="{{ eng.updated|default_if_none:"" }}">
                                     {{ eng.updated|naturaltime|default_if_none:"" }}</a>
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Created</strong></td>
+                                <td><strong>{% trans "Created" %}</strong></td>
                                 <td><a target="_blank" data-toggle="tooltip" title="{{ eng.created|default_if_none:"" }}">
                                     {{ eng.created|naturaltime|default_if_none:"" }}</a>
                                 </td>
@@ -875,7 +873,7 @@
                     <div class="panel panel-default-secondary">
                         <div class="panel-heading">
                             <h3 class="panel-title"><span class="fa-solid fa-server dd-card-icon" aria-hidden="true"></span>
-                                CI/CD Engagement Details
+                                {% trans "CI/CD Engagement Details" %}
                             </h3>
                         </div>
                         <div class="table-responsive">
@@ -890,7 +888,7 @@
                                         <td>{{ eng.commit_hash|notspecified|truncatechars_html:13 }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Branch/Tag</strong></td>
+                                        <td><strong>{% trans "Branch/Tag" %}</strong></td>
                                         <td>{{ eng.branch_tag|notspecified }}</td>
                                     </tr>
                                     <tr>
@@ -920,7 +918,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Orchestration</strong></td>
+                                        <td><strong>{% trans "Orchestration" %}</strong></td>
                                         <td>
                                             {% if eng.cicd_orchestration_engine %}
                                                 <a href="{% url 'edit_cicd_infrastructure' eng.cicd_orchestration_engine.id %}">{{ eng.cicd_orchestration_engine.name }}</a>
@@ -941,7 +939,7 @@
         </div>
     </div>
     <div class="protip">
-        <i class="fa-solid fa-lightbulb"></i> <strong>ProTip!</strong> Type <kbd>e</kbd> {% trans "to edit this engagement. Type" %} <kbd>i</kbd> {% trans "to import scan results or" %} <kbd>a</kbd> {% trans "to add tests." %}
+        <i class="fa-solid fa-lightbulb"></i> <strong>{% trans "ProTip!" %}</strong> {% trans "Type" %} <kbd>e</kbd> {% trans "to edit this engagement. Type" %} <kbd>i</kbd> {% trans "to import scan results or" %} <kbd>a</kbd> {% trans "to add tests." %}
     </div>
 {% endblock %}
 {% block postscript %}
@@ -990,7 +988,7 @@
 
             window.openShareModal = function(path) {
                 var host = location.protocol + '//' + window.location.host;
-                document.getElementById('questionnaireURL').textContent = 'Questionnaire URL: ' + host + path;
+                document.getElementById('questionnaireURL').textContent = '{% trans "Questionnaire URL: " %}' + host + path;
                 document.getElementById('shareQuestionnaireModal').showModal();
             }
 

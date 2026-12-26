@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 import abc
 import json
 from collections import OrderedDict
@@ -42,22 +43,22 @@ class CustomReportJsonForm(forms.Form):
         try:
             json.loads(jdata)
         except:
-            msg = "Invalid data in json"
+            msg = _("Invalid data in json")
             raise forms.ValidationError(msg)
         return jdata
 
 
 class CoverPageForm(forms.Form):
-    heading = forms.CharField(max_length=200, required=False, help_text="The main report heading.")
-    sub_heading = forms.CharField(max_length=200, required=False, help_text="The report sub heading.")
-    meta_info = forms.CharField(max_length=200, required=False, help_text="Additional metadata for this report.")
+    heading = forms.CharField(max_length=200, required=False, help_text=_("The main report heading."))
+    sub_heading = forms.CharField(max_length=200, required=False, help_text=_("The report sub heading."))
+    meta_info = forms.CharField(max_length=200, required=False, help_text=_("Additional metadata for this report."))
 
     class Meta:
         exclude = []
 
 
 class TableOfContentsForm(forms.Form):
-    heading = forms.CharField(max_length=200, required=False, initial="Table of Contents")
+    heading = forms.CharField(max_length=200, required=False, initial=_("Table of Contents"))
 
     class Meta:
         exclude = []
@@ -112,10 +113,10 @@ class Div(Widget):
 
 
 class WYSIWYGContentForm(forms.Form):
-    heading = forms.CharField(max_length=200, required=False, initial="Custom Content")
+    heading = forms.CharField(max_length=200, required=False, initial=_("Custom Content"))
     content = forms.CharField(required=False, widget=Div(attrs={"class": "editor"}))
     hidden_content = forms.CharField(widget=forms.HiddenInput(), required=True)
-    page_break_after = forms.BooleanField(required=False, help_text="Include a page break after the custom content.")
+    page_break_after = forms.BooleanField(required=False, help_text=_("Include a page break after the custom content."))
 
     class Meta:
         exclude = []
@@ -124,7 +125,7 @@ class WYSIWYGContentForm(forms.Form):
 # base Widget class others will inherit from
 class Widget:
     def __init__(self, *args, **kwargs):
-        self.title = "Base Widget"
+        self.title = _("Base Widget")
         self.form = None
         self.multiple = "false"
         self.widget_class = "widget"
@@ -141,13 +142,13 @@ class Widget:
 class PageBreak(Widget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = "Page Break"
+        self.title = _("Page Break")
         self.widget_class = "page-break"
         self.form = None
         self.multiple = "true"
 
     def get_html(self):
-        return mark_safe('<div class="report-page-break">Page Break</div>')
+        return mark_safe('<div class="report-page-break">' + str(_("Page Break")) + '</div>')
 
     def get_option_form(self):
         return mark_safe(
@@ -161,9 +162,9 @@ class PageBreak(Widget):
 class ReportOptions(Widget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = "Report Options"
+        self.title = _("Report Options")
         self.form = CustomReportOptionsForm()
-        self.extra_help = "Choose additional report options. These will apply to the overall report."
+        self.extra_help = _("Choose additional report options. These will apply to the overall report.")
         self.widget_class = "report-options"
 
     def get_html(self):
@@ -180,9 +181,9 @@ class ReportOptions(Widget):
 class CoverPage(Widget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = "Cover Page"
+        self.title = _("Cover Page")
         self.form = CoverPageForm()
-        self.help_text = "The cover page includes a page break after its content."
+        self.help_text = _("The cover page includes a page break after its content.")
         self.widget_class = "cover-page"
 
     def get_html(self):
@@ -201,10 +202,10 @@ class CoverPage(Widget):
 class TableOfContents(Widget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = "Table Of Contents"
+        self.title = _("Table Of Contents")
         self.widget_class = "table-of-contents"
         self.form = TableOfContentsForm()
-        self.help_text = "The table of contents includes a page break after its content."
+        self.help_text = _("The table of contents includes a page break after its content.")
 
     def get_html(self):
         return render_to_string("dojo/custom_html_toc.html", {"heading": self.heading})
@@ -220,7 +221,7 @@ class TableOfContents(Widget):
 class WYSIWYGContent(Widget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.title = "Custom Content"
+        self.title = _("Custom Content")
         self.widget_class = "wysiwyg-content"
         self.form = WYSIWYGContentForm()
         self.multiple = "true"
@@ -270,14 +271,14 @@ class FindingList(Widget):
 
         super().__init__(*args, **kwargs)
 
-        self.title = "Finding List"
+        self.title = _("Finding List")
         if hasattr(self.findings, "form"):
             self.form = self.findings.form
         else:
             self.form = None
         self.multiple = "true"
         self.widget_class = "finding-list"
-        self.extra_help = (
+        self.extra_help = _(
             "You can use this form to filter findings and select only the ones to be included in the report."
         )
         self.title_words = get_words_for_field(Finding, "title")
@@ -340,7 +341,7 @@ class EndpointList(Widget):
 
         super().__init__(*args, **kwargs)
 
-        self.title = "Endpoint List"
+        self.title = _("Endpoint List")
         self.form = self.endpoints.form
         self.multiple = "false"
         self.widget_class = "endpoint-list"
@@ -349,7 +350,7 @@ class EndpointList(Widget):
         else:
             self.paged_endpoints = self.endpoints
         self.multiple = "true"
-        self.extra_help = (
+        self.extra_help = _(
             "You can use this form to filter endpoints and select only the ones to be included in the report."
         )
 

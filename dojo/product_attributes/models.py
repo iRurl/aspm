@@ -17,6 +17,7 @@ Each option carries:
 * ``icon`` -- an optional Font Awesome class used by the classic UI display tags.
 * ``display_order`` -- optional ordering for the dropdown.
 """
+from django.utils.translation import gettext_lazy as _
 from django.db import models
 from django.urls import reverse
 
@@ -31,22 +32,22 @@ class ProductAttributeOption(models.Model):
     value = models.CharField(
         max_length=50,
         unique=True,
-        help_text="Stable machine value used by the API, imports and automation rules. "
-                  "Immutable once created.",
+        help_text=_("Stable machine value used by the API, imports and automation rules. "
+                  "Immutable once created."),
     )
     name = models.CharField(
         max_length=200,
-        help_text="Label shown in dropdowns and on the asset.",
+        help_text=_("Label shown in dropdowns and on the asset."),
     )
     icon = models.CharField(
         max_length=100,
         blank=True,
         default="",
-        help_text="Optional Font Awesome icon class (classic UI only).",
+        help_text=_("Optional Font Awesome icon class (classic UI only)."),
     )
     display_order = models.IntegerField(
         default=0,
-        help_text="Optional ordering for the dropdown (lower first).",
+        help_text=_("Optional ordering for the dropdown (lower first)."),
     )
 
     class Meta:

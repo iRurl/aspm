@@ -502,7 +502,7 @@ def get_jira_connection_raw(jira_server, jira_username, jira_password):
         else:
             log_jira_generic_alert("Unknown JIRA Connection Error", error_message)
 
-        add_error_message_to_response("Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. " + str(error_message))
+        add_error_message_to_response(_("Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. %(error)s") % {"error": str(error_message)})
         raise
 
     except requests.exceptions.RequestException as re:
@@ -510,7 +510,7 @@ def get_jira_connection_raw(jira_server, jira_username, jira_password):
         error_message = re.text if hasattr(re, "text") else re.message if hasattr(re, "message") else re.args[0]
         log_jira_generic_alert("Unknown JIRA Connection Error", re)
 
-        add_error_message_to_response("Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. " + str(error_message))
+        add_error_message_to_response(_("Unable to authenticate to JIRA. Please check the URL, username, password, captcha challenge, Network connection. Details in alert on top right. %(error)s") % {"error": str(error_message)})
         raise
 
     return jira
@@ -1706,7 +1706,7 @@ def close_epic(engagement_id, push_to_jira, **kwargs):
                 return False
             return True
         return None
-    add_error_message_to_response("Push to JIRA for Epic skipped because enable_engagement_epic_mapping is not checked for this engagement")
+    add_error_message_to_response(_("Push to JIRA for Epic skipped because enable_engagement_epic_mapping is not checked for this engagement"))
     return False
 
 
@@ -1967,7 +1967,7 @@ def finding_link_jira(request, finding, new_jira_issue_key):
 
     # Check to see if jira project is disabled to prevent pushing findings
     if not jira_project.enabled:
-        add_error_message_to_response("Push to JIRA for finding skipped because JIRA Project is disabled")
+        add_error_message_to_response(_("Push to JIRA for finding skipped because JIRA Project is disabled"))
         return False
 
     if not existing_jira_issue:
@@ -2001,7 +2001,7 @@ def finding_group_link_jira(request, finding_group, new_jira_issue_key):
 
     # Check to see if jira project is disabled to prevent pushing findings
     if not jira_project.enabled:
-        add_error_message_to_response("Push to JIRA for group skipped because JIRA Project is disabled")
+        add_error_message_to_response(_("Push to JIRA for group skipped because JIRA Project is disabled"))
         return False
 
     if not existing_jira_issue:

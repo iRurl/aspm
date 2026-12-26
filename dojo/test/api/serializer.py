@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django.conf import settings
 from rest_framework import serializers
 
@@ -20,15 +21,15 @@ class TestSerializer(serializers.ModelSerializer):
     # Typed fields (not ReadOnlyField) so drf-spectacular can emit an exact schema.
     deduplication_algorithm = serializers.CharField(
         read_only=True,
-        help_text="Algorithm used to match findings for deduplication and reimport "
-                  "(legacy, unique_id_from_tool, hash_code, or unique_id_from_tool_or_hash_code).")
+        help_text=_("Algorithm used to match findings for deduplication and reimport "
+                  "(legacy, unique_id_from_tool, hash_code, or unique_id_from_tool_or_hash_code)."))
     hash_code_fields = serializers.ListField(
         child=serializers.CharField(),
         read_only=True,
         allow_null=True,
-        help_text="Finding fields hashed to compute hash_code for this test's scan type. "
+        help_text=_("Finding fields hashed to compute hash_code for this test's scan type. "
                   "Null when the scan type has no per-scanner configuration and legacy "
-                  "default fields are used.")
+                  "default fields are used."))
 
     class Meta:
         model = Test

@@ -23,7 +23,7 @@
                 <hr>
                 <div class="form-group">
                     <label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
-                        <i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this engagement product or engagement">
+                        <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "JIRA URL connected to this engagement product or engagement" %}">
                         </i>
                     </label>
                     <div class="col-sm-10 form-control-static">
@@ -43,9 +43,9 @@
             {% endif %}
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
-                <input class="btn btn-primary" type="submit" name="_Import Scan Results" value="Import Scan Results"/>
-                <input class="btn btn-primary" type="submit" name="_Add Tests" value="Add Tests"/>
-                <input class="btn btn-primary" type="submit" value="Done"/>
+                <input class="btn btn-primary" type="submit" name="_Import Scan Results" value="{% trans "Import Scan Results" %}"/>
+                <input class="btn btn-primary" type="submit" name="_Add Tests" value="{% trans "Add Tests" %}"/>
+                <input class="btn btn-primary" type="submit" value="{% trans "Done" %}"/>
             </div>
         </div>
     </form>

@@ -2,6 +2,7 @@
 from collections import OrderedDict
 
 from django import template
+from django.utils.translation import gettext_lazy as _
 
 register = template.Library()
 
@@ -112,7 +113,7 @@ def get_filter_groups(form):
     visible_fields = list(form.visible_fields())
 
     if not _is_finding_filter(form):
-        return [{"name": "Filters", "fields": visible_fields, "open": True}]
+        return [{"name": _("Filters"), "fields": visible_fields, "open": True}]
 
     groups = FINDING_FIELD_GROUPS
     result = []
@@ -126,7 +127,7 @@ def get_filter_groups(form):
                 assigned.add(field.name)
         if group_fields:
             result.append({
-                "name": group_name,
+                "name": _(group_name),
                 "fields": group_fields,
                 "open": group_name in DEFAULT_OPEN_GROUPS,
             })
@@ -135,7 +136,7 @@ def get_filter_groups(form):
     other_fields = [f for f in visible_fields if f.name not in assigned]
     if other_fields:
         result.append({
-            "name": "Other",
+            "name": _("Other"),
             "fields": other_fields,
             "open": True,
         })

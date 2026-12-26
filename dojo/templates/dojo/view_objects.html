@@ -37,11 +37,11 @@
         <div class="table-responsive">
             <table class="table-striped table table-condensed table-hover left">
                 <tr>
-                    <th>Object</th>
+                    <th>{% trans "Object" %}</th>
                     <th>{% trans "Object Type" %}</th>
-                    <th>Name</th>
-                    <th>Action</th>
-                    <th>Details</th>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Action" %}</th>
+                    <th>{% trans "Details" %}</th>
                 </tr>
                 {% for object in object_queryset %}
                 <tr>
@@ -55,11 +55,11 @@
                        <div class="btn-group">
                         {% if product|has_object_permission:"edit" %}
                            <a class="btn btn-sm btn-warning"
-                              href="{% url 'edit_object' object.product.id object.id %}">Edit</a>
+                              href="{% url 'edit_object' object.product.id object.id %}">{% trans "Edit" %}</a>
                         {% endif %}
                         {% if product|has_object_permission:"delete" %}
                            <a class="btn btn-sm btn-danger"
-                              href="{% url 'delete_object' object.product.id object.id %}">Delete</a>
+                              href="{% url 'delete_object' object.product.id object.id %}">{% trans "Delete" %}</a>
                         {% endif %}
                        </div>
                    </td>
@@ -115,7 +115,7 @@
 
 
             $('a.delete-finding').on('click', function (e) {
-                return confirm('Are you sure you want to delete this finding?');
+                return confirm('{% trans "Are you sure you want to delete this finding?" %}');
             });
 
             $('a#add_notes_link').on('click', function (e) {

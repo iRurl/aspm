@@ -38,14 +38,14 @@ CVSS_CALCULATOR_URLS = {
 vulnerability_ids_field = forms.CharField(max_length=5000,
     required=False,
     label=_("Vulnerability Ids"),
-    help_text="Ids of vulnerabilities in security advisories associated with this finding. Can be Common Vulnerabilities and Exposures (CVE) or from other sources."
-                "You may enter one vulnerability id per line.",
+    help_text=_("Ids of vulnerabilities in security advisories associated with this finding. Can be Common Vulnerabilities and Exposures (CVE) or from other sources."
+                "You may enter one vulnerability id per line."),
     widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
 
 cwes_field = forms.CharField(max_length=500,
     required=False,
-    label="CWEs",
-    help_text="CWE numbers associated with this finding. You may enter one per line (e.g. 89 or CWE-89). The first is the primary CWE.",
+    label=_("CWEs"),
+    help_text=_("CWE numbers associated with this finding. You may enter one per line (e.g. 89 or CWE-89). The first is the primary CWE."),
     widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
 
 
@@ -125,7 +125,7 @@ class EditFindingGroupForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["push_to_jira"] = forms.BooleanField()
         self.fields["push_to_jira"].required = False
-        self.fields["push_to_jira"].help_text = "Checking this will overwrite content of your JIRA issue, or create one."
+        self.fields["push_to_jira"].help_text = _("Checking this will overwrite content of your JIRA issue, or create one.")
 
         self.fields["push_to_jira"].label = _("Push to JIRA")
 
@@ -149,7 +149,7 @@ class DeleteFindingGroupForm(forms.ModelForm):
 
 
 class MergeFindings(forms.ModelForm):
-    FINDING_ACTION = (("", "Select an Action"), ("inactive", "Inactive"), ("delete", "Delete"))
+    FINDING_ACTION = (("", _("Select an Action")), ("inactive", _("Inactive")), ("delete", _("Delete")))
 
     append_description = forms.BooleanField(label=_("Append Description"), initial=True, required=False,
                                             help_text=_("Description in all findings will be appended into the merged finding."))
@@ -189,7 +189,7 @@ class MergeFindings(forms.ModelForm):
         self.fields["findings_to_merge"] = forms.ModelMultipleChoiceField(
             queryset=findings, required=True, label=_("Findings to Merge"),
             widget=forms.widgets.SelectMultiple(attrs={"size": 10}),
-            help_text=("Select the findings to merge."))
+            help_text=_("Select the findings to merge."))
         self.field_order = ["finding_to_merge_into", "findings_to_merge", "append_description", "add_endpoints", "append_reference"]
 
     class Meta:
@@ -231,7 +231,7 @@ class AddFindingForm(CweFormMixin, forms.ModelForm):
     severity = forms.ChoiceField(
         choices=SEVERITY_CHOICES,
         error_messages={
-            "required": "Select valid choice: In Progress, On Hold, Completed",
+            "required": _("Select valid choice: In Progress, On Hold, Completed"),
             "invalid_choice": EFFORT_FOR_FIXING_INVALID_CHOICE})
     mitigation = forms.CharField(widget=forms.Textarea, required=False)
     impact = forms.CharField(widget=forms.Textarea, required=False)
@@ -239,8 +239,8 @@ class AddFindingForm(CweFormMixin, forms.ModelForm):
     response = forms.CharField(widget=forms.Textarea, required=False)
     endpoints = forms.ModelMultipleChoiceField(Location.objects.none(), required=False, label=_("Systems / Endpoints"))
     endpoints_to_add = forms.CharField(max_length=5000, required=False, label=_("Endpoints to add"),
-                               help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                         "Each must be valid.",
+                               help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                         "Each must be valid."),
                                widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
     references = forms.CharField(widget=forms.Textarea, required=False)
     publish_date = forms.DateField(widget=forms.TextInput(attrs={"class": "datepicker", "autocomplete": "off"}), required=False)
@@ -286,13 +286,13 @@ class AddFindingForm(CweFormMixin, forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         if ((cleaned_data["active"] or cleaned_data["verified"]) and cleaned_data["duplicate"]):
-            msg = "Duplicate findings cannot be verified or active"
+            msg = _("Duplicate findings cannot be verified or active")
             raise forms.ValidationError(msg)
         if cleaned_data["false_p"] and cleaned_data["verified"]:
-            msg = "False positive findings cannot be verified."
+            msg = _("False positive findings cannot be verified.")
             raise forms.ValidationError(msg)
         if cleaned_data["active"] and "risk_accepted" in cleaned_data and cleaned_data["risk_accepted"]:
-            msg = "Active findings cannot be risk accepted."
+            msg = _("Active findings cannot be risk accepted.")
             raise forms.ValidationError(msg)
 
         if locations_enabled():
@@ -339,7 +339,7 @@ class AdHocFindingForm(CweFormMixin, forms.ModelForm):
     severity = forms.ChoiceField(
         choices=SEVERITY_CHOICES,
         error_messages={
-            "required": "Select valid choice: In Progress, On Hold, Completed",
+            "required": _("Select valid choice: In Progress, On Hold, Completed"),
             "invalid_choice": EFFORT_FOR_FIXING_INVALID_CHOICE})
     mitigation = forms.CharField(widget=forms.Textarea, required=False)
     impact = forms.CharField(widget=forms.Textarea, required=False)
@@ -348,8 +348,8 @@ class AdHocFindingForm(CweFormMixin, forms.ModelForm):
     endpoints = forms.ModelMultipleChoiceField(queryset=Location.objects.all(), required=False,
                                                label=_("Systems / Endpoints"))
     endpoints_to_add = forms.CharField(max_length=5000, required=False, label=_("Endpoints to add"),
-                                       help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                                 "Each must be valid.",
+                                       help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                                 "Each must be valid."),
                                        widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
     references = forms.CharField(widget=forms.Textarea, required=False)
     publish_date = forms.DateField(widget=forms.TextInput(attrs={"class": "datepicker", "autocomplete": "off"}), required=False)
@@ -395,10 +395,10 @@ class AdHocFindingForm(CweFormMixin, forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         if ((cleaned_data["active"] or cleaned_data["verified"]) and cleaned_data["duplicate"]):
-            msg = "Duplicate findings cannot be verified or active"
+            msg = _("Duplicate findings cannot be verified or active")
             raise forms.ValidationError(msg)
         if cleaned_data["false_p"] and cleaned_data["verified"]:
-            msg = "False positive findings cannot be verified."
+            msg = _("False positive findings cannot be verified.")
             raise forms.ValidationError(msg)
 
         if locations_enabled():
@@ -446,14 +446,14 @@ class PromoteFindingForm(CweFormMixin, forms.ModelForm):
     severity = forms.ChoiceField(
         choices=SEVERITY_CHOICES,
         error_messages={
-            "required": "Select valid choice: In Progress, On Hold, Completed",
-            "invalid_choice": "Select valid choice: Critical,High,Medium,Low"})
+            "required": _("Select valid choice: In Progress, On Hold, Completed"),
+            "invalid_choice": _("Select valid choice: Critical,High,Medium,Low")})
     mitigation = forms.CharField(widget=forms.Textarea, required=False)
     impact = forms.CharField(widget=forms.Textarea, required=False)
     endpoints = forms.ModelMultipleChoiceField(Location.objects.none(), required=False, label=_("Systems / Endpoints"))
     endpoints_to_add = forms.CharField(max_length=5000, required=False, label=_("Endpoints to add"),
-                               help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                         "Each must be valid.",
+                               help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                         "Each must be valid."),
                                widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
     references = forms.CharField(widget=forms.Textarea, required=False)
 
@@ -532,16 +532,16 @@ class FindingForm(CweFormMixin, forms.ModelForm):
     severity = forms.ChoiceField(
         choices=SEVERITY_CHOICES,
         error_messages={
-            "required": "Select valid choice: In Progress, On Hold, Completed",
-            "invalid_choice": "Select valid choice: Critical,High,Medium,Low"})
+            "required": _("Select valid choice: In Progress, On Hold, Completed"),
+            "invalid_choice": _("Select valid choice: Critical,High,Medium,Low")})
     mitigation = forms.CharField(widget=forms.Textarea, required=False)
     impact = forms.CharField(widget=forms.Textarea, required=False)
     request = forms.CharField(widget=forms.Textarea, required=False)
     response = forms.CharField(widget=forms.Textarea, required=False)
     endpoints = forms.ModelMultipleChoiceField(queryset=Location.objects.none(), required=False, label=_("Systems / Endpoints"))
     endpoints_to_add = forms.CharField(max_length=5000, required=False, label=_("Endpoints to add"),
-                               help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                         "Each must be valid.",
+                               help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                         "Each must be valid."),
                                widget=forms.widgets.Textarea(attrs={"rows": "3", "cols": "400"}))
     references = forms.CharField(widget=forms.Textarea, required=False)
 
@@ -595,9 +595,9 @@ class FindingForm(CweFormMixin, forms.ModelForm):
         if not hasattr(self.instance, "test") or (not self.instance.risk_accepted and not self.instance.test.engagement.product.enable_simple_risk_acceptance):
             del self.fields["risk_accepted"]
         elif self.instance.risk_accepted:
-            self.fields["risk_accepted"].help_text = "Uncheck to unaccept the risk. Use full risk acceptance from the dropdown menu if you need advanced settings such as an expiry date."
+            self.fields["risk_accepted"].help_text = _("Uncheck to unaccept the risk. Use full risk acceptance from the dropdown menu if you need advanced settings such as an expiry date.")
         elif self.instance.test.engagement.product.enable_simple_risk_acceptance:
-            self.fields["risk_accepted"].help_text = "Check to accept the risk. Use full risk acceptance from the dropdown menu if you need advanced settings such as an expiry date."
+            self.fields["risk_accepted"].help_text = _("Check to accept the risk. Use full risk acceptance from the dropdown menu if you need advanced settings such as an expiry date.")
 
         # self.fields['tags'].widget.choices = t
         if req_resp:
@@ -605,9 +605,9 @@ class FindingForm(CweFormMixin, forms.ModelForm):
             self.fields["response"].initial = req_resp[1]
 
         if self.instance.duplicate:
-            self.fields["duplicate"].help_text = "Original finding that is being duplicated here (readonly). Use view finding page to manage duplicate relationships. Unchecking duplicate here will reset this findings duplicate status, but will trigger deduplication logic."
+            self.fields["duplicate"].help_text = _("Original finding that is being duplicated here (readonly). Use view finding page to manage duplicate relationships. Unchecking duplicate here will reset this findings duplicate status, but will trigger deduplication logic.")
         else:
-            self.fields["duplicate"].help_text = "You can mark findings as duplicate only from the view finding page."
+            self.fields["duplicate"].help_text = _("You can mark findings as duplicate only from the view finding page.")
 
         self.fields["sla_start_date"].disabled = True
         self.fields["sla_expiration_date"].disabled = True
@@ -635,13 +635,13 @@ class FindingForm(CweFormMixin, forms.ModelForm):
         cleaned_data = super().clean()
 
         if (cleaned_data["active"] or cleaned_data["verified"]) and cleaned_data["duplicate"]:
-            msg = "Duplicate findings cannot be verified or active"
+            msg = _("Duplicate findings cannot be verified or active")
             raise forms.ValidationError(msg)
         if cleaned_data["false_p"] and cleaned_data["verified"]:
-            msg = "False positive findings cannot be verified."
+            msg = _("False positive findings cannot be verified.")
             raise forms.ValidationError(msg)
         if cleaned_data["active"] and "risk_accepted" in cleaned_data and cleaned_data["risk_accepted"]:
-            msg = "Active findings cannot be risk accepted."
+            msg = _("Active findings cannot be risk accepted.")
             raise forms.ValidationError(msg)
 
         if locations_enabled():
@@ -690,7 +690,7 @@ class ApplyFindingTemplateForm(forms.Form):
     cvssv4 = forms.CharField(label=_("CVSSv4"), max_length=255, required=False)
     cvssv4_score = forms.FloatField(required=False, label=_("CVSSv4 Score"))
 
-    severity = forms.ChoiceField(required=False, choices=SEVERITY_CHOICES, error_messages={"required": "Select valid choice: In Progress, On Hold, Completed", "invalid_choice": "Select valid choice: Critical,High,Medium,Low"})
+    severity = forms.ChoiceField(required=False, choices=SEVERITY_CHOICES, error_messages={"required": _("Select valid choice: In Progress, On Hold, Completed"), "invalid_choice": _("Select valid choice: Critical,High,Medium,Low")})
 
     description = forms.CharField(widget=forms.Textarea)
     mitigation = forms.CharField(widget=forms.Textarea, required=False)
@@ -763,10 +763,10 @@ class ApplyFindingTemplateForm(forms.Form):
 
         if "title" in cleaned_data:
             if len(cleaned_data["title"]) <= 0:
-                msg = "The title is required."
+                msg = _("The title is required.")
                 raise forms.ValidationError(msg)
         else:
-            msg = "The title is required."
+            msg = _("The title is required.")
             raise forms.ValidationError(msg)
 
         return cleaned_data
@@ -801,8 +801,8 @@ class FindingTemplateForm(forms.ModelForm):
         required=False,
         choices=SEVERITY_CHOICES,
         error_messages={
-            "required": "Select valid choice: In Progress, On Hold, Completed",
-            "invalid_choice": "Select valid choice: Critical,High,Medium,Low"})
+            "required": _("Select valid choice: In Progress, On Hold, Completed"),
+            "invalid_choice": _("Select valid choice: Critical,High,Medium,Low")})
 
     # Remediation planning fields
     fix_available = forms.BooleanField(required=False)
@@ -912,13 +912,13 @@ class FindingBulkUpdateForm(forms.ModelForm):
         cleaned_data = super().clean()
 
         if (cleaned_data["active"] or cleaned_data["verified"]) and cleaned_data["duplicate"]:
-            msg = "Duplicate findings cannot be verified or active"
+            msg = _("Duplicate findings cannot be verified or active")
             raise forms.ValidationError(msg)
         if cleaned_data["false_p"] and cleaned_data["verified"]:
-            msg = "False positive findings cannot be verified."
+            msg = _("False positive findings cannot be verified.")
             raise forms.ValidationError(msg)
         if cleaned_data["active"] and cleaned_data.get("risk_acceptance") and cleaned_data.get("risk_accept"):
-            msg = "Active findings cannot be risk accepted."
+            msg = _("Active findings cannot be risk accepted.")
             raise forms.ValidationError(msg)
         return cleaned_data
 
@@ -936,9 +936,9 @@ class CloseFindingForm(forms.ModelForm):
     entry = forms.CharField(
         required=True, max_length=2400,
         widget=forms.Textarea, label=_("Notes:"),
-        error_messages={"required": ("The reason for closing a finding is "
+        error_messages={"required": _(("The reason for closing a finding is "
                                      "required, please use the text area "
-                                     "below to provide documentation.")})
+                                     "below to provide documentation."))})
 
     mitigated = forms.DateField(required=False, help_text=_("Date and time when the flaw has been fixed"), widget=forms.TextInput(attrs={"class": "datepicker", "autocomplete": "off"}))
     mitigated_by = forms.ModelChoiceField(required=False, queryset=Dojo_User.objects.none())
@@ -1006,15 +1006,15 @@ class EditPlannedRemediationDateFindingForm(forms.ModelForm):
 
 
 class DefectFindingForm(forms.ModelForm):
-    CLOSE_CHOICES = (("Close Finding", "Close Finding"), ("Not Fixed", "Not Fixed"))
+    CLOSE_CHOICES = (("Close Finding", _("Close Finding")), ("Not Fixed", _("Not Fixed")))
     defect_choice = forms.ChoiceField(required=True, choices=CLOSE_CHOICES)
 
     entry = forms.CharField(
         required=True, max_length=2400,
         widget=forms.Textarea, label=_("Notes:"),
-        error_messages={"required": ("The reason for closing a finding is "
+        error_messages={"required": _(("The reason for closing a finding is "
                                      "required, please use the text area "
-                                     "below to provide documentation.")})
+                                     "below to provide documentation."))})
 
     class Meta:
         model = Notes
@@ -1031,9 +1031,9 @@ class ClearFindingReviewForm(forms.ModelForm):
         required=True, max_length=2400,
         help_text=_("Please provide a message."),
         widget=forms.Textarea, label=_("Notes:"),
-        error_messages={"required": ("The reason for clearing a review is "
+        error_messages={"required": _(("The reason for clearing a review is "
                                      "required, please use the text area "
-                                     "below to provide documentation.")})
+                                     "below to provide documentation."))})
 
     class Meta:
         model = Finding
@@ -1047,7 +1047,7 @@ class ClearFindingReviewForm(forms.ModelForm):
 
 class ReviewFindingForm(forms.Form):
     reviewers = forms.MultipleChoiceField(
-        help_text=(
+        help_text=_(
             "Select all users who can review Finding. Only users with "
             "at least write permission to this finding can be selected"),
         required=False,
@@ -1056,13 +1056,13 @@ class ReviewFindingForm(forms.Form):
         required=True, max_length=2400,
         help_text=_("Please provide a message for reviewers."),
         widget=forms.Textarea, label=_("Notes:"),
-        error_messages={"required": ("The reason for requesting a review is "
+        error_messages={"required": _(("The reason for requesting a review is "
                                      "required, please use the text area "
-                                     "below to provide documentation.")})
+                                     "below to provide documentation."))})
     allow_all_reviewers = forms.BooleanField(
         required=False,
         label=_("Allow All Eligible Reviewers"),
-        help_text=("Checking this box will allow any user in the drop down "
+        help_text=_("Checking this box will allow any user in the drop down "
                    "above to provide a review for this finding"))
 
     def __init__(self, *args, **kwargs):
@@ -1104,7 +1104,7 @@ class DeleteFindingForm(forms.ModelForm):
     push_to_jira = forms.BooleanField(
         required=False,
         label=_("Push to JIRA"),
-        help_text="Checking this will close or reassign the linked JIRA issue when this finding is deleted.",
+        help_text=_("Checking this will close or reassign the linked JIRA issue when this finding is deleted."),
     )
 
     class Meta:

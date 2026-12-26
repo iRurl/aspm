@@ -34,13 +34,13 @@ class AcceptedRiskSerializer(serializers.Serializer):
     vulnerability_id = serializers.CharField(
         max_length=50,
         label=_("Vulnerability Id"),
-        help_text="An id of a vulnerability in a security advisory associated with this finding. Can be a Common Vulnerabilities and Exposure (CVE) or from other sources.")
-    justification = serializers.CharField(help_text="Justification for accepting findings with this vulnerability id")
-    accepted_by = serializers.CharField(max_length=200, help_text="Name or email of person who accepts the risk")
+        help_text=_("An id of a vulnerability in a security advisory associated with this finding. Can be a Common Vulnerabilities and Exposure (CVE) or from other sources."))
+    justification = serializers.CharField(help_text=_("Justification for accepting findings with this vulnerability id"))
+    accepted_by = serializers.CharField(max_length=200, help_text=_("Name or email of person who accepts the risk"))
     expiration_date = serializers.DateTimeField(
         required=False,
         allow_null=True,
-        help_text=(
+        help_text=_(
             "When the risk acceptance expires. Omit it to use the number of days in the Default Risk "
             "Acceptance Days system setting (none when that is 0); send null for one that never expires."
         ),

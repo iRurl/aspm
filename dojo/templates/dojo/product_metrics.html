@@ -7,6 +7,7 @@
     {{ block.super }}
 {% endblock %}
 {% block content %}
+{% if view == "Product" %}{% trans "Product" as view_label %}{% elif view == "Endpoint" %}{% trans "Endpoint" as view_label %}{% else %}{% trans "Finding" as view_label %}{% endif %}
     {{ block.super }}
     <div class="panel panel-default">
         <div class="panel-heading tight">
@@ -54,13 +55,13 @@
                                     <span>
                                         <a href="{% url 'product_verified_findings' prod.id %}?test__engagement__product={{ prod.id }}"
                                             title="{% trans 'Findings that are open/active and verified' %}">
-                                        Verified {{ view }}{{ verified_objs|pluralize}} <i class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
+                                        {% blocktrans with view=view_label %}Verified {{ view }}{% endblocktrans %} <i class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="verified-objects-title" class="sr-only">Verified {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="verified-objects-title" class="sr-only">{% blocktrans with view=view_label %}Verified {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div id="verified_objs"
                              class="graph" 
@@ -71,19 +72,13 @@
                              >
                         </div>
                         <p id="verified-objects-description" class="sr-only">
-                            This graph displays the number of verified {{ view|lower }}{{ view|pluralize }} by severity.
-                            There are {{ verified_objs }} verified findings since {{ start_date|date:"D., M. d, Y" }}:
-                            {{ verified_objs_by_severity.Critical }} critical,
-                            {{ verified_objs_by_severity.High }} high,
-                            {{ verified_objs_by_severity.Medium }} medium,
-                            {{ verified_objs_by_severity.Low }} low and
-                            {{ verified_objs_by_severity.Info }} informational.
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" verified=verified_objs critical=verified_objs_by_severity.Critical high=verified_objs_by_severity.High medium=verified_objs_by_severity.Medium low=verified_objs_by_severity.Low info=verified_objs_by_severity.Info %}This graph displays the number of verified {{ view }} by severity. There are {{ verified }} verified findings since {{ start }}: {{ critical }} critical, {{ high }} high, {{ medium }} medium, {{ low }} low and {{ info }} informational.{% endblocktrans %}
                         </p>                                               
                     </div>
                     <div class="panel-footer">
-                        <i title="Since {{ start_date }}."
+                        <i title="{% blocktrans with date=start_date %}Since {{ date }}.{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info"></i>
-                        <small>Verified since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Verified since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -99,7 +94,7 @@
                                     <span>
                                         <a href="{% url 'product_open_findings' prod.id %}?test__engagement__product={{ prod.id }}"
                                             title="{% trans 'Findings that are open/active, but not (yet) verified' %}">
-                                            Open {{ view }}{{ open_objs|pluralize }}
+                                            {% blocktrans with view=view_label %}Open {{ view }}{% endblocktrans %}
                                             <i class="fa-solid fa-circle-right" aria-hidden="true"></i>
                                         </a>
                                     </span>
@@ -107,7 +102,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="open-objects-title" class="sr-only">Open {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="open-objects-title" class="sr-only">{% blocktrans with view=view_label %}Open {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div 
                         aria-labelledby="open-objects-title"
@@ -118,19 +113,13 @@
                         tabindex="0"
                         ></div>
                         <p id="open-objects-description" class="sr-only">
-                            This graph displays the number of open {{ view|lower }}{{ view|pluralize }} by severity.
-                            There are {{ open_objs }} open findings since {{ start_date|date:"D., M. d, Y" }}:
-                            {{ open_objs_by_severity.Critical }} critical,
-                            {{ open_objs_by_severity.High }} high,
-                            {{ open_objs_by_severity.Medium }} medium,
-                            {{ open_objs_by_severity.Low }} low, and
-                            {{ open_objs_by_severity.Info }} informational.
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" open=open_objs critical=open_objs_by_severity.Critical high=open_objs_by_severity.High medium=open_objs_by_severity.Medium low=open_objs_by_severity.Low info=open_objs_by_severity.Info %}This graph displays the number of open {{ view }} by severity. There are {{ open }} open findings since {{ start }}: {{ critical }} critical, {{ high }} high, {{ medium }} medium, {{ low }} low, and {{ info }} informational.{% endblocktrans %}
                         </p>   
                     </div>
                     <div class="panel-footer">
-                        <i title="Opened since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Opened since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Opened since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Opened since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -145,14 +134,13 @@
                                     <span class="fa-2x">{{ accepted_objs }}</span>
                                     <span><a
                                             href="{% url 'accepted_findings' %}?test__engagement__product={{ prod.id }}"
-                                            title="{% trans 'Findings that have been accepted in a risk acceptance.' %}">Risk Accepted
-                                    {{ view }}s <i class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
+                                            title="{% trans 'Findings that have been accepted in a risk acceptance.' %}">{% blocktrans with view=view_label %}Risk Accepted {{ view }}{% endblocktrans %} <i class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                 </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="accepted-objects-title" class="sr-only">Risk Accepted {{ view|lower }}{{ view|pluralize }} overview</h3>
+                    <h3 id="accepted-objects-title" class="sr-only">{% blocktrans with view=view_label %}Risk Accepted {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div 
                         aria-describedby="accepted-objects-description"
@@ -163,19 +151,13 @@
                         tabindex="0"
                        ></div>
                        <p id="accepted-objects-description" class="sr-only">
-                        This graph displays the number of risk accepted {{ view|lower }}{{ view|pluralize }} by severity.
-                        There are {{ accepted_objs }} risk accepted {{view|lower}}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                        {{ accepted_objs_by_severity.Critical }} critical,
-                        {{ accepted_objs_by_severity.High }} high,
-                        {{ accepted_objs_by_severity.Medium }} medium,
-                        {{ accepted_objs_by_severity.Low }} low, and
-                        {{ accepted_objs_by_severity.Info }} informational.
-                    </p>  
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" accepted=accepted_objs critical=accepted_objs_by_severity.Critical high=accepted_objs_by_severity.High medium=accepted_objs_by_severity.Medium low=accepted_objs_by_severity.Low info=accepted_objs_by_severity.Info %}This graph displays the number of risk accepted {{ view }} by severity. There are {{ accepted }} risk accepted {{ view }} since {{ start }}: {{ critical }} critical, {{ high }} high, {{ medium }} medium, {{ low }} low, and {{ info }} informational.{% endblocktrans %}
+                        </p>  
                     </div>
                     <div class="panel-footer">
-                        <i title="Accepted since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Accepted since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Risk Accepted since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Risk Accepted since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -189,15 +171,14 @@
                                 <div class="text-end pull-right">
                                     <span class="fa-2x">{{ closed_objs }}</span>
                                     <span><a href="{% url 'closed_findings' %}?test__engagement__product={{ prod.id }}"
-                                             title="{% trans 'Findings that are closed and mitigated.' %}">Closed
-                                        {{ view }}{{ closed_objs|pluralize }} <i
+                                             title="{% trans 'Findings that are closed and mitigated.' %}">{% blocktrans with view=view_label %}Closed {{ view }}{% endblocktrans %} <i
                                                 class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="closed-objects-title" class="sr-only">Closed {{ view|lower }}{{ view|pluralize }} overview</h3>
+                    <h3 id="closed-objects-title" class="sr-only">{% blocktrans with view=view_label %}Closed {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div
                         aria-describedby="closed-objects-description"
@@ -208,19 +189,13 @@
                         tabindex="0"
                         ></div>
                         <p id="closed-objects-description" class="sr-only">
-                            This graph displays the number of closed {{ view|lower }}{{ view|pluralize }} by severity.
-                            There are {{ closed_objs }} closed {{ view|lower }}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                            {{ closed_objs_by_severity.Critical }} critical,
-                            {{ closed_objs_by_severity.High }} high,
-                            {{ closed_objs_by_severity.Medium }} medium,
-                            {{ closed_objs_by_severity.Low }} low, and
-                            {{ closed_objs_by_severity.Info }} informational.
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" closed=closed_objs critical=closed_objs_by_severity.Critical high=closed_objs_by_severity.High medium=closed_objs_by_severity.Medium low=closed_objs_by_severity.Low info=closed_objs_by_severity.Info %}This graph displays the number of closed {{ view }} by severity. There are {{ closed }} closed {{ view }} since {{ start }}: {{ critical }} critical, {{ high }} high, {{ medium }} medium, {{ low }} low, and {{ info }} informational.{% endblocktrans %}
                         </p>   
                     </div>
                     <div class="panel-footer">
-                        <i title="Closed since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Closed since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Closed since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Closed since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -233,15 +208,14 @@
                                 <div class="text-end pull-right">
                                     <span class="fa-2x">{{ false_positive_objs }}</span>
                                     <span><a href="{% url 'product_false_positive_findings' prod.id %}?test__engagement__product={{ prod.id }}"
-                                             title="{% trans 'Findings that are marked as false postive.' %}">False-postive
-                                        {{ view }}{{ false_positive_objs|pluralize }} <i
+                                             title="{% trans 'Findings that are marked as false postive.' %}">{% blocktrans with view=view_label %}False-positive {{ view }}{% endblocktrans %} <i
                                                 class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="false-positive-objects-title" class="sr-only">False positive {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="false-positive-objects-title" class="sr-only">{% blocktrans with view=view_label %}False positive {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div
                         aria-describedby="false-positive-objects-description"
@@ -252,19 +226,13 @@
                         tabindex="0">
                     </div>
                     <p id="false-positive-objects-description" class="sr-only">
-                        This graph displays the number of false positive {{ view|lower }}{{ view|pluralize }} by severity.
-                        There are {{ false_positive_objs }} false positive {{ view|lower }}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                        {{ false_positive_objs_by_severity.Critical }} critical,
-                        {{ false_positive_objs_by_severity.High }} high,
-                        {{ false_positive_objs_by_severity.Medium }} medium,
-                        {{ false_positive_objs_by_severity.Low }} low, and
-                        {{ false_positive_objs_by_severity.Info }} informational.
-                    </p>   
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" fp=false_positive_objs critical=false_positive_objs_by_severity.Critical high=false_positive_objs_by_severity.High medium=false_positive_objs_by_severity.Medium low=false_positive_objs_by_severity.Low info=false_positive_objs_by_severity.Info %}This graph displays the number of false positive {{ view }} by severity. There are {{ fp }} false positive {{ view }} since {{ start }}: {{ critical }} critical, {{ high }} high, {{ medium }} medium, {{ low }} low, and {{ info }} informational.{% endblocktrans %}
+                        </p>   
                     </div>
                     <div class="panel-footer">
-                        <i title="Flagged since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Flagged since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Flagged since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Flagged since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -278,15 +246,14 @@
                                     <span class=" fa-2x">{{ out_of_scope_objs }}</span>
                                     <span><a
                                             href="{% url 'product_out_of_scope_findings' prod.id %}?test__engagement__product={{ prod.id }}"
-                                            title="{% trans 'Findings that are marked as out of scope.' %}">Out Of Scope
-                                        {{ view }}{{ out_of_scope_objs|pluralize }} <i
+                                            title="{% trans 'Findings that are marked as out of scope.' %}">{% blocktrans with view=view_label %}Out of Scope {{ view }}{% endblocktrans %} <i
                                                 class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="out-of-scope-objects-title" class="sr-only">Out of Scope {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="out-of-scope-objects-title" class="sr-only">{% blocktrans with view=view_label %}Out of Scope {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div
                         aria-describedby="out-of-scope-objects-description"
@@ -297,19 +264,13 @@
                         tabindex="0">
                     </div>
                     <p id="out-of-scope-objects-description" class="sr-only">
-                        This graph displays the number of out of scope {{ view|lower }}{{ view|pluralize }} by severity.
-                        There are {{ out_of_scope_objs }} out of scope {{ view|lower }}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                        {{ out_of_scope_objs_by_severity.Critical }} Critical,
-                        {{ out_of_scope_objs_by_severity.High }} high,
-                        {{ out_of_scope_objs_by_severity.Medium }} medium,
-                        {{ out_of_scope_objs_by_severity.Low }} low, and
-                        {{ out_of_scope_objs_by_severity.Info }} informational.
-                    </p>   
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" oos=out_of_scope_objs critical=out_of_scope_objs_by_severity.Critical high=out_of_scope_objs_by_severity.High medium=out_of_scope_objs_by_severity.Medium low=out_of_scope_objs_by_severity.Low info=out_of_scope_objs_by_severity.Info %}This graph displays the number of out of scope {{ view }} by severity. There are {{ oos }} out of scope {{ view }} since {{ start }}: {{ critical }} Critical, {{ high }} high, {{ medium }} medium, {{ low }} low, and {{ info }} informational.{% endblocktrans %}
+                        </p>   
                     </div>
                     <div class="panel-footer">
-                        <i title="Since {{ start_date }}."
+                        <i title="{% blocktrans with date=start_date %}Since {{ date }}.{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Since {{ start_date|date:"D., M. d, Y" }}.</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Since {{ date }}.{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -323,15 +284,14 @@
                                 <div class="text-end pull-right">
                                     <span class="fa-2x">{{ all_objs }}</span>
                                     <span><a href="{% url 'product_all_findings' prod.id %}?test__engagement__product={{ prod.id }}"
-                                            title="{% trans 'All findings.' %}">Total
-                                        {{ view }}{{ all_objs|pluralize }} <i
+                                            title="{% trans 'All findings.' %}">{% blocktrans with view=view_label %}Total {{ view }}{% endblocktrans %} <i
                                                 class="fa-solid fa-circle-right" aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <h3 id="all-objects-title" class="sr-only">Total {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="all-objects-title" class="sr-only">{% blocktrans with view=view_label %}Total {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div
                         aria-describedby="all-objects-description"
@@ -342,19 +302,13 @@
                         tabindex="0">
                     </div>
                     <p id="all-objects-description" class="sr-only">
-                        This graph displays the number of all {{ view|lower }}{{ view|pluralize }} by severity.
-                        There are {{ all_objs }} {{ view|lower }}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                        {{ all_objs_by_severity.Critical }} Critical,
-                        {{ all_objs_by_severity.High }} High,
-                        {{ all_objs_by_severity.Medium }} Medium,
-                        {{ all_objs_by_severity.Low }} Low, and
-                        {{ all_objs_by_severity.Info }} Informational.
-                    </p> 
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" all=all_objs critical=all_objs_by_severity.Critical high=all_objs_by_severity.High medium=all_objs_by_severity.Medium low=all_objs_by_severity.Low info=all_objs_by_severity.Info %}This graph displays the number of all {{ view }} by severity. There are {{ all }} {{ view }} since {{ start }}: {{ critical }} Critical, {{ high }} High, {{ medium }} Medium, {{ low }} Low, and {{ info }} Informational.{% endblocktrans %}
+                        </p> 
                     </div>
                     <div class="panel-footer">
-                        <i title="Since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -368,14 +322,13 @@
                                 <div class="pull-right inline-block text-end">
                                     <span class=" fa-2x">{{ inactive_objs }}</span>
                                     <span><a href="{% url 'product_inactive_findings' prod.id %}?test__engagement__product={{ prod.id }}"
-                                            title="{% trans 'Findings that are not active but not mitigated for some reason' %}">Inactive
-                                            {{ view }}{{ view|pluralize }} <i class="fa-solid fa-circle-right"  aria-hidden="true"></i></a>
+                                            title="{% trans 'Findings that are not active but not mitigated for some reason' %}">{% blocktrans with view=view_label %}Inactive {{ view }}{% endblocktrans %} <i class="fa-solid fa-circle-right"  aria-hidden="true"></i></a>
                                     </span>
                                 </div>
                                 </div>
                         </div>
                     </div>
-                    <h3 id="inactive-objects-title" class="sr-only">Inactive {{ view }}{{ view|pluralize }} overview</h3>
+                    <h3 id="inactive-objects-title" class="sr-only">{% blocktrans with view=view_label %}Inactive {{ view }} overview{% endblocktrans %}</h3>
                     <div class="panel-body">
                         <div
                         aria-describedby="inactive-objects-description"
@@ -386,19 +339,13 @@
                         tabindex="0"
                         ></div>
                         <p id="inactive-objects-description" class="sr-only">
-                            This graph displays the number of inactive {{ view|lower }}{{ view|pluralize }} by severity.
-                            There are following inactive {{ view|lower }}{{ view|pluralize }} since {{ start_date|date:"D., M. d, Y" }}:
-                            {{ inactive_objs_by_severity.Critical }} Critical,
-                            {{ inactive_objs_by_severity.High }} High,
-                            {{ inactive_objs_by_severity.Medium }} Medium,
-                            {{ inactive_objs_by_severity.Low }} Low, and
-                            {{ inactive_objs_by_severity.Info }} Informational.
+                            {% blocktrans with view=view_label|lower start=start_date|date:"D., M. d, Y" inactive=inactive_objs critical=inactive_objs_by_severity.Critical high=inactive_objs_by_severity.High medium=inactive_objs_by_severity.Medium low=inactive_objs_by_severity.Low info=inactive_objs_by_severity.Info %}This graph displays the number of inactive {{ view }} by severity. There are following inactive {{ view }} since {{ start }}: {{ critical }} Critical, {{ high }} High, {{ medium }} Medium, {{ low }} Low, and {{ info }} Informational.{% endblocktrans %}
                         </p> 
                     </div>
                     <div class="panel-footer">
-                        <i title="Ingested since {{ start_date }}"
+                        <i title="{% blocktrans with date=start_date %}Ingested since {{ date }}{% endblocktrans %}"
                            class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Ingested since {{ start_date|date:"D., M. d, Y" }}</small>
+                        <small>{% blocktrans with date=start_date|date:"D., M. d, Y" %}Ingested since {{ date }}{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -443,22 +390,19 @@
                             class="graph" id="open_findings_burndown" role="img" tabindex="0"></div>
                         <div id="open-findings-description" class="sr-only">
                             <p>
-                                This burndown chart represents the number of open findings over time, categorized by severity.
-                                The x-axis represents days, while the y-axis represents the number of findings.
-                                Each severity level is color-coded: critical (red), high (orange), medium (yellow),
-                                low (green), and informational (blue).
+                                {% trans "This burndown chart represents the number of open findings over time, categorized by severity. The x-axis represents days, while the y-axis represents the number of findings. Each severity level is color-coded: critical (red), high (orange), medium (yellow), low (green), and informational (blue)." %}
                             </p>
                         </div>
                         <table id="open-findings-table" class="sr-only" tabindex="0" aria-labelledby="open-findings-table-caption">
                             <caption id="open-findings-table-caption">{% trans "Open findings burndown overview" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Critical</th>
-                                    <th scope="col">High</th>
-                                    <th scope="col">Medium</th>
-                                    <th scope="col">Low</th>
-                                    <th scope="col">Informational</th>
+                                    <th scope="col">{% trans "Date" %}</th>
+                                    <th scope="col">{% trans "Critical" %}</th>
+                                    <th scope="col">{% trans "High" %}</th>
+                                    <th scope="col">{% trans "Medium" %}</th>
+                                    <th scope="col">{% trans "Low" %}</th>
+                                    <th scope="col">{% trans "Informational" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -486,10 +430,7 @@
                         </div>
                         <div id="open-closed-weekly-description" class="sr-only">
                             <p>
-                                This chart shows the weekly count of open, closed, and risk-accepted findings.
-                                The x-axis represents the weeks, while the y-axis represents the number of findings.
-                                Opened findings are shown in red. Closed findings are shown in orange.
-                                Risk accepted findings are shown in purple. The table below provides the same data in text format.
+                                {% blocktrans %}This chart shows the weekly count of open, closed, and risk-accepted findings. The x-axis represents the weeks, while the y-axis represents the number of findings. Opened findings are shown in red. Closed findings are shown in orange. Risk accepted findings are shown in purple. The table below provides the same data in text format.{% endblocktrans %}
                             </p>
                         </div>
                         <table id="open-closed-weekly-table" aria-labelledby="open-closed-weekly-table-caption" class="sr-only"
@@ -497,7 +438,7 @@
                             <caption id="open-closed-weekly-table-caption">{% trans "Weekly findings breakdown" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Week</th>
+                                    <th scope="col">{% trans "Week" %}</th>
                                     <th scope="col">{% trans "Open Findings" %}</th>
                                     <th scope="col">{% trans "Closed Findings" %}</th>
                                     <th scope="col">{% trans "Risk Accepted Findings" %}</th>
@@ -539,23 +480,19 @@
                     </div>
                     <div id="severity-weekly-description" class="sr-only">
                         <p>
-                            This chart represents the number of findings per week categorized by severity.
-                            The x-axis represents the weeks, while the y-axis represents the number of findings.
-                            Critical findings are shown in red, high findings are shown in orange, medium findings
-                            are shown in yellow, Low findings are shown in blue, informational findings
-                            are shown in gray. The table below provides the same data in text format.
+                            {% blocktrans %}This chart represents the number of findings per week categorized by severity. The x-axis represents the weeks, while the y-axis represents the number of findings. Critical findings are shown in red, high findings are shown in orange, medium findings are shown in yellow, Low findings are shown in blue, informational findings are shown in gray. The table below provides the same data in text format.{% endblocktrans %}
                         </p>
                     </div>
                     <table class="sr-only" id="severity-weekly-table" aria-labelledby="severity-weekly-table-caption" tabindex="0">
                         <caption id="severity-weekly-table-caption">{% trans "Weekly findings by severity breakdown" %}</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Week</th>
-                                <th scope="col">Critical</th>
-                                <th scope="col">High</th>
-                                <th scope="col">Medium</th>
-                                <th scope="col">Low</th>
-                                <th scope="col">Informational</th>
+                                <th scope="col">{% trans "Week" %}</th>
+                                <th scope="col">{% trans "Critical" %}</th>
+                                <th scope="col">{% trans "High" %}</th>
+                                <th scope="col">{% trans "Medium" %}</th>
+                                <th scope="col">{% trans "Low" %}</th>
+                                <th scope="col">{% trans "Informational" %}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -599,9 +536,7 @@
                     </div>
                     <div id="critical-weekly-description" class="sr-only">
                         <p>
-                            This chart represents the number of critical findings per week.
-                            The x-axis represents the weeks, while the y-axis represents the number of findings.
-                            Critical findings are displayed in red. The table below provides the same data in text format.
+                            {% trans "This chart represents the number of critical findings per week. The x-axis represents the weeks, while the y-axis represents the number of findings. Critical findings are displayed in red. The table below provides the same data in text format." %}
                         </p>
                     </div>
                     <p id="critical-weekly-table-intro" class="sr-only">
@@ -611,7 +546,7 @@
                         <caption id="critical-weekly-table-caption">{% trans "Weekly critical findings breakdown" %}</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Week</th>
+                                <th scope="col">{% trans "Week" %}</th>
                                 <th scope="col">{% trans "Critical Findings" %}</th>
                             </tr>
                         </thead>
@@ -653,17 +588,14 @@
                 </div>
                 <div id="high-weekly-description" class="sr-only">
                     <p>
-                        This chart represents the number of high-severity findings per week.
-                        The x-axis represents the weeks, while the y-axis represents the number of findings.
-                        High-severity findings are displayed in orange.
-                        The table below provides the same data in text format.
+                        {% trans "This chart represents the number of high-severity findings per week. The x-axis represents the weeks, while the y-axis represents the number of findings. High-severity findings are displayed in orange. The table below provides the same data in text format." %}
                     </p>
                 </div>
                 <table class="sr-only" id="high-weekly-table" aria-labelledby="high-weekly-table-caption" tabindex="0">
                     <caption id="high-weekly-table-caption">{% trans "Weekly High Severity Findings Breakdown" %}</caption>
                     <thead>
                         <tr>
-                            <th scope="col">Week</th>
+                            <th scope="col">{% trans "Week" %}</th>
                             <th scope="col">{% trans "High severity findings" %}</th>
                         </tr>
                     </thead>
@@ -699,10 +631,7 @@
                         </div>
                         <div id="medium-weekly-description" class="sr-only">
                             <p>
-                                This chart represents the number of medium severity findings per week.
-                                The x-axis represents the weeks, while the y-axis represents the number of findings.
-                                Medium severity findings are displayed in yellow.
-                                The table below provides the same data in text format.
+                                {% trans "This chart represents the number of medium severity findings per week. The x-axis represents the weeks, while the y-axis represents the number of findings. Medium severity findings are displayed in yellow. The table below provides the same data in text format." %}
                             </p>
                         </div>
                         <table class="sr-only" id="medium-weekly-table"
@@ -711,7 +640,7 @@
                             <caption id="medium-weekly-table-caption">{% trans "Weekly medium severity findings breakdown" %}</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Week</th>
+                                    <th scope="col">{% trans "Week" %}</th>
                                     <th scope="col">{% trans "Medium Severity Findings" %}</th>
                                 </tr>
                             </thead>
@@ -747,10 +676,7 @@
                         </div>
                         <div id="finding-age-description" class="sr-only">
                             <p>
-                                This chart represents the distribution of open findings by their age.
-                                The x-axis represents the age of findings.
-                                The y-axis represents the number of open findings.
-                                The table below provides the data in text format.
+                                {% trans "This chart represents the distribution of open findings by their age. The x-axis represents the age of findings. The y-axis represents the number of open findings. The table below provides the data in text format." %}
                             </p>
                         </div>
                         <table class="sr-only" id="finding-age-table" aria-labelledby="finding-age-table-caption" tabindex="0">
@@ -775,8 +701,7 @@
                     <div class="panel-footer">
                         <i title="{% trans 'Weeks are only displayed if findings are available.' %}"
                             class="text-info fa-solid fa-circle-info"></i>
-                        <small>Finding age of {{ open_objs|apnumber }} open
-                            finding{{ open_objs|pluralize }}</small>
+                        <small>{% blocktrans count counter=open_objs %}{{ counter }} open finding by age{% plural %}{{ counter }} open findings by age{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -797,10 +722,7 @@
                         </div>
                         <div id="punchcard-description" class="sr-only">
                             <p>
-                                This chart represents the weekly activity of findings reported.
-                                The x-axis represents the days of the week, while the y-axis represents the week number.
-                                The size of each dot indicates the number of findings reported on that day.
-                                The table below provides the same data in text format.
+                                {% trans "This chart represents the weekly activity of findings reported. The x-axis represents the days of the week, while the y-axis represents the week number. The size of each dot indicates the number of findings reported on that day. The table below provides the same data in text format." %}
                             </p>
                         </div>
                         <table
@@ -811,14 +733,14 @@
                      <caption id="punchcard-table-caption">{% trans "Weekly Findings Activity Breakdown" %}</caption>
                      <thead>
                          <tr>
-                             <th scope="col">Week</th>
-                             <th scope="col">Monday</th>
-                             <th scope="col">Tuesday</th>
-                             <th scope="col">Wednesday</th>
-                             <th scope="col">Thursday</th>
-                             <th scope="col">Friday</th>
-                             <th scope="col">Saturday</th>
-                             <th scope="col">Sunday</th>
+                             <th scope="col">{% trans "Week" %}</th>
+                             <th scope="col">{% trans "Monday" %}</th>
+                             <th scope="col">{% trans "Tuesday" %}</th>
+                             <th scope="col">{% trans "Wednesday" %}</th>
+                             <th scope="col">{% trans "Thursday" %}</th>
+                             <th scope="col">{% trans "Friday" %}</th>
+                             <th scope="col">{% trans "Saturday" %}</th>
+                             <th scope="col">{% trans "Sunday" %}</th>
                          </tr>
                      </thead>
                      <tbody>
@@ -862,10 +784,7 @@
                         </div>
                         <div id="test-type-description" class="sr-only">
                             <p>
-                                This chart represents the number of findings categorized by test type.
-                                The x-axis represents different test types.
-                                The y-axis represents the number of findings for each test type.
-                                The table below provides the data in text format.
+                                {% trans "This chart represents the number of findings categorized by test type. The x-axis represents different test types. The y-axis represents the number of findings for each test type. The table below provides the data in text format." %}
                             </p>
                         </div>
                         <table class="sr-only" id="test-type-table" aria-labelledby="test-type-table-caption" tabindex="0">
@@ -913,10 +832,7 @@
                     </div>
                     <div id="open-vulnerabilities-description" class="sr-only">
                         <p>
-                            This chart represents open CWE vulnerabilities identified in findings.
-                            The x-axis represents different CWE categories.
-                            The y-axis represents the number of findings associated with each CWE.
-                            The table below provides the data in text format.
+                            {% trans "This chart represents open CWE vulnerabilities identified in findings. The x-axis represents different CWE categories. The y-axis represents the number of findings associated with each CWE. The table below provides the data in text format." %}
                         </p>
                     </div>
                     <table class="sr-only" id="open-vulnerabilities-table"
@@ -941,8 +857,7 @@
                 </div>
                     <div class="panel-footer">
                         <i class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Showing {{ open_vulnerabilities_count|apnumber }}
-                            vulnerabilit{{ open_vulnerabilities_count|pluralize:"y,ies"}} from Open findings</small>
+                        <small>{% blocktrans count counter=open_vulnerabilities_count %}Showing {{ counter }} vulnerability from Open findings{% plural %}Showing {{ counter }} vulnerabilities from Open findings{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -961,10 +876,7 @@
                         </div>
                         <div id="total-vulnerabilities-description" class="sr-only">
                             <p>
-                                This chart represents the total CWE vulnerabilities identified across all findings.
-                                The x-axis represents different CWE categories.
-                                The y-axis represents the number of findings associated with each CWE.
-                                The table below provides the same data in text format.
+                                {% trans "This chart represents the total CWE vulnerabilities identified across all findings. The x-axis represents different CWE categories. The y-axis represents the number of findings associated with each CWE. The table below provides the same data in text format." %}
                             </p>
                         </div>
                         <table class="sr-only" id="total-vulnerabilities-table" aria-labelledby="total-vulnerabilities-table-caption"
@@ -982,8 +894,7 @@
                     </div>
                     <div class="panel-footer">
                         <i class="text-info fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <small>Showing {{ all_vulnerabilities_count|apnumber }}
-                            vulnerabilit{{ all_vulnerabilities_count|pluralize:"y,ies"}} from all findings</small>
+                        <small>{% blocktrans count counter=all_vulnerabilities_count %}Showing {{ counter }} vulnerability from all findings{% plural %}Showing {{ counter }} vulnerabilities from all findings{% endblocktrans %}</small>
                     </div>
                 </div>
             </div>
@@ -1098,11 +1009,11 @@
                     let newRow = `
                         <tr>
                             <td>${date}</td>
-                            <td aria-label="Critical severity findings on ${date}: ${critical}">${critical}</td>
-                            <td aria-label="High severity findings on ${date}: ${high}">${high}</td>
-                            <td aria-label="Medium severity findings on ${date}: ${medium}">${medium}</td>
-                            <td aria-label="Low severity findings on ${date}: ${low}">${low}</td>
-                            <td aria-label="Informational severity findings on ${date}: ${info}">${info}</td>
+                            <td aria-label="{% trans "Critical severity findings" %} ${date}: ${critical}">${critical}</td>
+                            <td aria-label="{% trans "High severity findings" %} ${date}: ${high}">${high}</td>
+                            <td aria-label="{% trans "Medium severity findings" %} ${date}: ${medium}">${medium}</td>
+                            <td aria-label="{% trans "Low severity findings" %} ${date}: ${low}">${low}</td>
+                            <td aria-label="{% trans "Informational severity findings" %} ${date}: ${info}">${info}</td>
                         </tr>
                     `;
                     tableBody.append(newRow);

@@ -87,7 +87,7 @@ def delete_engagement_survey(request, eid, sid):
             extra_tags="alert-danger")
 
     add_breadcrumb(
-        title="Delete " + survey.survey.name + " Questionnaire",
+        title=_("Delete %(name)s Questionnaire") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/delete_questionnaire.html", {
@@ -140,7 +140,7 @@ def answer_questionnaire(request, eid, sid):
             _("Questionnaire has errors, please correct."),
             extra_tags="alert-danger")
     add_breadcrumb(
-        title="Answer " + survey.survey.name + " Survey",
+        title=_("Answer %(name)s Survey") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/answer_survey.html", {
@@ -163,7 +163,7 @@ def assign_questionnaire(request, eid, sid):
             survey.save()
             return HttpResponseRedirect(reverse("view_engagement", args=(engagement.id,)))
 
-    add_breadcrumb(title="Assign Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Assign Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/assign_survey.html", {
         "survey": survey,
         "form": form,
@@ -176,7 +176,7 @@ def view_questionnaire(request, eid, sid):
     questions = get_answered_questions(survey=survey, read_only=True)
 
     add_breadcrumb(
-        title=survey.survey.name + " Questionnaire Responses",
+        title=_("%(name)s Questionnaire Responses") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/view_survey.html", {
@@ -235,7 +235,7 @@ def add_questionnaire(request, eid):
             extra_tags="alert-danger")
 
     form.fields["survey"].queryset = surveys
-    add_breadcrumb(title="Add Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/add_survey.html", {
         "surveys": surveys,
         "user": user,
@@ -287,11 +287,11 @@ def edit_questionnaire(request, sid):
                 _("Please correct any errors displayed below."),
                 extra_tags="alert-danger")
 
-    add_breadcrumb(title="Edit Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/create_questionnaire.html", {
         "survey": survey,
         "form": form,
-        "name": "Edit Questionnaire",
+        "name": _("Edit Questionnaire"),
     })
 
 
@@ -322,7 +322,7 @@ def delete_questionnaire(request, sid):
                     extra_tags="alert-success")
                 return HttpResponseRedirect(reverse("questionnaire"))
 
-    add_breadcrumb(title="Delete Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Delete Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/delete_questionnaire.html", {
         "survey": survey,
         "form": form,
@@ -353,11 +353,11 @@ def create_questionnaire(request):
             _("Please correct any errors displayed below."),
             extra_tags="alert-danger")
 
-    add_breadcrumb(title="Create Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Create Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/create_questionnaire.html", {
         "survey": survey,
         "form": form,
-        "name": "Create Survey",
+        "name": _("Create Survey"),
     })
 
 
@@ -398,11 +398,11 @@ def edit_questionnaire_questions(request, sid):
             _("Questionnaire questions not saved, please correct any errors displayed below."),
             extra_tags="alert-success")
 
-    add_breadcrumb(title="Update Questionnaire Questions", top_level=False, request=request)
+    add_breadcrumb(title=_("Update Questionnaire Questions"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/edit_survey_questions.html", {
         "survey": survey,
         "form": form,
-        "name": "Update Survey Questions",
+        "name": _("Update Survey Questions"),
     })
 
 
@@ -415,12 +415,12 @@ def questionnaire(request):
         if survey.expiration < tz.now():
             survey.delete()
 
-    add_breadcrumb(title="Questionnaires", top_level=True, request=request)
+    add_breadcrumb(title=_("Questionnaires"), top_level=True, request=request)
     return render(request, "defectDojo-engagement-survey/list_surveys.html", {
         "surveys": paged_surveys,
         "filtered": surveys,
         "general": general_surveys,
-        "name": "Questionnaires",
+        "name": _("Questionnaires"),
     })
 
 
@@ -428,11 +428,11 @@ def questions(request):
     questions = Question.polymorphic.all()
     questions = QuestionFilter(request.GET, queryset=questions)
     paged_questions = get_page_items(request, questions.qs, 25)
-    add_breadcrumb(title="Questions", top_level=False, request=request)
+    add_breadcrumb(title=_("Questions"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/list_questions.html", {
         "questions": paged_questions,
         "filtered": questions,
-        "name": "Questions",
+        "name": _("Questions"),
     })
 
 
@@ -494,9 +494,9 @@ def create_question(request):
                 resp += '<script type="text/javascript">window.close();</script>'
                 return HttpResponse(resp)
 
-    add_breadcrumb(title="Add Question", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Question"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/create_related_question.html", {
-        "name": "Add Question",
+        "name": _("Add Question"),
         "form": form,
         "textForm": textQuestionForm,
         "choiceForm": choiceQuestionFrom,
@@ -558,9 +558,9 @@ def edit_question(request, qid):
                 extra_tags="alert-success")
             return HttpResponseRedirect(reverse("questions"))
 
-    add_breadcrumb(title="Edit Question", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit Question"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/edit_question.html", {
-        "name": "Edit Question",
+        "name": _("Edit Question"),
         "question": question,
         "form": form,
     })
@@ -584,9 +584,9 @@ def add_choices(request):
                     resp = f'<script type="text/javascript">opener.dismissAddAnotherPopupDojo(window, "{escape(choice._get_pk_val())}", "{escape(choice.label)}");</script>'
                 resp += '<script type="text/javascript">window.close();</script>'
                 return HttpResponse(resp)
-    add_breadcrumb(title="Add Choice", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Choice"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/add_choices.html", {
-        "name": "Add Choice",
+        "name": _("Add Choice"),
         "form": form,
     })
 
@@ -618,7 +618,7 @@ def add_empty_questionnaire(request):
             extra_tags="alert-danger")
 
     form.fields["survey"].queryset = surveys
-    add_breadcrumb(title="Add Empty Questionnaire", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Empty Questionnaire"), top_level=False, request=request)
     return render(request, "defectDojo-engagement-survey/add_survey.html", {
         "surveys": surveys,
         "user": user,
@@ -636,7 +636,7 @@ def view_empty_survey(request, esid):
     engagement = None
     questions = get_answered_questions(survey=survey, read_only=True)
     add_breadcrumb(
-        title=survey.survey.name + " Questionnaire Responses",
+        title=_("%(name)s Questionnaire Responses") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/view_survey.html", {
@@ -678,7 +678,7 @@ def delete_empty_questionnaire(request, esid):
             extra_tags="alert-danger")
 
     add_breadcrumb(
-        title="Delete " + survey.survey.name + " Questionnaire",
+        title=_("Delete %(name)s Questionnaire") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/delete_questionnaire.html", {
@@ -712,7 +712,7 @@ def delete_general_questionnaire(request, esid):
             extra_tags="alert-danger")
 
     add_breadcrumb(
-        title="Delete " + survey.survey.name + " Questionnaire",
+        title=_("Delete %(name)s Questionnaire") % {"name": survey.survey.name},
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/delete_questionnaire.html", {
@@ -797,7 +797,7 @@ def answer_empty_survey(request, esid):
             _("Questionnaire has errors, please correct."),
             extra_tags="alert-danger")
     add_breadcrumb(
-        title="Answer Empty " + engagement_survey.name + " Questionnaire",
+        title=_("Answer Empty %(name)s Questionnaire") % {"name": engagement_survey.name},
         top_level=False,
         request=request)
     if survey is None:
@@ -842,7 +842,7 @@ def engagement_empty_survey(request, esid):
             _("Questionnaire could not be added."),
             extra_tags="alert-danger")
     add_breadcrumb(
-        title="Link Questionnaire to new Engagement",
+        title=_("Link Questionnaire to new Engagement"),
         top_level=False,
         request=request)
     return render(request, "defectDojo-engagement-survey/add_engagement.html", {"form": form})
@@ -891,7 +891,7 @@ class ExistingEngagementEmptySurveyView(View):
 
     def add_breadcrumb(self, request):
         add_breadcrumb(
-            title="Link Questionnaire to existing Engagement",
+            title=_("Link Questionnaire to existing Engagement"),
             top_level=False,
             request=request)
 

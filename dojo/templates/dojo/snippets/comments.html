@@ -4,7 +4,7 @@
 {% load authorization_tags %}
 <div class="panel panel-default table-responsive">
     <div class="panel-heading">
-        <h4><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>Notes <span class="pull-right"><a data-toggle="collapse" href="#vuln_notes"><i
+        <h4><i class="fa-solid fa-note-sticky dd-card-icon" aria-hidden="true"></i>{% trans "Notes" %} <span class="pull-right"><a data-toggle="collapse" href="#vuln_notes"><i
                 class="fa-solid fa-chevron-up"></i></a></span></h4>
     </div>
     {% if object|has_object_permission:"add" %}
@@ -13,7 +13,7 @@
           {% include "dojo/form_fields.html" with form=form %}
           <div class="form-group">
               <div class="col-sm-offset-2 col-sm-10">
-                  <input class="btn btn-secondary" label="Add Note" type="submit" id="add_note" value="Add Note"/>
+                  <input class="btn btn-secondary" label="Add Note" type="submit" id="add_note" value="{% trans "Add Note" %}"/>
               </div>
           </div>
       </form>
@@ -60,12 +60,12 @@
 
           <div class="row-sm-2">
             <strong>{{ note.author }}</strong>
-            <span class="text-muted">commented {{ note.date }}</span>
+            <span class="text-muted">{% blocktrans with date=note.date %}commented {{ date }}{% endblocktrans %}</span>
           </div>
           {% if note.edited %}
             <div class="row-sm-2">
               <strong>{{ note.editor }}</strong>
-              <span class="text-muted">edited {{ note.edit_time }}</span>
+              <span class="text-muted">{% blocktrans with time=note.edit_time %}edited {{ time }}{% endblocktrans %}</span>
             </div>
           {% endif %}
           {% if note.private %}
@@ -76,7 +76,7 @@
       </div>
       <div class="panel-body">
         {% if note.note_type != None %}
-          <strong>Note type : {{ note.note_type }}</strong>
+          <strong>{% trans "Note type" %} : {{ note.note_type }}</strong>
           <br><br>
         {% endif %}
         {{ note|linebreaks }}

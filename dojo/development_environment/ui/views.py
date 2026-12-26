@@ -25,9 +25,9 @@ def dev_env(request):
                   initial_queryset]
     devs = DevelopmentEnvironmentFilter(request.GET, queryset=initial_queryset)
     dev_page = get_page_items(request, devs.qs, 25)
-    add_breadcrumb(title="Environment List", top_level=True, request=request)
+    add_breadcrumb(title=_("Environment List"), top_level=True, request=request)
     return render(request, "dojo/dev_env.html", {
-        "name": "Environment",
+        "name": _("Environment"),
         "metric": False,
         "user": request.user,
         "devs": dev_page,
@@ -46,9 +46,9 @@ def add_dev_env(request):
                                  _("Environment added successfully."),
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse("dev_env"))
-    add_breadcrumb(title="Add Environment", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Environment"), top_level=False, request=request)
     return render(request, "dojo/new_dev_env.html", {
-        "name": "Add Environment",
+        "name": _("Add Environment"),
         "metric": False,
         "user": request.user,
         "form": form,
@@ -87,9 +87,9 @@ def edit_dev_env(request, deid):
                                         extra_tags="alert-warning")
             return HttpResponseRedirect(reverse("dev_env"))
 
-    add_breadcrumb(title="Edit Environment", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit Environment"), top_level=False, request=request)
     return render(request, "dojo/edit_dev_env.html", {
-        "name": "Edit Environment",
+        "name": _("Edit Environment"),
         "metric": False,
         "user": request.user,
         "form1": form1,

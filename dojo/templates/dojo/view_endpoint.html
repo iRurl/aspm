@@ -22,18 +22,18 @@
                 <h4 class="pull-left finding-title">
                     {% if host_view %}
                         <i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i><span title="{{ endpoint.host }}">
-                            Host: {{ endpoint.host|url_shortener }} -
-                            {{ endpoint.host_mitigated_endpoints_count }} / {{ endpoint.host_endpoints_count }} mitigated endpoints
+                            {% trans "Host:" %} {{ endpoint.host|url_shortener }} -
+                            {% blocktrans with mitigated=endpoint.host_mitigated_endpoints_count total=endpoint.host_endpoints_count %}{{ mitigated }} / {{ total }} mitigated endpoints{% endblocktrans %}
                         </span>
                     {% else %}
                         <i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i><span title="{{ endpoint }}">
-                            Endpoint: {{ endpoint|url_shortener }}{% if endpoint.is_broken %} <span data-toggle="tooltip" title="{% trans 'Endpoint is broken. Check documentation to look for fix process' %}" >&#128681;</span>{% endif %} -
+                            {% trans "Endpoint:" %} {{ endpoint|url_shortener }}{% if endpoint.is_broken %} <span data-toggle="tooltip" title="{% trans 'Endpoint is broken. Check documentation to look for fix process' %}" >&#128681;</span>{% endif %} -
                             {% if endpoint.mitigated %}
-                                Mitigated
+                                {% trans "Mitigated" %}
                             {% elif endpoint.active_findings_count > 0 %}
-                                Vulnerable
+                                {% trans "Vulnerable" %}
                             {% else %}
-                                No active verified findings
+                                {% trans "No active verified findings" %}
                             {% endif %}
                         </span>
                     {% endif %}
@@ -72,7 +72,7 @@
                                     <li role="separator" class="divider"></li>
                                     <li role="presentation">
                                         <a href="{% url 'endpoint_report' endpoint.id %}?active=1">
-                                            <i class="fa-solid fa-file-lines"></i> Report
+                                            <i class="fa-solid fa-file-lines"></i> {% trans "Report" %}
                                         </a>
                                     </li>
                                 {% if endpoint|has_object_permission:"delete" %}
@@ -86,7 +86,7 @@
                               {% else %}
                                 <li role="presentation">
                                     <a href="{% url 'endpoint_host_report' endpoint.id %}?&active=1">
-                                        <i class="fa-solid fa-file-lines"></i> Report
+                                        <i class="fa-solid fa-file-lines"></i> {% trans "Report" %}
                                     </a>
                                 </li>
                               {% endif %}
@@ -106,8 +106,7 @@
                                 <div class="pull-right inline-block text-end">
                                     <span class=" fa-2x">&nbsp;</span>
                                     <span>
-                                        Finding Age ({{ all_findings|length|apnumber }}
-                                        finding{{ all_findings|length|pluralize }})
+                                        {% blocktrans count counter=all_findings|length %}Finding Age ({{ counter }} finding){% plural %}Finding Age ({{ counter }} findings){% endblocktrans %}
                                     </span>
                                 </div>
                             </div>
@@ -133,7 +132,7 @@
                                       {% else %}
                                         <a href="{% url 'endpoint_host_report' endpoint.id %}">
                                       {% endif %}
-                                            endpoint finding{{ all_findings|length|pluralize }} <i
+                                            {% blocktrans count counter=all_findings|length %}endpoint finding{% plural %}endpoint findings{% endblocktrans %} <i
                                                 class="fa-solid fa-circle-right"></i></a>
                                     </span>
                                 </div>
@@ -171,7 +170,7 @@
 
     <div class="panel panel-default table-responsive">
         {% if host_view %}
-            <div class="panel-heading"><h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>Endpoints</h4></div>
+            <div class="panel-heading"><h4><i class="fa-solid fa-sitemap dd-card-icon" aria-hidden="true"></i>{% trans "Endpoints" %}</h4></div>
             {% if endpoints %}
                 {% colgroup endpoints into 3 cols as grouped_items %}
                 <table class="table-striped table table table-condensed table-hover finding-endpoints">
@@ -199,7 +198,7 @@
                 </div>
             {% endif %}
         {% else %}
-            <div class="panel-heading"><h4><i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i>Host</h4></div>
+            <div class="panel-heading"><h4><i class="fa-solid fa-server dd-card-icon" aria-hidden="true"></i>{% trans "Host" %}</h4></div>
             <div id="vuln_endpoints" class="panel-body table-responsive">
                 <a data-toggle="tooltip" data-placement="top" data-original-title="{{ endpoint.host }}"
                    title="{{ endpoint.host }}" href="{% url 'view_endpoint_host' endpoint.id %}">{{ endpoint.host|url_shortener }}</a>
@@ -210,7 +209,7 @@
     {% if not host_view and endpoint.tags.all %}
         <div class="panel panel-default tags">
             <div class="panel-heading">
-                <h4><i class="fa-solid fa-tags dd-card-icon" aria-hidden="true"></i>Tags</h4>
+                <h4><i class="fa-solid fa-tags dd-card-icon" aria-hidden="true"></i>{% trans "Tags" %}</h4>
             </div>
             <div class="tags panel-body">
                 {% include "dojo/snippets/tags.html" with tags=endpoint.tags.all %}
@@ -263,11 +262,11 @@
         <table id="findings" class="tablesorter-bootstrap table table-striped">
                 <thead>
                 <tr>
-                    <th>Title</th>
-                    <th class="text-center">Severity</th>
-                    <th class="text-center">EPSS Score / Percentile</th>
-                    <th class="text-center">Date</th>
-                    <th class="text-center">Age</th>
+                    <th>{% trans "Title" %}</th>
+                    <th class="text-center">{% trans "Severity" %}</th>
+                    <th class="text-center">{% trans "EPSS Score / Percentile" %}</th>
+                    <th class="text-center">{% trans "Date" %}</th>
+                    <th class="text-center">{% trans "Age" %}</th>
                     <th>{% trans "Found by" %}</th>
                 </tr>
                 </thead>

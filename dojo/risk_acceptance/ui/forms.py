@@ -6,7 +6,7 @@ from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 from dojo.finding.queries import get_authorized_findings_for_queryset
 from dojo.models import Finding, Risk_Acceptance
@@ -39,9 +39,9 @@ class EditRiskAcceptanceForm(forms.ModelForm):
             valid_extensions = settings.FILE_UPLOAD_TYPES
             if ext.lower() not in valid_extensions:
                 if accepted_extensions := f"{', '.join(valid_extensions)}":
-                    msg = f"Unsupported extension. Supported extensions are as follows: {accepted_extensions}"
+                    msg = _("Unsupported extension. Supported extensions are as follows: %(extensions)s") % {"extensions": accepted_extensions}
                 else:
-                    msg = "File uploads are prohibited due to the list of acceptable file extensions being empty"
+                    msg = _("File uploads are prohibited due to the list of acceptable file extensions being empty")
                 raise ValidationError(msg)
         return data
 
@@ -57,7 +57,7 @@ class RiskAcceptanceForm(EditRiskAcceptanceForm):
     accepted_findings = forms.ModelMultipleChoiceField(
         queryset=Finding.objects.none(), required=True,
         widget=forms.widgets.SelectMultiple(attrs={"size": 10}),
-        help_text=("Active, verified findings listed, please select to add findings."))
+        help_text=_("Active, verified findings listed, please select to add findings."))
     notes = forms.CharField(required=False, max_length=2400,
                             widget=forms.Textarea,
                             label=_("Notes"))

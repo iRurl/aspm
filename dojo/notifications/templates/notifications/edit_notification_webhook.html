@@ -6,8 +6,8 @@
          {% include "dojo/form_fields.html" with form=form %}
          <div class="form-group">
              <div class="col-sm-offset-2 col-sm-10">
-                 <input class="btn btn-primary" label="submit" type="submit" value="Submit and activate webhook"/>
-                 <input class="btn btn-danger" type="submit" label="deactivate_webhook" name="deactivate_webhook" value="Deactivate Webhook" />
+                 <input class="btn btn-primary" label="submit" type="submit" value="{% trans "Submit and activate webhook" %}"/>
+                 <input class="btn btn-danger" type="submit" label="deactivate_webhook" name="deactivate_webhook" value="{% trans "Deactivate Webhook" %}" />
              </div>
          </div>
      </form>

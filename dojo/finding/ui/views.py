@@ -332,7 +332,7 @@ class ListFindings(View, BaseListFindings):
             product = get_object_or_404(Product, id=product_id)
             user_has_permission_or_403(request.user, product, "view")
             context["show_product_column"] = False
-            context["product_tab"] = Product_Tab(product, title="Findings", tab="findings")
+            context["product_tab"] = Product_Tab(product, title=_("Findings"), tab="findings")
             context["jira_project"] = jira_services.get_project(product)
             if github_config := GITHUB_PKey.objects.filter(product=product).first():
                 context["github_config"] = github_config.git_conf_id
@@ -377,7 +377,7 @@ class ListFindings(View, BaseListFindings):
                 )
         # Show the "All findings" breadcrumb if nothing is coming from the product or engagement
         elif not self.get_engagement_id() and not self.get_product_id():
-            add_breadcrumb(title="Findings", top_level=not len(request.GET), request=request)
+            add_breadcrumb(title=_("Findings"), top_level=not len(request.GET), request=request)
 
         return request, context
 
@@ -676,7 +676,7 @@ class ViewFinding(View):
             "available_note_types": available_note_types,
             "enable_table_filtering": get_system_setting("enable_ui_table_based_searching"),
             "product_tab": Product_Tab(
-                finding.test.engagement.product, title="View Finding", tab="findings",
+                finding.test.engagement.product, title=_("View Finding"), tab="findings",
             ),
         }
         # Set the form using the context, and then update the context
@@ -802,7 +802,7 @@ class EditFinding(View):
             "gform": self.get_github_form(request, finding),
             "return_url": get_return_url(request),
             "product_tab": Product_Tab(
-                finding.test.engagement.product, title="Edit Finding", tab="findings",
+                finding.test.engagement.product, title=_("Edit Finding"), tab="findings",
             ),
         }
 
@@ -818,15 +818,15 @@ class EditFinding(View):
                 closing_disabled = len(get_missing_mandatory_notetypes(finding))
             if closing_disabled != 0:
                 error_inactive = ValidationError(
-                    "Can not set a finding as inactive without adding all mandatory notes",
+                    _("Can not set a finding as inactive without adding all mandatory notes"),
                     code="inactive_without_mandatory_notes",
                 )
                 error_false_p = ValidationError(
-                    "Can not set a finding as false positive without adding all mandatory notes",
+                    _("Can not set a finding as false positive without adding all mandatory notes"),
                     code="false_p_without_mandatory_notes",
                 )
                 error_out_of_scope = ValidationError(
-                    "Can not set a finding as out of scope without adding all mandatory notes",
+                    _("Can not set a finding as out of scope without adding all mandatory notes"),
                     code="out_of_scope_without_mandatory_notes",
                 )
                 if context["form"]["active"].value() is False:
@@ -838,8 +838,7 @@ class EditFinding(View):
                 messages.add_message(
                     request,
                     messages.ERROR,
-                    ("Can not set a finding as inactive, "
-                        "false positive or out of scope without adding all mandatory notes"),
+                    _("Can not set a finding as inactive, false positive or out of scope without adding all mandatory notes"),
                     extra_tags="alert-danger",
                 )
 
@@ -965,7 +964,7 @@ class EditFinding(View):
             )
 
             return finding, request, True
-        add_error_message_to_response("The form has errors, please correct them below.")
+        add_error_message_to_response(_("The form has errors, please correct them below."))
         add_field_errors_to_response(context["form"])
 
         return finding, request, False
@@ -1212,7 +1211,7 @@ def close_finding(request, fid):
             )
 
     product_tab = Product_Tab(
-        finding.test.engagement.product, title="Close", tab="findings",
+        finding.test.engagement.product, title=_("Close"), tab="findings",
     )
 
     return render(
@@ -1270,7 +1269,7 @@ def verify_finding(request, fid):
 
     product_tab = Product_Tab(
         finding.test.engagement.product,
-        title="Verify Finding",
+        title=_("Verify Finding"),
         tab="findings",
     )
 
@@ -1357,7 +1356,7 @@ def defect_finding_review(request, fid):
         form = DefectFindingForm()
 
     product_tab = Product_Tab(
-        finding.test.engagement.product, title="Jira Status Review", tab="findings",
+        finding.test.engagement.product, title=_("Jira Status Review"), tab="findings",
     )
 
     return render(
@@ -1468,7 +1467,7 @@ def copy_finding(request, fid):
             extra_tags="alert-danger",
         )
 
-    product_tab = Product_Tab(product, title="Copy Finding", tab="findings")
+    product_tab = Product_Tab(product, title=_("Copy Finding"), tab="findings")
     return render(
         request,
         "dojo/copy_object.html",
@@ -1507,7 +1506,7 @@ def remediation_date(request, fid):
 
     product_tab = Product_Tab(
         finding.test.engagement.product,
-        title="Planned Remediation Date",
+        title=_("Planned Remediation Date"),
         tab="findings",
     )
 
@@ -1653,7 +1652,7 @@ def request_finding_review(request, fid):
             return HttpResponseRedirect(reverse("view_finding", args=(finding.id,)))
 
     product_tab = Product_Tab(
-        finding.test.engagement.product, title="Review Finding", tab="findings",
+        finding.test.engagement.product, title=_("Review Finding"), tab="findings",
     )
 
     return render(
@@ -1732,7 +1731,7 @@ def clear_finding_review(request, fid):
         form = ClearFindingReviewForm(instance=finding)
 
     product_tab = Product_Tab(
-        finding.test.engagement.product, title="Clear Finding Review", tab="findings",
+        finding.test.engagement.product, title=_("Clear Finding Review"), tab="findings",
     )
 
     return render(
@@ -1798,7 +1797,7 @@ def mktemplate(request, fid):
             request,
             messages.SUCCESS,
             mark_safe(
-                'Finding template added successfully. You may edit it <a href="{}">here</a>.'.format(reverse("edit_template", args=(template.id,))),
+                _('Finding template added successfully. You may edit it <a href="%(url)s">here</a>.') % {"url": reverse("edit_template", args=(template.id,))},
             ),
             extra_tags="alert-success",
         )
@@ -1857,7 +1856,7 @@ def find_template_to_apply(request, fid):
     # just query all templates as this weird ordering above otherwise breaks Django ORM
     title_words = get_words_for_field(Finding_Template, "title")
     product_tab = Product_Tab(
-        test.engagement.product, title="Apply Template to Finding", tab="findings",
+        test.engagement.product, title=_("Apply Template to Finding"), tab="findings",
     )
     return render(
         request,
@@ -1948,7 +1947,7 @@ def choose_finding_template_options(request, tid, fid):
             form.fields["tags"].initial = template_finding_tags
     product_tab = Product_Tab(
         finding.test.engagement.product,
-        title="Finding Template Options",
+        title=_("Finding Template Options"),
         tab="findings",
     )
     return render(
@@ -2013,7 +2012,7 @@ def apply_template_to_finding(request, fid, tid):
             )
             product_tab = Product_Tab(
                 finding.test.engagement.product,
-                title="Apply Finding Template",
+                title=_("Apply Finding Template"),
                 tab="findings",
             )
             return render(
@@ -2038,7 +2037,7 @@ def templates(request):
 
     title_words = get_words_for_field(templates.qs, "title")
 
-    add_breadcrumb(title="Template Listing", top_level=True, request=request)
+    add_breadcrumb(title=_("Template Listing"), top_level=True, request=request)
     return render(
         request,
         "dojo/templates.html",
@@ -2112,9 +2111,9 @@ def add_template(request):
             _("Template form has error, please revise and try again."),
             extra_tags="alert-danger",
         )
-    add_breadcrumb(title="Add Template", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Template"), top_level=False, request=request)
     return render(
-        request, "dojo/add_template.html", {"form": form, "name": "Add Template"},
+        request, "dojo/add_template.html", {"form": form, "name": _("Add Template")},
     )
 
 
@@ -2167,13 +2166,13 @@ def edit_template(request, tid):
             extra_tags="alert-danger",
         )
 
-    add_breadcrumb(title="Edit Template", top_level=False, request=request)
+    add_breadcrumb(title=_("Edit Template"), top_level=False, request=request)
     return render(
         request,
         "dojo/add_template.html",
         {
             "form": form,
-            "name": "Edit Template",
+            "name": _("Edit Template"),
             "template": template,
         },
     )
@@ -2434,7 +2433,7 @@ def merge_finding_product(request, pid):
                 )
 
     product_tab = Product_Tab(
-        finding.test.engagement.product, title="Merge Findings", tab="findings",
+        finding.test.engagement.product, title=_("Merge Findings"), tab="findings",
     )
     custom_breadcrumb = {
         "Open Findings": reverse(
@@ -2449,7 +2448,7 @@ def merge_finding_product(request, pid):
         "dojo/merge_findings.html",
         {
             "form": form,
-            "name": "Merge Findings",
+            "name": _("Merge Findings"),
             "finding": finding,
             "product_tab": product_tab,
             "title": product_tab.title,
@@ -2482,14 +2481,14 @@ def _bulk_delete_findings(request, pid, form, finding_to_update, finds, total_fi
 
         if skipped_find_count > 0:
             add_error_message_to_response(
-                f"Skipped deletion of {skipped_find_count} findings because you are not authorized.",
+                _("Skipped deletion of %(count)s findings because you are not authorized.") % {"count": skipped_find_count},
             )
 
         if deleted_find_count > 0:
             messages.add_message(
                 request,
                 messages.SUCCESS,
-                f"Bulk delete of {deleted_find_count} findings was successful.",
+                _("Bulk delete of %(count)s findings was successful.") % {"count": deleted_find_count},
                 extra_tags="alert-success",
             )
 
@@ -2615,7 +2614,7 @@ def _bulk_update_finding_status_and_severity(finds, form, request, system_settin
         messages.add_message(
             request,
             messages.WARNING,
-            f"Skipped status update of {skipped_duplicate_count} duplicate findings. Duplicate findings cannot be active or verified.",
+            _("Skipped status update of %(count)s duplicate findings. Duplicate findings cannot be active or verified.") % {"count": skipped_duplicate_count},
             extra_tags="alert-warning",
         )
 
@@ -2667,8 +2666,7 @@ def _bulk_update_risk_acceptance(finds, form, request, prods):
         messages.add_message(
             request,
             messages.WARNING,
-            (f"Skipped simple risk acceptance of {skipped_risk_accept_count} findings, "
-             "simple risk acceptance is disabled on the related products"),
+            _("Skipped simple risk acceptance of %(count)s findings, simple risk acceptance is disabled on the related products") % {"count": skipped_risk_accept_count},
             extra_tags="alert-warning",
         )
 
@@ -2822,9 +2820,9 @@ def _bulk_unlink_from_jira(request, finds):
         add_success_message_to_response(f"{len(finding_groups)} {noun} unlinked from JIRA successfully")
     if unlinked_count > 0:
         noun = "finding" if unlinked_count == 1 else "findings"
-        add_success_message_to_response(f"{unlinked_count} {noun} unlinked from JIRA successfully")
+        add_success_message_to_response(_("%(count)s %(noun)s unlinked from JIRA successfully") % {"count": unlinked_count, "noun": noun})
     if not finding_groups and unlinked_count == 0:
-        add_error_message_to_response("None of the selected findings are linked to a JIRA issue")
+        add_error_message_to_response(_("None of the selected findings are linked to a JIRA issue"))
 
     # refresh from db so the push below does not see the deleted links
     return finds.all()
@@ -2867,10 +2865,10 @@ def _bulk_push_to_jira(finds, form, note):
                 success_count += 1
 
     for error_message, error_count in error_counts.items():
-        add_error_message_to_response(f"{error_count} finding groups could not be pushed to JIRA: {error_message}")
+        add_error_message_to_response(_("%(count)s finding groups could not be pushed to JIRA: %(error)s") % {"count": error_count, "error": error_message})
 
     if success_count > 0:
-        add_success_message_to_response(f"{success_count} finding groups pushed to JIRA successfully")
+        add_success_message_to_response(_("%(count)s finding groups pushed to JIRA successfully") % {"count": success_count})
 
     # refresh from db
     finds = finds.all()
@@ -2913,10 +2911,10 @@ def _bulk_push_to_jira(finds, form, note):
                 success_count += 1
 
     for error_message, error_count in error_counts.items():
-        add_error_message_to_response(f"{error_count} findings could not be pushed to JIRA: {error_message}")
+        add_error_message_to_response(_("%(count)s findings could not be pushed to JIRA: %(error)s") % {"count": error_count, "error": error_message})
 
     if success_count > 0:
-        add_success_message_to_response(f"{success_count} findings pushed to JIRA successfully")
+        add_success_message_to_response(_("%(count)s findings pushed to JIRA successfully") % {"count": success_count})
 
 
 def finding_bulk_update_all(request, pid=None):
@@ -2958,7 +2956,7 @@ def finding_bulk_update_all(request, pid=None):
 
             if skipped_find_count > 0:
                 add_error_message_to_response(
-                    f"Skipped update of {skipped_find_count} findings because you are not authorized.",
+                    _("Skipped update of %(count)s findings because you are not authorized.") % {"count": skipped_find_count},
                 )
 
             finds = prefetch_for_findings(finds)
@@ -3025,7 +3023,7 @@ def finding_bulk_update_all(request, pid=None):
                 messages.add_message(
                     request,
                     messages.SUCCESS,
-                    f"Bulk update of {actually_updated_count} findings was successful.",
+                    _("Bulk update of %(count)s findings was successful.") % {"count": actually_updated_count},
                     extra_tags="alert-success",
                 )
             elif updated_find_count > 0 and (
@@ -3040,7 +3038,7 @@ def finding_bulk_update_all(request, pid=None):
                 messages.add_message(
                     request,
                     messages.SUCCESS,
-                    f"Bulk update of {updated_find_count} findings was successful.",
+                    _("Bulk update of %(count)s findings was successful.") % {"count": updated_find_count},
                     extra_tags="alert-success",
                 )
         else:

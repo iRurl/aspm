@@ -8,6 +8,8 @@ in a response body. Every filter here runs its lookup inside
 ``dojo.location.queries.readable_tag_match`` instead, which is the same predicate the
 serializers use, so a filter never matches on a value the body would withhold.
 """
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 from django_filters import BooleanFilter, CharFilter
 from django_filters.constants import EMPTY_VALUES
 
@@ -74,26 +76,26 @@ def create_readable_tag_filters(help_text_header, context, *, location_field="pk
             lookup_expr=lookup,
             exclude=exclude,
             location_field=location_field,
-            help_text=f"{help_text_header}: {label}",
+            help_text=format_lazy(_("%(header)s: %(label)s"), header=help_text_header, label=label),
         )
 
     def in_list(label, *, exclude=False):
         return ReadableTagInFilter(
             exclude=exclude,
             location_field=location_field,
-            help_text=f"{help_text_header}: {label}",
+            help_text=format_lazy(_("%(header)s: %(label)s"), header=help_text_header, label=label),
         )
 
     return StaticMethodFilters.set_class_variables(
         context,
         {
-            "tags__name_exact": char("iexact", "Exact Match"),
-            "tags__name_not_exact": char("iexact", "Not Exact Match", exclude=True),
-            "tags__name_contains": char("icontains", "Contains"),
-            "tags__name_not_contains": char("icontains", "Not Contains", exclude=True),
-            "tags__name_starts_with": char("istartswith", "Starts With"),
-            "tags__name_ends_with": char("iendswith", "Ends With"),
-            "tags__name_includes": in_list("Included in List"),
-            "tags__name_not_includes": in_list("Not Included in List", exclude=True),
+            "tags__name_exact": char("iexact", _("Exact Match")),
+            "tags__name_not_exact": char("iexact", _("Not Exact Match"), exclude=True),
+            "tags__name_contains": char("icontains", _("Contains")),
+            "tags__name_not_contains": char("icontains", _("Not Contains"), exclude=True),
+            "tags__name_starts_with": char("istartswith", _("Starts With")),
+            "tags__name_ends_with": char("iendswith", _("Ends With")),
+            "tags__name_includes": in_list(_("Included in List")),
+            "tags__name_not_includes": in_list(_("Not Included in List"), exclude=True),
         },
     )

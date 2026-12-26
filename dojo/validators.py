@@ -7,6 +7,7 @@ from cvss import CVSS2, CVSS3, CVSS4
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
+from django.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -20,12 +21,12 @@ def tag_validator(value: str | list[str], exception_class: Callable = Validation
         return
 
     if isinstance(value, list):
-        error_messages.extend(f"Invalid tag: '{tag}'. Tags should not contain spaces, commas, or quotes." for tag in value if TAG_PATTERN.search(tag))
+        error_messages.extend(_("Invalid tag: '%(tag)s'. Tags should not contain spaces, commas, or quotes.") % {"tag": tag} for tag in value if TAG_PATTERN.search(tag))
     elif isinstance(value, str):
         if TAG_PATTERN.search(value):
-            error_messages.append(f"Invalid tag: '{value}'. Tags should not contain spaces, commas, or quotes.")
+            error_messages.append(_("Invalid tag: '%(tag)s'. Tags should not contain spaces, commas, or quotes.") % {"tag": value})
     else:
-        error_messages.append(f"Value must be a string or list of strings: {value} - {type(value)}.")
+        error_messages.append(_("Value must be a string or list of strings: %(value)s - %(type)s.") % {"value": value, "type": type(value)})
 
     if error_messages:
         logger.debug("Tag validation failed: %s", error_messages)
@@ -47,7 +48,7 @@ def clean_tags(value: str | list[str], exception_class: Callable = ValidationErr
         # Replace ALL occurrences of problematic characters in the tag
         return TAG_PATTERN.sub("_", value)
 
-    msg = f"Value must be a string or list of strings: {value} - {type(value)}."
+    msg = _("Value must be a string or list of strings: %(value)s - %(type)s.") % {"value": value, "type": type(value)}
     raise exception_class(msg)
 
 
@@ -62,18 +63,18 @@ def cvss3_validator(value: str | list[str], exception_class: Callable = Validati
             return
 
         if isinstance(vector_obj, CVSS4):
-            msg = "CVSS4 vector cannot be stored in the cvssv3 field. Use the cvssv4 field."
+            msg = _("CVSS4 vector cannot be stored in the cvssv3 field. Use the cvssv4 field.")
             raise exception_class(msg)
         if isinstance(vector_obj, CVSS2):
-            msg = "Unsupported CVSS2 version detected."
+            msg = _("Unsupported CVSS2 version detected.")
             raise exception_class(msg)
 
-        msg = "Unsupported CVSS version detected."
+        msg = _("Unsupported CVSS version detected.")
         raise exception_class(msg)
 
     # Explicitly raise an error if no CVSS vectors are found,
     # to avoid 'NoneType' errors during severity processing later.
-    msg = "No valid CVSS3 vectors found by cvss.parse_cvss_from_text()"
+    msg = _("No valid CVSS3 vectors found by cvss.parse_cvss_from_text()")
     raise exception_class(msg)
 
 
@@ -88,18 +89,18 @@ def cvss4_validator(value: str | list[str], exception_class: Callable = Validati
             return
 
         if isinstance(vector_obj, CVSS3):
-            msg = "CVSS3 vector cannot be stored in the cvssv4 field. Use the cvssv3 field."
+            msg = _("CVSS3 vector cannot be stored in the cvssv4 field. Use the cvssv3 field.")
             raise exception_class(msg)
         if isinstance(vector_obj, CVSS2):
-            msg = "Unsupported CVSS2 version detected."
+            msg = _("Unsupported CVSS2 version detected.")
             raise exception_class(msg)
 
-        msg = "Unsupported CVSS version detected."
+        msg = _("Unsupported CVSS version detected.")
         raise exception_class(msg)
 
     # Explicitly raise an error if no CVSS vectors are found,
     # to avoid 'NoneType' errors during severity processing later.
-    msg = "No valid CVSS4 vectors found by cvss.parse_cvss_from_text()"
+    msg = _("No valid CVSS4 vectors found by cvss.parse_cvss_from_text()")
     raise exception_class(msg)
 
 

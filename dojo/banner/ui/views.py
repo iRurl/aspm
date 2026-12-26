@@ -38,7 +38,7 @@ def configure_banner(request):
         )
 
     add_breadcrumb(
-        title="Banner Configuration", top_level=True, request=request,
+        title=_("Banner Configuration"), top_level=True, request=request,
     )
     return render(
         request,

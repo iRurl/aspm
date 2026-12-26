@@ -2,10 +2,9 @@
 {% block add_css %}{{ block.super }}{% endblock %}
 {% block content %}
     {{ block.super }}
-    <h3> Add files to {{ obj }}</h3>
+    <h3> {% trans "Add files to" %} {{ obj }}</h3>
     <div class="alert alert-info" role="alert">
-        You may add as many files to this {{ obj_type }} as needed (three new files at a time). To delete an file, check the
-        "Delete" checkbox under it.
+        {% blocktrans with obj_type=obj_type %}You may add as many files to this {{ obj_type }} as needed (three new files at a time). To delete a file, check the "Delete" checkbox under it.{% endblocktrans %}
     </div>
 
     <form class="" method="POST" enctype="multipart/form-data">
@@ -20,7 +19,7 @@
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
                     {{ files_formset.management_form }}
-                    <button class="btn btn-success">Save</button>
+                    <button class="btn btn-success">{% trans "Save" %}</button>
                 </div>
             </div>
         </fieldset>

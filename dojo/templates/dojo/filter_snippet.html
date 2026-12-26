@@ -56,20 +56,20 @@
                         </button>
                     {% else %}
                         <button id="apply" class="btn btn-primary me-2">
-                            <i class="fa-solid fa-filter"></i> Apply
+                            <i class="fa-solid fa-filter"></i> {% trans "Apply" %}
                         </button>
                         {% if clear_js %}
                             <a class="btn btn-outline-secondary me-2" href="#{{form_id}}" id="clear_js" role="button">
-                                <i class="fa-solid fa-xmark"></i> Clear
+                                <i class="fa-solid fa-xmark"></i> {% trans "Clear" %}
                             </a>
                         {% else %}
                             <a class="btn btn-outline-secondary me-2" href="{{ clear_link|default:request.path }}" id="clear" role="button">
-                                <i class="fa-solid fa-xmark"></i> Clear
+                                <i class="fa-solid fa-xmark"></i> {% trans "Clear" %}
                             </a>
                         {% endif %}
                         {% if restart_link %}
                             <a href="{{ restart_link }}" id="restart" class="btn btn-secondary">
-                                <i class="fa-solid fa-remove"></i> Restart
+                                <i class="fa-solid fa-remove"></i> {% trans "Restart" %}
                             </a>
                         {% endif %}
                         {% endif %}

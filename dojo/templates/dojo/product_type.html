@@ -17,7 +17,7 @@
                             <button id="show-filters" aria-label="{% trans 'Filters' %}" data-toggle="collapse" data-target="#the-filters" class="btn btn-primary toggle-filters"> <i class="fa-solid fa-filter"></i> <i class="caret"></i> </button>
                             {% if "add"|has_global_permission %}
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
-                                    data-toggle="dropdown" aria-expanded="true" aria-label="{{ labels.ORG_LABEL }} options">
+                                    data-toggle="dropdown" aria-expanded="true" aria-label="{% blocktrans with label=labels.ORG_LABEL %}{{ label }} options{% endblocktrans %}">
                                 <span class="fa-solid fa-screwdriver-wrench"></span>
                                 <span class="caret"></span>
                             </button>

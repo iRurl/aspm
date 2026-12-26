@@ -86,13 +86,13 @@
                 <!-- /.panel-heading -->
                 <table class="table table-bordered table-striped">
                     <tr>
-                        <th>Team</th>
+                        <th>{% trans "Team" %}</th>
                         <th class="nowrap">{% trans "Application Name" %}</th>
-                        <th>Severity</th>
+                        <th>{% trans "Severity" %}</th>
                         <th class="nowrap">{% trans "Short Description" %}</th>
                         <th class="nowrap">{% trans "Days Open" %}</th>
-                        <th>Status</th>
-                        <th> Engineer</th>
+                        <th>{% trans "Status" %}</th>
+                        <th> {% trans "Engineer" %}</th>
 
                     </tr>
                     {% for finding in details %}
@@ -102,7 +102,7 @@
                             <td>{{ finding.severity }}</td>
                             <td>{{ finding.title }}</td>
                             <td>{{ finding.age }}</td>
-                            <td>{% if finding.risk_accepted %}Accepted{% else %}Active{% endif %}</td>
+                            <td>{% if finding.risk_accepted %}{% trans "Accepted" %}{% else %}{% trans "Active" %}{% endif %}</td>
                             <td>{{ finding.reporter }}</td>
                         </tr>
                     {% endfor %}
@@ -123,11 +123,11 @@
                     <table class="table table-striped ">
                         <tr>
                             <th>{{ labels.ASSET_LABEL }}</th>
-                            <th>Critical</th>
-                            <th>High</th>
-                            <th>Medium</th>
-                            <th>Low</th>
-                            <th>Total</th>
+                            <th>{% trans "Critical" %}</th>
+                            <th>{% trans "High" %}</th>
+                            <th>{% trans "Medium" %}</th>
+                            <th>{% trans "Low" %}</th>
+                            <th>{% trans "Total" %}</th>
                         </tr>
                         {% for t in update %}
                             <tr>
@@ -155,11 +155,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-striped table-bordered">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ open_week_count.crit }}</td>
@@ -172,11 +172,11 @@
                 <table class="table table-striped table-bordered">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in o_week_dict.items %}
@@ -200,11 +200,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-striped table-bordered">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ critical_open_month }}</td>
@@ -217,11 +217,11 @@
                 <table class="table table-striped table-bordered">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in o_dict.items %}
@@ -247,11 +247,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-bordered table-striped">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ accepted_week_count.crit }}</td>
@@ -264,11 +264,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in a_week_dict.items %}
@@ -292,11 +292,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-bordered table-striped">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ critical_a_month }}</td>
@@ -309,11 +309,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in a_dict.items %}
@@ -340,11 +340,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-bordered  table-striped">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ closed_week_count.crit }}</td>
@@ -357,11 +357,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in c_week_dict.items %}
@@ -385,11 +385,11 @@
                 <!-- /.panel-heading -->
                 <table class="table table-bordered table-striped ">
                     <tr>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     <tr>
                         <td>{{ critical_c_month }}</td>
@@ -402,11 +402,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{{ labels.ASSET_LABEL }}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
 
                     </tr>
                     {% for key, value in c_dict.items %}
@@ -431,13 +431,13 @@
                 </div>
                 <table class="table table-bordered  table-striped">
                     <tr>
-                        <th>Weekly</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
-                        <th>Closed</th>
+                        <th>{% trans "Weekly" %}</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th>{% trans "Closed" %}</th>
                     </tr>
                     {% for items in week_stuff %}
                         <tr>
@@ -449,13 +449,13 @@
                 </table>
                 <table class="table table-bordered table-striped">
                     <tr>
-                        <th>Monthly</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
-                        <th>Closed</th>
+                        <th>{% trans "Monthly" %}</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th>{% trans "Closed" %}</th>
                     </tr>
                     {% for items in total %}
                         <tr>
@@ -475,11 +475,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{% trans "By Week" %}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     {% for items in week_a_stuff %}
                         <tr>
@@ -492,11 +492,11 @@
                 <table class="table table-bordered table-striped">
                     <tr>
                         <th>{% trans "By Month" %}</th>
-                        <th>Critical</th>
-                        <th>High</th>
-                        <th>Medium</th>
-                        <th>Low</th>
-                        <th>Total</th>
+                        <th>{% trans "Critical" %}</th>
+                        <th>{% trans "High" %}</th>
+                        <th>{% trans "Medium" %}</th>
+                        <th>{% trans "Low" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
                     {% for items in a_total %}
                         <tr>
@@ -519,11 +519,11 @@
                     <table class="table table-bordered table-striped">
                         <tr>
                             <th>{{ labels.ASSET_LABEL }}</th>
-                            <th>Critical</th>
-                            <th>High</th>
-                            <th>Medium</th>
-                            <th>Low</th>
-                            <th>Total</th>
+                            <th>{% trans "Critical" %}</th>
+                            <th>{% trans "High" %}</th>
+                            <th>{% trans "Medium" %}</th>
+                            <th>{% trans "Low" %}</th>
+                            <th>{% trans "Total" %}</th>
                         </tr>
                         {% for t in total_update %}
                             <tr>
@@ -546,23 +546,23 @@
                 </div>
                 <table class="table table-bordered table-striped">
                     <tr>
-                        <th>Days</th>
+                        <th>{% trans "Days" %}</th>
                         <th>{% trans "Bug Count" %}</th>
                     </tr>
                     <tr>
-                        <td>0 - 30 Days</td>
+                        <td>{% trans "0 - 30 Days" %}</td>
                         <td>{{ lt }}</td>
                     </tr>
                     <tr>
-                        <td>31 - 60 Days</td>
+                        <td>{% trans "31 - 60 Days" %}</td>
                         <td>{{ ls }}</td>
                     </tr>
                     <tr>
-                        <td>61 - 90 Days</td>
+                        <td>{% trans "61 - 90 Days" %}</td>
                         <td>{{ ln }}</td>
                     </tr>
                     <tr>
-                        <td>91+ Days</td>
+                        <td>{% trans "91+ Days" %}</td>
                         <td>{{ mn }}</td>
                     </tr>
                 </table>

@@ -61,7 +61,7 @@ class FileUpload(models.Model):
 
     def clean(self):
         if not self.title:
-            self.title = "<No Title>"
+            self.title = _("<No Title>")
 
         valid_extensions = settings.FILE_UPLOAD_TYPES
 

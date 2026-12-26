@@ -9,7 +9,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading tight">
                     <h3 class="has-filters">
-                        <i class="fa-solid fa-gavel dd-card-icon" aria-hidden="true"></i>Regulations
+                        <i class="fa-solid fa-gavel dd-card-icon" aria-hidden="true"></i>{% trans "Regulations" %}
                         {% if "dojo.add_regulation"|has_configuration_permission:request %}
                         <div class="dropdown pull-right">
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu1"
@@ -41,12 +41,12 @@
                            class="tablesorter-bootstrap table table-bordered table-condensed table-striped">
                         <thead>
                         <tr>
-                            <th>Regulation</th>
-                            <th>Acronym</th>
-                            <th>Jurisdiction</th>
-                            <th>Category</th>
-                            <th>Reference</th>
-                            <th>Description</th>
+                            <th>{% trans "Regulation" %}</th>
+                            <th>{% trans "Acronym" %}</th>
+                            <th>{% trans "Jurisdiction" %}</th>
+                            <th>{% trans "Category" %}</th>
+                            <th>{% trans "Reference" %}</th>
+                            <th>{% trans "Description" %}</th>
                         </tr>
                         </thead>
                         <tbody>

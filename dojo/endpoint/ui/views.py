@@ -76,12 +76,12 @@ def process_endpoints_view(request, *, host_view=False, vulnerable=False):
 
     paged_endpoints = get_page_items(request, endpoints.qs, 25)
 
-    view_name = "Vulnerable" if vulnerable else "All"
+    status = _("Vulnerable") if vulnerable else _("All")
 
     if host_view:
-        view_name += " Hosts"
+        view_name = _("%(status)s Hosts") % {"status": status}
     else:
-        view_name += " Endpoints"
+        view_name = _("%(status)s Endpoints") % {"status": status}
 
     add_breadcrumb(title=view_name, top_level=not len(request.GET), request=request)
 
@@ -163,7 +163,7 @@ def process_endpoint_view(request, eid, *, host_view=False):
     paged_findings = get_page_items(request, active_findings, 25)
     vulnerable = active_findings.count() != 0
 
-    product_tab = Product_Tab(endpoint.product, "Host" if host_view else "Endpoint", tab="endpoints")
+    product_tab = Product_Tab(endpoint.product, _("Host") if host_view else _("Endpoint"), tab="endpoints")
     return render(request,
                   "dojo/view_endpoint.html",
                   {"endpoint": endpoint,
@@ -200,10 +200,10 @@ def edit_endpoint(request, eid):
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse("view_endpoint", args=(endpoint.id,)))
     else:
-        add_breadcrumb(parent=endpoint, title="Edit", top_level=False, request=request)
+        add_breadcrumb(parent=endpoint, title=_("Edit"), top_level=False, request=request)
         form = EditEndpointForm(instance=endpoint)
 
-    product_tab = Product_Tab(endpoint.product, "Endpoint", tab="endpoints")
+    product_tab = Product_Tab(endpoint.product, _("Endpoint"), tab="endpoints")
 
     return render(request,
                   "dojo/edit_endpoint.html",
@@ -237,7 +237,7 @@ def delete_endpoint(request, eid):
         collector.collect([endpoint])
         rels = collector.nested()
 
-    product_tab = Product_Tab(endpoint.product, "Delete Endpoint", tab="endpoints")
+    product_tab = Product_Tab(endpoint.product, _("Delete Endpoint"), tab="endpoints")
 
     return render(request, "dojo/delete_endpoint.html",
                   {"endpoint": endpoint,
@@ -266,11 +266,11 @@ def add_endpoint(request, pid):
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse("endpoint") + "?product=" + pid)
 
-    product_tab = Product_Tab(product, "Add Endpoint", tab="endpoints")
+    product_tab = Product_Tab(product, _("Add Endpoint"), tab="endpoints")
 
     return render(request, template, {
         "product_tab": product_tab,
-        "name": "Add Endpoint",
+        "name": _("Add Endpoint"),
         "form": form})
 
 
@@ -290,10 +290,10 @@ def add_product_endpoint(request):
                                  _("Endpoint added successfully."),
                                  extra_tags="alert-success")
             return HttpResponseRedirect(reverse("endpoint") + f"?product={form.product.id}")
-    add_breadcrumb(title="Add Endpoint", top_level=False, request=request)
+    add_breadcrumb(title=_("Add Endpoint"), top_level=False, request=request)
     return render(request,
                   "dojo/add_endpoint.html",
-                  {"name": "Add Endpoint",
+                  {"name": _("Add Endpoint"),
                    "form": form,
                    })
 
@@ -313,8 +313,8 @@ def manage_meta_data(request, eid):
             )
             return HttpResponseRedirect(reverse("view_endpoint", args=(eid,)))
 
-    add_breadcrumb(parent=endpoint, title="Manage Metadata", top_level=False, request=request)
-    product_tab = Product_Tab(endpoint.product, "Edit Metadata", tab="endpoints")
+    add_breadcrumb(parent=endpoint, title=_("Manage Metadata"), top_level=False, request=request)
+    product_tab = Product_Tab(endpoint.product, _("Edit Metadata"), tab="endpoints")
     return render(
         request,
         "dojo/edit_metadata.html",
@@ -346,12 +346,12 @@ def endpoint_bulk_update_all(request, pid=None):
                 schedule_product_grade(prod.id)
 
             if skipped_endpoint_count > 0:
-                add_error_message_to_response(f"Skipped deletion of {skipped_endpoint_count} endpoints because you are not authorized.")
+                add_error_message_to_response(_("Skipped deletion of %(count)s endpoints because you are not authorized.") % {"count": skipped_endpoint_count})
 
             if deleted_endpoint_count > 0:
                 messages.add_message(request,
                     messages.SUCCESS,
-                    f"Bulk delete of {deleted_endpoint_count} endpoints was successful.",
+                    _("Bulk delete of %(count)s endpoints was successful.") % {"count": deleted_endpoint_count},
                     extra_tags="alert-success")
         elif endpoints_to_update:
 
@@ -365,7 +365,7 @@ def endpoint_bulk_update_all(request, pid=None):
             updated_endpoint_count = endpoints.count()
 
             if skipped_endpoint_count > 0:
-                add_error_message_to_response(f"Skipped mitigation of {skipped_endpoint_count} endpoints because you are not authorized.")
+                add_error_message_to_response(_("Skipped mitigation of %(count)s endpoints because you are not authorized.") % {"count": skipped_endpoint_count})
 
             eps_count = Endpoint_Status.objects.filter(endpoint__in=endpoints).update(
                 mitigated=True,
@@ -377,7 +377,7 @@ def endpoint_bulk_update_all(request, pid=None):
             if updated_endpoint_count > 0:
                 messages.add_message(request,
                                     messages.SUCCESS,
-                                    f"Bulk mitigation of {updated_endpoint_count} endpoints ({eps_count} endpoint statuses) was successful.",
+                                    _("Bulk mitigation of %(count)s endpoints (%(status_count)s endpoint statuses) was successful.") % {"count": updated_endpoint_count, "status_count": eps_count},
                                     extra_tags="alert-success")
         else:
             messages.add_message(request,
@@ -449,7 +449,7 @@ def migrate_endpoints_view(request):
     if not request.user.is_superuser:
         raise PermissionDenied
 
-    view_name = "Migrate endpoints"
+    view_name = _("Migrate endpoints")
 
     html_log = clean_hosts_run(apps=apps, change=(request.method == "POST"))
 
@@ -473,7 +473,7 @@ def import_endpoint_meta(request, pid):
                 messages.add_message(
                     request,
                     messages.ERROR,
-                    f"Report file is too large. Maximum supported size is {get_behaviour_setting("SCAN_FILE_MAX_SIZE")} MB",
+                    _("Report file is too large. Maximum supported size is %(max_size)s MB") % {"max_size": get_behaviour_setting("SCAN_FILE_MAX_SIZE")},
                     extra_tags="alert-danger")
 
             create_endpoints = form.cleaned_data["create_endpoints"]
@@ -484,11 +484,11 @@ def import_endpoint_meta(request, pid):
                 endpoint_meta_import(file, product, create_endpoints, create_tags, create_dojo_meta, origin="UI", request=request)
             except Exception as e:
                 logger.exception("An exception error occurred during the report import")
-                add_error_message_to_response(f"An exception error occurred during the report import:{e}")
+                add_error_message_to_response(_("An exception error occurred during the report import:%(error)s") % {"error": e})
             return HttpResponseRedirect(reverse("endpoint") + "?product=" + pid)
 
-    add_breadcrumb(title="Endpoint Meta Importer", top_level=False, request=request)
-    product_tab = Product_Tab(product, title="Endpoint Meta Importer", tab="endpoints")
+    add_breadcrumb(title=_("Endpoint Meta Importer"), top_level=False, request=request)
+    product_tab = Product_Tab(product, title=_("Endpoint Meta Importer"), tab="endpoints")
     return render(request, "dojo/endpoint_meta_importer.html", {
         "product_tab": product_tab,
         "form": form,

@@ -54,10 +54,10 @@
                             <th></th> <!-- Action 3-dots hamburger menu button -->
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th>{% dojo_sort request labels.ASSET_LABEL 'name' 'asc' %}</th>
-                            <th>Tags</th>
-                            <th> Criticality</th>
-                            <th> Metadata</th>
-                            <th class="text-center">Eng.</th>
+                            <th>{% trans "Tags" %}</th>
+                            <th> {% trans "Criticality" %}</th>
+                            <th> {% trans "Metadata" %}</th>
+                            <th class="text-center">{% trans "Eng." %}</th>
                             {% if system_settings.enable_jira %}
                             <th class="text-center">Jira</th>
                             {% endif %}
@@ -65,8 +65,8 @@
                             <th class="text-center">GitHub</th>
                             {% endif %}
                             <th>{% dojo_sort request 'Active (Verified) Findings' 'findings_count' %}</th>
-                            <th> Vulnerable Hosts / Locations</th>
-                            <th> Contact</th>
+                            <th> {% trans "Vulnerable Hosts / Locations" %}</th>
+                            <th> {% trans "Contact" %}</th>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th>{% dojo_sort request labels.ORG_LABEL 'prod_type__name' %}</th>
                         </tr>
@@ -81,13 +81,13 @@
                                       <ul class="dropdown-menu" aria-labelledby="dropdownMenu1" role="menu">
                                         <li role="presentation">
                                           <a class="" href="{% url 'view_product' prod.id %}">
-                                              <i class="fa-solid fa-rectangle-list"></i> View
+                                              <i class="fa-solid fa-rectangle-list"></i> {% trans "View" %}
                                           </a>
                                         </li>
                                         {% if prod|has_object_permission:"edit" %}
                                           <li role="presentation">
                                             <a class="" href="{% url 'edit_product' prod.id %}">
-                                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                                                <i class="fa-solid fa-pen-to-square"></i> {% trans "Edit" %}
                                             </a>
                                           </li>
                                         {% endif %}
@@ -170,7 +170,7 @@
                                           <li role="separator" class="divider"></li>
                                           <li role="presentation">
                                             <a class="text-danger" href="{% url 'delete_product' prod.id %}">
-                                              <i class="fa-solid fa-trash"></i> Delete
+                                              <i class="fa-solid fa-trash"></i> {% trans "Delete" %}
                                             </a>
                                           </li>
                                         {% endif %}
@@ -201,13 +201,12 @@
                                 </td>
                                 <td class="text-center">
                                   {% if prod.last_engagement_date %}
-                                    <i class="fa-solid fa-calendar-days happy-green-color has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>Engagements</b>" data-html="true"
-                                    data-content="{{ prod.active_engagement_count }} Active,
-                                    {{ prod.closed_engagement_count }} Closed<br>
+                                    <i class="fa-solid fa-calendar-days happy-green-color has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>{% trans "Engagements" %}</b>" data-html="true"
+                                    data-content="{% blocktrans with active=prod.active_engagement_count closed=prod.closed_engagement_count %}{{ active }} Active, {{ closed }} Closed{% endblocktrans %}<br>
                                     <b>{% trans "Last Assessed:" %}</b> {{ prod.last_engagement_date }}"></i>
                                   {% else %}
-                                    <i class="fa-solid fa-calendar-days text-danger has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>Engagements</b>" data-html="true"
-                                    data-content="No Engagements Exist"></i>
+                                    <i class="fa-solid fa-calendar-days text-danger has-popover" title="<i class='fa-solid fa-bullseye'></i> <b>{% trans "Engagements" %}</b>" data-html="true"
+                                    data-content="{% trans "No Engagements Exist" %}"></i>
                                   {% endif %}
                                 </td>
                                 {% if system_settings.enable_jira %}
@@ -251,7 +250,7 @@
                                 <td>
                                   {% if prod.product_manager %}
                                     {% if prod.product_manager != "0" %}
-                                      {{ prod.product_manager }}, <i>Manager</i>
+                                      {{ prod.product_manager }}, <i>{% trans "Manager" %}</i>
                                         {% if prod.team_manager or prod.technical_contact %}<br>{% endif %}
                                     {% endif %}
                                   {% endif %}
@@ -263,7 +262,7 @@
                                   {% endif %}
                                   {% if prod.technical_contact %}
                                     {% if prod.technical_contact != "0" %}
-                                      {{ prod.technical_contact }}, <i>Technical</i>
+                                      {{ prod.technical_contact }}, <i>{% trans "Technical" %}</i>
                                     {% endif %}
                                   {% endif %}
                                 </td>
@@ -403,7 +402,7 @@
                       $.extend( true, {}, buttonCommon, {
                           extend: 'excel',
                           autoFilter: true,
-                          sheetName: 'Exported data',
+                          sheetName: '{% trans "Exported data" %}',
                       }),
                       $.extend( true, {}, buttonCommon, {
                           extend: 'csv'

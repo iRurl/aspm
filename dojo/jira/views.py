@@ -329,7 +329,7 @@ class NewJiraView(View):
         if not user_has_configuration_permission(request.user, "dojo.add_jira_instance"):
             raise PermissionDenied
         jform = self.get_form_class()()
-        add_breadcrumb(title="New Jira Configuration", top_level=False, request=request)
+        add_breadcrumb(title=_("New Jira Configuration"), top_level=False, request=request)
         return render(request, self.get_template(), {"jform": jform})
 
     def post(self, request):
@@ -380,7 +380,7 @@ class NewJiraView(View):
             try:
                 epic_name = get_custom_field(jira, "Epic Name")
             except Exception:
-                msg = "Unable to find Epic Name. It will need to be found manually"
+                msg = _("Unable to find Epic Name. It will need to be found manually")
                 logger.exception(msg)  # already logged in jira_helper
                 messages.add_message(
                     request,
@@ -433,7 +433,7 @@ class AdvancedJiraView(View):
         if not user_has_configuration_permission(request.user, "dojo.add_jira_instance"):
             raise PermissionDenied
         jform = self.get_form_class()()
-        add_breadcrumb(title="New Jira Configuration (Advanced)", top_level=False, request=request)
+        add_breadcrumb(title=_("New Jira Configuration (Advanced)"), top_level=False, request=request)
         return render(request, self.get_template(), {"jform": jform})
 
     def post(self, request):
@@ -480,7 +480,7 @@ class EditJiraView(View):
             raise PermissionDenied
         jira = JIRA_Instance.objects.get(pk=jid)
         jform = self.get_form_class()(instance=jira)
-        add_breadcrumb(title="Edit JIRA Configuration", top_level=False, request=request)
+        add_breadcrumb(title=_("Edit JIRA Configuration"), top_level=False, request=request)
         return render(request, self.get_template(), {"jform": jform})
 
     def post(self, request, jid=None):
@@ -531,7 +531,7 @@ class ListJiraView(View):
             raise PermissionDenied
         jira_instances = JIRA_Instance.objects.all()
         context = {"jira_instances": jira_instances}
-        add_breadcrumb(title="JIRA List", top_level=not len(request.GET), request=request)
+        add_breadcrumb(title=_("JIRA List"), top_level=not len(request.GET), request=request)
         return render(request, self.get_template(), context)
 
 
@@ -554,7 +554,7 @@ class DeleteJiraView(View):
             collector.collect([jira_instance])
             rels = collector.nested()
 
-        add_breadcrumb(title="Delete", top_level=False, request=request)
+        add_breadcrumb(title=_("Delete"), top_level=False, request=request)
         return render(request, self.get_template(), {
             "inst": jira_instance,
             "form": form,
@@ -583,7 +583,7 @@ class DeleteJiraView(View):
                         url=request.build_absolute_uri(reverse("jira")))
                     return HttpResponseRedirect(reverse("jira"))
                 except Exception as e:
-                    add_error_message_to_response(f"Unable to delete JIRA Instance, probably because it is used by JIRA Issues: {e}")
+                    add_error_message_to_response(_("Unable to delete JIRA Instance, probably because it is used by JIRA Issues: %(error)s") % {"error": e})
 
         rels = ["Previewing the relationships has been disabled.", ""]
         display_preview = get_setting("DELETE_PREVIEW")
@@ -592,7 +592,7 @@ class DeleteJiraView(View):
             collector.collect([jira_instance])
             rels = collector.nested()
 
-        add_breadcrumb(title="Delete", top_level=False, request=request)
+        add_breadcrumb(title=_("Delete"), top_level=False, request=request)
         return render(request, self.get_template(), {
             "inst": jira_instance,
             "form": form,

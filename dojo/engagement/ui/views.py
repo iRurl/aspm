@@ -29,6 +29,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import Resolver404, reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views import View
 from django.views.decorators.cache import cache_page
 from django.views.decorators.http import require_POST
@@ -150,7 +151,7 @@ def engagement_calendar(request):
         if e.target_end:
             e.target_end += timedelta(days=1)
     add_breadcrumb(
-        title="Engagement Calendar", top_level=True, request=request)
+        title=_("Engagement Calendar"), top_level=True, request=request)
     return render(
         request, "dojo/calendar.html", {
             "caltype": "engagements",
@@ -203,7 +204,7 @@ def engagements(request, view):
     engagement_name_words = sorted(get_authorized_engagements("view").values_list("name", flat=True).distinct())
 
     add_breadcrumb(
-        title=f"{view.capitalize()} Engagements",
+        title=_("%(view)s Engagements") % {"view": view.capitalize()},
         top_level=not len(request.GET),
         request=request)
 
@@ -257,7 +258,7 @@ def engagements_all(request):
     eng_words = get_authorized_engagements("view").values_list("name", flat=True).distinct()
 
     add_breadcrumb(
-        title="All Engagements",
+        title=_("All Engagements"),
         top_level=not len(request.GET),
         request=request)
 
@@ -338,7 +339,7 @@ def edit_engagement(request, eid):
             logger.debug("showing jira-epic-form")
             jira_epic_form = JIRAEngagementForm(instance=engagement)
 
-    title = "Edit CI/CD Engagement" if is_ci_cd else "Edit Interactive Engagement"
+    title = _("Edit CI/CD Engagement") if is_ci_cd else _("Edit Interactive Engagement")
 
     product_tab = Product_Tab(engagement.product, title=title, tab="engagements")
     product_tab.setEngagement(engagement)
@@ -366,9 +367,9 @@ def delete_engagement(request, eid):
                 if get_setting("ASYNC_OBJECT_DELETE"):
                     async_del = async_delete()
                     async_del.delete(engagement)
-                    message = "Engagement and relationships will be removed in the background."
+                    message = _("Engagement and relationships will be removed in the background.")
                 else:
-                    message = "Engagement and relationships removed."
+                    message = _("Engagement and relationships removed.")
                     engagement.delete()
                 messages.add_message(
                     request,
@@ -377,14 +378,14 @@ def delete_engagement(request, eid):
                     extra_tags="alert-success")
                 return HttpResponseRedirect(reverse("view_engagements", args=(product.id, )))
 
-    rels = ["Previewing the relationships has been disabled.", ""]
+    rels = [_("Previewing the relationships has been disabled."), ""]
     display_preview = get_setting("DELETE_PREVIEW")
     if display_preview:
         collector = NestedObjects(using=DEFAULT_DB_ALIAS)
         collector.collect([engagement])
         rels = collector.nested()
 
-    product_tab = Product_Tab(product, title="Delete Engagement", tab="engagements")
+    product_tab = Product_Tab(product, title=_("Delete Engagement"), tab="engagements")
     product_tab.setEngagement(engagement)
     return render(request, "dojo/delete_engagement.html", {
         "product_tab": product_tab,
@@ -415,7 +416,7 @@ def copy_engagement(request, eid):
             _("Unable to copy engagement, please try again."),
             extra_tags="alert-danger")
 
-    product_tab = Product_Tab(product, title="Copy Engagement", tab="engagements")
+    product_tab = Product_Tab(product, title=_("Copy Engagement"), tab="engagements")
     return render(request, "dojo/copy_object.html", {
         "source": engagement,
         "source_label": "Engagement",
@@ -486,8 +487,8 @@ class ViewEngagement(View):
 
         title = ""
         if eng.engagement_type == "CI/CD":
-            title = " CI/CD"
-        product_tab = Product_Tab(prod, title="View" + title + " Engagement", tab="engagements")
+            title = _(" CI/CD")
+        product_tab = Product_Tab(prod, title=_("View %(title)s Engagement") % {"title": title}, tab="engagements")
         product_tab.setEngagement(eng)
         return render(
             request, self.get_template(), {
@@ -567,8 +568,8 @@ class ViewEngagement(View):
 
         title = ""
         if eng.engagement_type == "CI/CD":
-            title = " CI/CD"
-        product_tab = Product_Tab(prod, title="View" + title + " Engagement", tab="engagements")
+            title = _(" CI/CD")
+        product_tab = Product_Tab(prod, title=_("View %(title)s Engagement") % {"title": title}, tab="engagements")
         product_tab.setEngagement(eng)
         return render(
             request, self.get_template(), {
@@ -670,8 +671,8 @@ def add_tests(request, eid):
         form.initial["target_end"] = eng.target_end
         form.initial["lead"] = request.user
     add_breadcrumb(
-        parent=eng, title="Add Tests", top_level=False, request=request)
-    product_tab = Product_Tab(eng.product, title="Add Tests", tab="engagements")
+        parent=eng, title=_("Add Tests"), top_level=False, request=request)
+    product_tab = Product_Tab(eng.product, title=_("Add Tests"), tab="engagements")
     product_tab.setEngagement(eng)
     return render(request, "dojo/add_tests.html", {
         "product_tab": product_tab,
@@ -714,7 +715,7 @@ class ImportScanResultsView(View):
             product = get_object_or_404(Product, id=product_id)
             engagement_or_product = product
         else:
-            msg = "Either Engagement or Product has to be provided"
+            msg = _("Either Engagement or Product has to be provided")
             raise Exception(msg)
         # Ensure the supplied user has access to import to the engagement or product
         user_has_permission_or_403(user, engagement_or_product, "import")
@@ -767,11 +768,11 @@ class ImportScanResultsView(View):
         """
         custom_breadcrumb = None
         if engagement:
-            product_tab = Product_Tab(engagement.product, title="Import Scan Results", tab="engagements")
+            product_tab = Product_Tab(engagement.product, title=_("Import Scan Results"), tab="engagements")
             product_tab.setEngagement(engagement)
         else:
             custom_breadcrumb = {""}
-            product_tab = Product_Tab(product, title="Import Scan Results", tab="findings")
+            product_tab = Product_Tab(product, title=_("Import Scan Results"), tab="findings")
         return product_tab, custom_breadcrumb
 
     def handle_request(
@@ -821,7 +822,7 @@ class ImportScanResultsView(View):
             "engagement": engagement,
             "engagement_or_product": engagement_or_product,
             "custom_breadcrumb": custom_breadcrumb,
-            "title": "Import Scan Results",
+            "title": _("Import Scan Results"),
             "jform": jira_form,
             "scan_types": get_scan_types_sorted(),
             "push_all_jira_issues": push_all_jira_issues,
@@ -1166,7 +1167,7 @@ def complete_checklist(request, eid):
 
     add_breadcrumb(
         parent=eng,
-        title="Complete checklist",
+        title=_("Complete checklist"),
         top_level=False,
         request=request)
     if request.method == "POST":
@@ -1196,7 +1197,7 @@ def complete_checklist(request, eid):
         findings = Finding.objects.filter(test__in=tests).all()
         form = CheckForm(instance=checklist, findings=findings)
 
-    product_tab = Product_Tab(eng.product, title="Checklist", tab="engagements")
+    product_tab = Product_Tab(eng.product, title=_("Checklist"), tab="engagements")
     product_tab.setEngagement(eng)
     return render(request, "dojo/checklist.html", {
         "form": form,
@@ -1268,7 +1269,7 @@ def add_risk_acceptance(request, eid, fid=None):
         form.fields["accepted_findings"].initial = {fid}
         # Change the label for each finding in the dropdown
         form.fields["accepted_findings"].label_from_instance = lambda obj: f"({obj.test.scan_type}) - ({obj.severity}) - {obj.title} - {obj.date} - {obj.status()} - {obj.finding_group})"
-    product_tab = Product_Tab(eng.product, title="Risk Acceptance", tab="engagements")
+    product_tab = Product_Tab(eng.product, title=_("Risk Acceptance"), tab="engagements")
     product_tab.setEngagement(eng)
 
     return render(request, "dojo/add_risk_acceptance.html", {
@@ -1397,7 +1398,7 @@ def view_edit_risk_acceptance(request, eid, raid, *, edit_mode=False):
                 messages.add_message(
                     request,
                     messages.SUCCESS,
-                    f"Finding{'s' if len(findings) > 1 else ''} added successfully.",
+                    ngettext("Finding added successfully.", "Findings added successfully.", len(findings)),
                     extra_tags="alert-success")
         if not errors:
             logger.debug("redirecting to return_url")
@@ -1426,7 +1427,7 @@ def view_edit_risk_acceptance(request, eid, raid, *, edit_mode=False):
     add_findings_form.fields["accepted_findings"].widget.findings = unaccepted_findings
     add_findings_form.fields["accepted_findings"].widget.page_number = add_fpage.number
 
-    product_tab = Product_Tab(eng.product, title="Risk Acceptance", tab="engagements")
+    product_tab = Product_Tab(eng.product, title=_("Risk Acceptance"), tab="engagements")
     product_tab.setEngagement(eng)
     return render(
         request, "dojo/view_risk_acceptance.html", {
@@ -1521,7 +1522,7 @@ def upload_threatmodel(request, eid):
     eng = Engagement.objects.get(id=eid)
     add_breadcrumb(
         parent=eng,
-        title="Upload a threat model",
+        title=_("Upload a threat model"),
         top_level=False,
         request=request)
 
@@ -1541,7 +1542,7 @@ def upload_threatmodel(request, eid):
                 reverse("view_engagement", args=(eid, )))
     else:
         form = UploadThreatForm()
-    product_tab = Product_Tab(eng.product, title="Upload Threat Model", tab="engagements")
+    product_tab = Product_Tab(eng.product, title=_("Upload Threat Model"), tab="engagements")
     return render(request, "dojo/up_threat.html", {
         "form": form,
         "product_tab": product_tab,
@@ -1591,14 +1592,14 @@ def get_list_index(full_list, index):
 def get_engagements(request):
     url = request.META.get("QUERY_STRING")
     if not url:
-        msg = "Please use the export button when exporting engagements"
+        msg = _("Please use the export button when exporting engagements")
         raise ValidationError(msg)
     url = url.removeprefix("url=")
 
     path_items = list(filter(None, re.split(r"/|\?", url)))
 
     if not path_items or path_items[0] != "engagement":
-        msg = "URL is not an engagement view"
+        msg = _("URL is not an engagement view")
         raise ValidationError(msg)
 
     view = query = None
@@ -1672,7 +1673,7 @@ def excel_export(request):
     workbook = Workbook()
     workbook.iso_dates = True
     worksheet = workbook.active
-    worksheet.title = "Engagements"
+    worksheet.title = _("Engagements")
 
     font_bold = Font(bold=True)
 

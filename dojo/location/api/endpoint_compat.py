@@ -4,6 +4,7 @@ Compatibility viewsets and serializers for Endpoint API using new Location model
 These viewsets maintain API compatibility with the legacy Endpoint and Endpoint_Status
 models while using the new URL and LocationFindingReference models underneath.
 """
+from django.utils.translation import gettext_lazy as _
 import datetime
 
 from django.db.models import OuterRef, Prefetch, Subquery, Value
@@ -117,12 +118,12 @@ class V3EndpointCompatibleFilterSet(FilterSet):
 
     location_id = NumberFilter(field_name="location__id", lookup_expr="exact")
 
-    tag = ReadableTagFilter(lookup_expr="icontains", location_field=_LOCATION, help_text="Tag name contains")
-    tags = ReadableTagInFilter(location_field=_LOCATION, help_text="Comma separated list of exact tags (uses OR for multiple values)")
-    tags__and = ReadableTagANDFilter(location_field=_LOCATION, help_text="Comma separated list of exact tags to match with an AND expression")
-    not_tag = ReadableTagFilter(lookup_expr="icontains", exclude=True, location_field=_LOCATION, help_text="Not Tag name contains")
-    not_tags = ReadableTagInFilter(exclude=True, location_field=_LOCATION, help_text="Comma separated list of exact tags not present on model")
-    has_tags = ReadableHasTagsFilter(location_field=_LOCATION, label="Has tags")
+    tag = ReadableTagFilter(lookup_expr="icontains", location_field=_LOCATION, help_text=_("Tag name contains"))
+    tags = ReadableTagInFilter(location_field=_LOCATION, help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
+    tags__and = ReadableTagANDFilter(location_field=_LOCATION, help_text=_("Comma separated list of exact tags to match with an AND expression"))
+    not_tag = ReadableTagFilter(lookup_expr="icontains", exclude=True, location_field=_LOCATION, help_text=_("Not Tag name contains"))
+    not_tags = ReadableTagInFilter(exclude=True, location_field=_LOCATION, help_text=_("Comma separated list of exact tags not present on model"))
+    has_tags = ReadableHasTagsFilter(location_field=_LOCATION, label=_("Has tags"))
 
     o = OrderingFilter(
         fields=(

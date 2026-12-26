@@ -76,7 +76,7 @@ class EditEndpointForm(forms.ModelForm):
             product=self.product,
         )
         if endpoint.count() > 1 or (endpoint.count() == 1 and endpoint.first().pk != self.endpoint_instance.pk):
-            msg = "It appears as though an endpoint with this data already exists for this product."
+            msg = _("It appears as though an endpoint with this data already exists for this product.")
             raise forms.ValidationError(msg, code="invalid")
 
         return cleaned_data
@@ -88,15 +88,15 @@ class EditEndpointForm(forms.ModelForm):
 
 class AddEndpointForm(forms.Form):
     endpoint = forms.CharField(max_length=5000, required=True, label=_("Endpoint(s)"),
-                               help_text="The IP address, host name or full URL. You may enter one endpoint per line. "
-                                         "Each must be valid.",
+                               help_text=_("The IP address, host name or full URL. You may enter one endpoint per line. "
+                                         "Each must be valid."),
                                widget=forms.widgets.Textarea(attrs={"rows": "15", "cols": "400"}))
     product = forms.CharField(required=True,
                               label=labels.ASSET_LABEL, help_text=labels.ASSET_ENDPOINT_HELP,
                               widget=forms.widgets.HiddenInput())
     tags = TagField(required=False,
-                    help_text="Add tags that help describe this endpoint.  "
-                              "Choose from the list or add new tags. Press Enter key to add.")
+                    help_text=_("Add tags that help describe this endpoint.  "
+                              "Choose from the list or add new tags. Press Enter key to add."))
 
     def __init__(self, *args, **kwargs):
         product = None
@@ -141,7 +141,7 @@ class AddEndpointForm(forms.Form):
             else:
                 self.product = Product.objects.get(id=int(product))
         else:
-            msg = "Please enter a valid URL or IP address."
+            msg = _("Please enter a valid URL or IP address.")
             raise forms.ValidationError(msg, code="invalid")
 
         endpoints_to_add_list, errors = validate_endpoints_to_add(endpoint)

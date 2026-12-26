@@ -85,7 +85,7 @@ class SystemSettingsView(View):
         # Set up the initial context
         context = self.get_context(request)
         # Add some breadcrumbs
-        add_breadcrumb(title="System settings", top_level=False, request=request)
+        add_breadcrumb(title=_("System settings"), top_level=False, request=request)
         # Render the page
         return render(request, self.get_template(), context)
 
@@ -99,7 +99,7 @@ class SystemSettingsView(View):
         context = self.get_context(request)
         request, _ = self.validate_form(request, context)
         # Add some breadcrumbs
-        add_breadcrumb(title="System settings", top_level=False, request=request)
+        add_breadcrumb(title=_("System settings"), top_level=False, request=request)
         # Render the page
         return render(request, self.get_template(), context)
 
@@ -111,5 +111,5 @@ class CeleryStatusView(View):
     ) -> HttpResponse:
         if not request.user.is_superuser:
             raise PermissionDenied
-        add_breadcrumb(title="Celery status", top_level=False, request=request)
+        add_breadcrumb(title=_("Celery status"), top_level=False, request=request)
         return render(request, "dojo/celery_status.html")

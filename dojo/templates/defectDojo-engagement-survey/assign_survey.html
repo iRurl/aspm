@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
     {{ block.super }}
-	<h3>Assign User to Questionnaire {{ survey }}</h3>
+	<h3>{% trans "Assign User to Questionnaire" %} {{ survey }}</h3>
 	<form class="" method="post">{% csrf_token %}
 		{% include "dojo/form_fields.html" with form=form %}
 		<div class="form-group">
 			<div class="col-sm-offset-2 col-sm-10">
-				<a class="btn btn-primary" href="{{request.META.HTTP_REFERER}}"> Return </a>
-				<input class="btn btn-primary" type="submit" label="assign_questionnaire" name="assign_questionnaire" value="Assign Questionnaire" /> 
+				<a class="btn btn-primary" href="{{request.META.HTTP_REFERER}}"> {% trans "Return" %} </a>
+				<input class="btn btn-primary" type="submit" label="assign_questionnaire" name="assign_questionnaire" value="{% trans "Assign Questionnaire" %}" /> 
 			</div>
 		</div>
 	</form>

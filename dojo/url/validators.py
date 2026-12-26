@@ -5,6 +5,7 @@ from contextlib import suppress
 
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_ipv46_address
+from django.utils.translation import gettext_lazy as _
 
 
 def validate_protocol(value: str) -> None:
@@ -17,14 +18,14 @@ def validate_protocol(value: str) -> None:
 def validate_query(value: str) -> None:
     """Validate that the query does not start with "?"."""
     if value.startswith("?"):
-        msg = "Query cannot begin with a '?'"
+        msg = _("Query cannot begin with a '?'")
         raise ValidationError(msg)
 
 
 def validate_fragment(value: str) -> None:
     """Validate that the fragment does not start with "#"."""
     if value.startswith("#"):
-        msg = "Query cannot begin with a '#'"
+        msg = _("Query cannot begin with a '#'")
         raise ValidationError(msg)
 
 
@@ -39,7 +40,7 @@ def validate_host_or_ip(value: str) -> None:
         validate_host(value)
         return
     # Neither worked... Not much can be done here
-    msg = "Host must be a alphanumeric, or a valid IPv4 or IPv6"
+    msg = _("Host must be a alphanumeric, or a valid IPv4 or IPv6")
     raise ValidationError(msg)
 
 
@@ -49,7 +50,7 @@ def validate_user_info(value: str) -> False:
         # https://tools.ietf.org/html/rfc3986#section-3.2.1
         r"^[A-Za-z0-9\.\-_~%\!\$&\'\(\)\*\+,;=:]+$",
     ).match(value):
-        msg = "User info is not in the correct format"
+        msg = _("User info is not in the correct format")
         raise ValidationError(msg)
 
 
@@ -61,7 +62,7 @@ def validate_host(value: str) -> bool:
         # Final label (or single label if no dots)
         r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?|localhost)$",
     ).match(value):
-        msg = "Host must be alphanumeric"
+        msg = _("Host must be alphanumeric")
         raise ValidationError(msg)
 
 

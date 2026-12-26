@@ -65,7 +65,7 @@ logger = logging.getLogger(__name__)
 
 labels = get_labels()
 
-BOOLEAN_CHOICES = (("false", "No"), ("true", "Yes"))
+BOOLEAN_CHOICES = (("false", _("No")), ("true", _("Yes")))
 EARLIEST_FINDING = None
 
 
@@ -490,7 +490,7 @@ class DojoFilter(FilterSet):
                     self.form.fields[field].autocomplete_tags = tagged_model.tags.tag_model.objects.all().order_by("name")
 
                 if exclude:
-                    self.form.fields[field].label = "Not " + self.form.fields[field].label
+                    self.form.fields[field].label = _("Not ") + self.form.fields[field].label
 
     def filter_queryset(self, queryset):
         qs = super().filter_queryset(queryset)
@@ -748,21 +748,21 @@ class FindingTagFilter(DojoFilter):
     tag = CharFilter(
         field_name="tags__name",
         lookup_expr="icontains",
-        label="Tag name contains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        label=_("Tag name contains"),
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
         to_field_name="name",
         queryset=Finding.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected tags (OR logic)",
+        help_text=_("Filter Findings by the selected tags (OR logic)"),
     )
 
     tags_and = ModelMultipleChoiceFilter(
         field_name="tags__name",
         to_field_name="name",
         queryset=Finding.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected tags (AND logic)",
-        label="Tags (AND)",
+        help_text=_("Filter Findings by the selected tags (AND logic)"),
+        label=_("Tags (AND)"),
         conjoined=True,
     )
 
@@ -770,16 +770,16 @@ class FindingTagFilter(DojoFilter):
         field_name="test__tags__name",
         to_field_name="name",
         queryset=Test.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected Test tags (OR logic)",
-        label="Test Tags",
+        help_text=_("Filter Findings by the selected Test tags (OR logic)"),
+        label=_("Test Tags"),
     )
 
     test__tags_and = ModelMultipleChoiceFilter(
         field_name="test__tags__name",
         to_field_name="name",
         queryset=Test.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected Test tags (AND logic)",
-        label="Test Tags (AND)",
+        help_text=_("Filter Findings by the selected Test tags (AND logic)"),
+        label=_("Test Tags (AND)"),
         conjoined=True,
     )
 
@@ -787,16 +787,16 @@ class FindingTagFilter(DojoFilter):
         field_name="test__engagement__tags__name",
         to_field_name="name",
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected Engagement tags (OR logic)",
-        label="Engagement Tags",
+        help_text=_("Filter Findings by the selected Engagement tags (OR logic)"),
+        label=_("Engagement Tags"),
     )
 
     test__engagement__tags_and = ModelMultipleChoiceFilter(
         field_name="test__engagement__tags__name",
         to_field_name="name",
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected Engagement tags (AND logic)",
-        label="Engagement Tags (AND)",
+        help_text=_("Filter Findings by the selected Engagement tags (AND logic)"),
+        label=_("Engagement Tags (AND)"),
         conjoined=True,
     )
 
@@ -804,7 +804,7 @@ class FindingTagFilter(DojoFilter):
         field_name="test__engagement__product__tags__name",
         to_field_name="name",
         queryset=Product.tags.tag_model.objects.all().order_by("name"),
-        help_text="Filter Findings by the selected Product tags (OR logic)",
+        help_text=_("Filter Findings by the selected Product tags (OR logic)"),
         label=_("Product Tags"),
     )
 
@@ -821,21 +821,21 @@ class FindingTagFilter(DojoFilter):
         field_name="tags__name",
         to_field_name="name",
         queryset=Finding.tags.tag_model.objects.all().order_by("name"),
-        help_text="Search for tags on a Finding that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Finding that contain a given pattern, and exclude them"),
         exclude=True)
     not_test__tags = ModelMultipleChoiceFilter(
         field_name="test__tags__name",
         to_field_name="name",
-        label="Test without tags",
+        label=_("Test without tags"),
         queryset=Test.tags.tag_model.objects.all().order_by("name"),
-        help_text="Search for tags on a Test that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Test that contain a given pattern, and exclude them"),
         exclude=True)
     not_test__engagement__tags = ModelMultipleChoiceFilter(
         field_name="test__engagement__tags__name",
         to_field_name="name",
-        label="Engagement without tags",
+        label=_("Engagement without tags"),
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"),
-        help_text="Search for tags on a Engagement that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Engagement that contain a given pattern, and exclude them"),
         exclude=True)
     not_test__engagement__product__tags = ModelMultipleChoiceFilter(
         field_name="test__engagement__product__tags__name",
@@ -851,35 +851,35 @@ class FindingTagFilter(DojoFilter):
 
 class FindingTagStringFilter(FilterSet):
     tags_contains = CharFilter(
-        label="Finding Tag Contains",
+        label=_("Finding Tag Contains"),
         field_name="tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     tags = CharFilter(
-        label="Finding Tag",
+        label=_("Finding Tag"),
         field_name="tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     test__tags_contains = CharFilter(
-        label="Test Tag Contains",
+        label=_("Test Tag Contains"),
         field_name="test__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     test__tags = CharFilter(
-        label="Test Tag",
+        label=_("Test Tag"),
         field_name="test__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     test__engagement__tags_contains = CharFilter(
-        label="Engagement Tag Contains",
+        label=_("Engagement Tag Contains"),
         field_name="test__engagement__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     test__engagement__tags = CharFilter(
-        label="Engagement Tag",
+        label=_("Engagement Tag"),
         field_name="test__engagement__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     test__engagement__product__tags_contains = CharFilter(
         label=labels.ASSET_FILTERS_TAG_ASSET_CONTAINS_LABEL,
         field_name="test__engagement__product__tags__name",
@@ -892,40 +892,40 @@ class FindingTagStringFilter(FilterSet):
         help_text=labels.ASSET_FILTERS_TAG_ASSET_HELP)
 
     not_tags_contains = CharFilter(
-        label="Finding Tag Does Not Contain",
+        label=_("Finding Tag Does Not Contain"),
         field_name="tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Finding that contain a given pattern, and exclude them"),
         exclude=True)
     not_tags = CharFilter(
-        label="Not Finding Tag",
+        label=_("Not Finding Tag"),
         field_name="tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Finding that are an exact match, and exclude them"),
         exclude=True)
     not_test__tags_contains = CharFilter(
-        label="Test Tag Does Not Contain",
+        label=_("Test Tag Does Not Contain"),
         field_name="test__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Test that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Test that contain a given pattern, and exclude them"),
         exclude=True)
     not_test__tags = CharFilter(
-        label="Not Test Tag",
+        label=_("Not Test Tag"),
         field_name="test__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Test that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Test that are an exact match, and exclude them"),
         exclude=True)
     not_test__engagement__tags_contains = CharFilter(
-        label="Engagement Tag Does Not Contain",
+        label=_("Engagement Tag Does Not Contain"),
         field_name="test__engagement__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Engagement that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Engagement that contain a given pattern, and exclude them"),
         exclude=True)
     not_test__engagement__tags = CharFilter(
-        label="Not Engagement Tag",
+        label=_("Not Engagement Tag"),
         field_name="test__engagement__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Engagement that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Engagement that are an exact match, and exclude them"),
         exclude=True)
     not_test__engagement__product__tags_contains = CharFilter(
         label=labels.ASSET_FILTERS_TAG_NOT_CONTAIN_LABEL,
@@ -1318,12 +1318,12 @@ class MetricsEndpointFilterHelper(FilterSet):
     start_date = DateFilter(field_name="date", label=_("Start Date"), lookup_expr=("gt"))
     end_date = DateFilter(field_name="date", label=_("End Date"), lookup_expr=("lt"))
     date = MetricsDateRangeFilter()
-    finding__test__engagement__version = CharFilter(lookup_expr="icontains", label="Engagement Version")
+    finding__test__engagement__version = CharFilter(lookup_expr="icontains", label=_("Engagement Version"))
     finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label=_("Severity"))
-    endpoint__host = CharFilter(lookup_expr="icontains", label="Endpoint Host")
-    finding_title = CharFilter(lookup_expr="icontains", label="Finding Title")
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    endpoint__host = CharFilter(lookup_expr="icontains", label=_("Endpoint Host"))
+    finding_title = CharFilter(lookup_expr="icontains", label=_("Finding Title"))
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
 
 
 class MetricsEndpointFilter(MetricsEndpointFilterHelper):
@@ -1336,22 +1336,22 @@ class MetricsEndpointFilter(MetricsEndpointFilterHelper):
     endpoint__tags = ModelMultipleChoiceFilter(
         field_name="endpoint__tags__name",
         to_field_name="name",
-        label="Endpoint tags",
+        label=_("Endpoint tags"),
         queryset=Endpoint.tags.tag_model.objects.all().order_by("name"))
     finding__tags = ModelMultipleChoiceFilter(
         field_name="finding__tags__name",
         to_field_name="name",
-        label="Finding tags",
+        label=_("Finding tags"),
         queryset=Finding.tags.tag_model.objects.all().order_by("name"))
     finding__test__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__tags__name",
         to_field_name="name",
-        label="Test tags",
+        label=_("Test tags"),
         queryset=Test.tags.tag_model.objects.all().order_by("name"))
     finding__test__engagement__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__engagement__tags__name",
         to_field_name="name",
-        label="Engagement tags",
+        label=_("Engagement tags"),
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"))
     finding__test__engagement__product__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__engagement__product__tags__name",
@@ -1362,25 +1362,25 @@ class MetricsEndpointFilter(MetricsEndpointFilterHelper):
         field_name="endpoint__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Endpoint without tags",
+        label=_("Endpoint without tags"),
         queryset=Endpoint.tags.tag_model.objects.all().order_by("name"))
     not_finding__tags = ModelMultipleChoiceFilter(
         field_name="finding__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Finding without tags",
+        label=_("Finding without tags"),
         queryset=Finding.tags.tag_model.objects.all().order_by("name"))
     not_finding__test__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Test without tags",
+        label=_("Test without tags"),
         queryset=Test.tags.tag_model.objects.all().order_by("name"))
     not_finding__test__engagement__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__engagement__tags__name",
         to_field_name="name",
         exclude=True,
-        label="Engagement without tags",
+        label=_("Engagement without tags"),
         queryset=Engagement.tags.tag_model.objects.all().order_by("name"))
     not_finding__test__engagement__product__tags = ModelMultipleChoiceFilter(
         field_name="finding__test__engagement__product__tags__name",
@@ -1433,52 +1433,52 @@ class MetricsEndpointFilterWithoutObjectLookups(MetricsEndpointFilterHelper, Fin
         field_name="finding__test__engagement",
         lookup_expr="iexact",
         label=_("Engagement Name"),
-        help_text="Search for Engagement names that are an exact match")
+        help_text=_("Search for Engagement names that are an exact match"))
     finding__test__engagement_contains = CharFilter(
         field_name="finding__test__engagement",
         lookup_expr="icontains",
-        label="Engagement Name Contains",
-        help_text="Search for Engagement names that contain a given pattern")
+        label=_("Engagement Name Contains"),
+        help_text=_("Search for Engagement names that contain a given pattern"))
     endpoint__tags_contains = CharFilter(
-        label="Endpoint Tag Contains",
+        label=_("Endpoint Tag Contains"),
         field_name="endpoint__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Endpoint that contain a given pattern")
+        help_text=_("Search for tags on a Endpoint that contain a given pattern"))
     endpoint__tags = CharFilter(
-        label="Endpoint Tag",
+        label=_("Endpoint Tag"),
         field_name="endpoint__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Endpoint that are an exact match")
+        help_text=_("Search for tags on a Endpoint that are an exact match"))
     finding__tags_contains = CharFilter(
-        label="Finding Tag Contains",
+        label=_("Finding Tag Contains"),
         field_name="finding__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     finding__tags = CharFilter(
-        label="Finding Tag",
+        label=_("Finding Tag"),
         field_name="finding__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     finding__test__tags_contains = CharFilter(
-        label="Test Tag Contains",
+        label=_("Test Tag Contains"),
         field_name="finding__test__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     finding__test__tags = CharFilter(
-        label="Test Tag",
+        label=_("Test Tag"),
         field_name="finding__test__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     finding__test__engagement__tags_contains = CharFilter(
-        label="Engagement Tag Contains",
+        label=_("Engagement Tag Contains"),
         field_name="finding__test__engagement__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern")
+        help_text=_("Search for tags on a Finding that contain a given pattern"))
     finding__test__engagement__tags = CharFilter(
-        label="Engagement Tag",
+        label=_("Engagement Tag"),
         field_name="finding__test__engagement__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match")
+        help_text=_("Search for tags on a Finding that are an exact match"))
     finding__test__engagement__product__tags_contains = CharFilter(
         label=labels.ASSET_FILTERS_TAG_ASSET_CONTAINS_LABEL,
         field_name="finding__test__engagement__product__tags__name",
@@ -1491,52 +1491,52 @@ class MetricsEndpointFilterWithoutObjectLookups(MetricsEndpointFilterHelper, Fin
         help_text=labels.ASSET_FILTERS_TAG_ASSET_HELP)
 
     not_endpoint__tags_contains = CharFilter(
-        label="Endpoint Tag Does Not Contain",
+        label=_("Endpoint Tag Does Not Contain"),
         field_name="endpoint__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Endpoint that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Endpoint that contain a given pattern, and exclude them"),
         exclude=True)
     not_endpoint__tags = CharFilter(
-        label="Not Endpoint Tag",
+        label=_("Not Endpoint Tag"),
         field_name="endpoint__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Endpoint that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Endpoint that are an exact match, and exclude them"),
         exclude=True)
     not_finding__tags_contains = CharFilter(
-        label="Finding Tag Does Not Contain",
+        label=_("Finding Tag Does Not Contain"),
         field_name="finding__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Finding that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Finding that contain a given pattern, and exclude them"),
         exclude=True)
     not_finding__tags = CharFilter(
-        label="Not Finding Tag",
+        label=_("Not Finding Tag"),
         field_name="finding__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Finding that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Finding that are an exact match, and exclude them"),
         exclude=True)
     not_finding__test__tags_contains = CharFilter(
-        label="Test Tag Does Not Contain",
+        label=_("Test Tag Does Not Contain"),
         field_name="finding__test__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Test that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Test that contain a given pattern, and exclude them"),
         exclude=True)
     not_finding__test__tags = CharFilter(
-        label="Not Test Tag",
+        label=_("Not Test Tag"),
         field_name="finding__test__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Test that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Test that are an exact match, and exclude them"),
         exclude=True)
     not_finding__test__engagement__tags_contains = CharFilter(
-        label="Engagement Tag Does Not Contain",
+        label=_("Engagement Tag Does Not Contain"),
         field_name="finding__test__engagement__tags__name",
         lookup_expr="icontains",
-        help_text="Search for tags on a Engagement that contain a given pattern, and exclude them",
+        help_text=_("Search for tags on a Engagement that contain a given pattern, and exclude them"),
         exclude=True)
     not_finding__test__engagement__tags = CharFilter(
-        label="Not Engagement Tag",
+        label=_("Not Engagement Tag"),
         field_name="finding__test__engagement__tags__name",
         lookup_expr="iexact",
-        help_text="Search for tags on a Engagement that are an exact match, and exclude them",
+        help_text=_("Search for tags on a Engagement that are an exact match, and exclude them"),
         exclude=True)
     not_finding__test__engagement__product__tags_contains = CharFilter(
         label=labels.ASSET_FILTERS_TAG_NOT_CONTAIN_LABEL,
@@ -1570,17 +1570,17 @@ class MetricsEndpointFilterWithoutObjectLookups(MetricsEndpointFilterHelper, Fin
 
 
 class ApiAppAnalysisFilter(DojoFilter):
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text="Tag name contains")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Tag name contains"))
     tags = CharFieldInFilter(
         field_name="tags__name",
         lookup_expr="in",
-        help_text="Comma separated list of exact tags (uses OR for multiple values)")
+        help_text=_("Comma separated list of exact tags (uses OR for multiple values)"))
     tags__and = CharFieldFilterANDExpression(
         field_name="tags__name",
-        help_text="Comma separated list of exact tags to match with an AND expression")
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text="Not Tag name contains", exclude="True")
+        help_text=_("Comma separated list of exact tags to match with an AND expression"))
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", help_text=_("Not Tag name contains"), exclude="True")
     not_tags = CharFieldInFilter(field_name="tags__name", lookup_expr="in",
-                                 help_text="Comma separated list of exact tags not present on model", exclude="True")
+                                 help_text=_("Comma separated list of exact tags not present on model"), exclude="True")
 
     class Meta:
         model = App_Analysis
@@ -1596,7 +1596,7 @@ class EndpointReportFilter(DojoFilter):
     query = CharFilter(lookup_expr="icontains")
     fragment = CharFilter(lookup_expr="icontains")
     finding__severity = MultipleChoiceFilter(choices=SEVERITY_CHOICES, label=_("Severity"))
-    finding__mitigated = ReportBooleanFilter(label="Finding Mitigated")
+    finding__mitigated = ReportBooleanFilter(label=_("Finding Mitigated"))
 
     tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
@@ -1605,7 +1605,7 @@ class EndpointReportFilter(DojoFilter):
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Tag name contains")
+    tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Tag name contains"))
 
     not_tags = ModelMultipleChoiceFilter(
         field_name="tags__name",
@@ -1615,7 +1615,7 @@ class EndpointReportFilter(DojoFilter):
         # label='tags', # doesn't work with tagulous, need to set in __init__ below
     )
 
-    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label="Not tag name contains", exclude=True)
+    not_tag = CharFilter(field_name="tags__name", lookup_expr="icontains", label=_("Not tag name contains"), exclude=True)
 
     def __init__(self, *args, **kwargs):
         # The product endpoint report covers one product, so only that product's

@@ -3,6 +3,7 @@ from django.db import connection
 from django.db.models import Count, Q
 from django.db.models.expressions import Value
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 
 from dojo.components.sql_group_concat import Sql_GroupConcat
 from dojo.finding.queries import get_authorized_findings
@@ -11,7 +12,7 @@ from dojo.utils import add_breadcrumb, get_page_items, get_system_setting
 
 
 def components(request):
-    add_breadcrumb(title="Components", top_level=True, request=request)
+    add_breadcrumb(title=_("Components"), top_level=True, request=request)
     separator = ", "
     # Get components ordered by component_name and concat component versions
     # to the same row

@@ -192,7 +192,7 @@ def alerts(request):
         alerts = alerts.filter(~Q(id__in=removed_alerts))
 
     paged_alerts = get_page_items(request, alerts, 25)
-    alert_title = "Alerts"
+    alert_title = _("Alerts")
     if request.user.get_full_name():
         alert_title += " for " + request.user.get_full_name()
 
@@ -709,7 +709,7 @@ class DojoForgotUsernameForm(PasswordResetForm):
                 connection.open()
                 connection.close()
         except Exception:
-            msg = "SMTP server is not configured correctly..."
+            msg = _("SMTP server is not configured correctly...")
             raise ValidationError(msg)
 
 
@@ -738,7 +738,7 @@ class DojoPasswordResetForm(PasswordResetForm):
                 connection.close()
         except Exception as e:
             logger.error("SMTP Server Connection Failure: %s", e)
-            msg = "SMTP server is not configured correctly..."
+            msg = _("SMTP server is not configured correctly...")
             raise ValidationError(msg)
 
 

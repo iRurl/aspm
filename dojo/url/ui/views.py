@@ -133,7 +133,7 @@ def process_endpoint_view(request: HttpRequest, location_id: int, *, host_view=F
     host = location.url.host
     locations = None
     metadata = None
-    status = "No relationships defined"
+    status = _("No relationships defined")
     # A Location is shared by every product that references it, so an authorized
     # Location does not imply its findings are authorized.
     base_findings = get_authorized_findings_for_queryset(
@@ -218,7 +218,7 @@ def process_endpoint_view(request: HttpRequest, location_id: int, *, host_view=F
         product = get_object_or_404(Product, id=product_ids[0])
         user_has_permission_or_403(request.user, product, "view")
         # Create the product tab for the view
-        product_tab = Product_Tab(product, "Host" if host_view else "Endpoint", tab="endpoints")
+        product_tab = Product_Tab(product, _("Host") if host_view else _("Endpoint"), tab="endpoints")
         # Get the status of the location for the selected product
         status = location.status_from_product(product)
 
@@ -265,7 +265,7 @@ def process_endpoints_view(request, *, host_view=False, vulnerable=False):
 
     """
     # Determine the view name and get authorized endpoints
-    view_name = "Vulnerable" if vulnerable else "All"
+    status = _("Vulnerable") if vulnerable else _("All")
     locations = get_authorized_locations(
         permission="view",
         queryset=Location.objects.prefetch_related("tags", "url").filter(location_type=URL.LOCATION_TYPE),
@@ -285,7 +285,7 @@ def process_endpoints_view(request, *, host_view=False, vulnerable=False):
     # Now apply the host/endpoint view specific filtering
     if host_view:
         # Host view: aggregate locations by host and annotate with findings/products counts and status
-        view_name += " Hosts"
+        view_name = _("%(status)s Hosts") % {"status": status}
         locations = URLFilter(
             request.GET,
             queryset=annotate_host_contents(locations.order_by("url__host").distinct("url__host"), user=request.user),
@@ -295,7 +295,7 @@ def process_endpoints_view(request, *, host_view=False, vulnerable=False):
         mitigated_location_count = locations.qs.filter(overall_status=ProductLocationStatus.Mitigated).count()
     else:
         # Endpoint view: show all endpoints with overall status annotation
-        view_name += " Endpoints"
+        view_name = _("%(status)s Endpoints") % {"status": status}
         locations = URLFilter(request.GET, queryset=annotate_location_counts_and_status(locations, user=request.user), user=request.user)
         # Count total and mitigated endpoints after filtering
         location_count = locations.qs.count()
@@ -331,7 +331,7 @@ def process_endpoints_view(request, *, host_view=False, vulnerable=False):
 def edit_endpoint(request, location_id):
     # Retrieve the Location object by ID and add breadcrumb for editing
     location = _get_location_or_404(request, location_id, "edit")
-    add_breadcrumb(parent=location, title="Edit", top_level=False, request=request)
+    add_breadcrumb(parent=location, title=_("Edit"), top_level=False, request=request)
     # Initialize the URLForm with the current URL instance for editing
     form = URLForm(instance=location.url)
     if request.method == "POST":
@@ -343,7 +343,7 @@ def edit_endpoint(request, location_id):
                 messages.add_message(
                     request,
                     messages.ERROR,
-                    "This endpoint is also recorded by another product, so it cannot be renamed here.",
+                    _("This endpoint is also recorded by another product, so it cannot be renamed here."),
                     extra_tags="alert-danger",
                 )
                 return HttpResponseRedirect(reverse("view_endpoint", args=(location.id,)))
@@ -390,7 +390,7 @@ def add_endpoint_to_product(request, product_id):
             # Redirect to the endpoint list view for the product
             return HttpResponseRedirect(reverse("endpoint") + f"?product={product_id}")
 
-    product_tab = Product_Tab(product, "Add Endpoint", tab="endpoints")
+    product_tab = Product_Tab(product, _("Add Endpoint"), tab="endpoints")
     return render(request, "dojo/url/create.html", {"product_tab": product_tab, "form": form})
 
 
@@ -411,7 +411,7 @@ def add_endpoint_to_finding(request, finding_id):
             messages.add_message(request, messages.SUCCESS, _("Endpoint added successfully."), extra_tags="alert-success")
             # Redirect to the endpoint list view for the product
             return HttpResponseRedirect(reverse("endpoint") + f"?product={product.id}")
-    product_tab = Product_Tab(product, "Add Endpoint", tab="endpoints")
+    product_tab = Product_Tab(product, _("Add Endpoint"), tab="endpoints")
     return render(request, "dojo/url/create.html", {"product_tab": product_tab, "form": form})
 
 
@@ -433,7 +433,7 @@ def delete_endpoint(request, location_id):
             return HttpResponseRedirect(reverse("endpoint"))
     # Preview the relationships that will be deleted along with the endpoint.
     # If DELETE_PREVIEW setting is enabled, use Django's NestedObjects to collect related objects.
-    rels = ["Previewing the relationships has been disabled.", ""]
+    rels = [_("Previewing the relationships has been disabled."), ""]
     if get_setting("DELETE_PREVIEW"):
         collector = NestedObjects(using=DEFAULT_DB_ALIAS)
         collector.collect([location])
@@ -473,7 +473,7 @@ def manage_meta_data(request, location_id):
                 request, messages.SUCCESS, _("Metadata updated successfully."), extra_tags="alert-success",
             )
             return HttpResponseRedirect(reverse("view_endpoint", args=(location_id,)))
-    add_breadcrumb(parent=location, title="Manage Metadata", top_level=False, request=request)
+    add_breadcrumb(parent=location, title=_("Manage Metadata"), top_level=False, request=request)
     return render(
         request,
         "dojo/edit_metadata.html",
@@ -495,7 +495,7 @@ def import_endpoint_meta(request, product_id):
                 messages.add_message(
                     request,
                     messages.ERROR,
-                    f"Report file is too large. Maximum supported size is {get_behaviour_setting("SCAN_FILE_MAX_SIZE")} MB",
+                    _("Report file is too large. Maximum supported size is %(max_size)s MB") % {"max_size": get_behaviour_setting("SCAN_FILE_MAX_SIZE")},
                     extra_tags="alert-danger",
                 )
             # Get import options from the cleaned form data
@@ -517,12 +517,12 @@ def import_endpoint_meta(request, product_id):
             except Exception as e:
                 # Log the exception and display an error message to the user.
                 logger.exception("An exception error occurred during the report import")
-                add_error_message_to_response(f"An exception error occurred during the report import:{e}")
+                add_error_message_to_response(_("An exception error occurred during the report import:%(error)s") % {"error": e})
             # Redirect to the endpoint list view for the product after import.
             return HttpResponseRedirect(reverse("endpoint") + f"?product={product_id}")
     # Add breadcrumb and product tab for the endpoint meta importer view
-    add_breadcrumb(title="Endpoint Meta Importer", top_level=False, request=request)
-    product_tab = Product_Tab(product, title="Endpoint Meta Importer", tab="endpoints")
+    add_breadcrumb(title=_("Endpoint Meta Importer"), top_level=False, request=request)
+    product_tab = Product_Tab(product, title=_("Endpoint Meta Importer"), tab="endpoints")
     return render(
         request,
         "dojo/endpoint_meta_importer.html",
@@ -560,14 +560,14 @@ def endpoint_bulk_update_all(request, product_id=None):
             # Notify user if any locations were skipped due to lack of authorization
             if skipped_location_count > 0:
                 add_error_message_to_response(
-                    f"Skipped deletion of {skipped_location_count} locations because you are not authorized.",
+                    _("Skipped deletion of %(count)s locations because you are not authorized.") % {"count": skipped_location_count},
                 )
             # Add a success message if any locations were deleted
             if deleted_location_count > 0:
                 messages.add_message(
                     request,
                     messages.SUCCESS,
-                    f"Bulk delete of {deleted_location_count} locations was successful.",
+                    _("Bulk delete of %(count)s locations was successful.") % {"count": deleted_location_count},
                     extra_tags="alert-success",
                 )
         elif locations_to_update:
@@ -582,7 +582,7 @@ def endpoint_bulk_update_all(request, product_id=None):
             # Notify user if any locations were skipped due to lack of authorization
             if skipped_location_count > 0:
                 add_error_message_to_response(
-                    f"Skipped mitigation of {skipped_location_count} locations because you are not authorized.",
+                    _("Skipped mitigation of %(count)s locations because you are not authorized.") % {"count": skipped_location_count},
                 )
 
             # Scope the reference updates to the acting product (or, on the all-products
@@ -614,7 +614,7 @@ def endpoint_bulk_update_all(request, product_id=None):
                 messages.add_message(
                     request,
                     messages.SUCCESS,
-                    f"Bulk mitigation of {updated_location_count} locations ({update_count} endpoint statuses) was successful.",
+                    _("Bulk mitigation of %(count)s locations (%(status_count)s endpoint statuses) was successful.") % {"count": updated_location_count, "status_count": update_count},
                     extra_tags="alert-success",
                 )
         else:
@@ -673,7 +673,7 @@ def migrate_endpoints_view(request):
     # Only superusers are allowed to perform endpoint migration
     if not request.user.is_superuser:
         raise PermissionDenied
-    view_name = "Migrate endpoints"
+    view_name = _("Migrate endpoints")
     # Attempt to run the endpoint migration management command and handle success or failure
     if request.method == "POST":
         try:
@@ -689,7 +689,7 @@ def migrate_endpoints_view(request):
             messages.add_message(
                 request,
                 messages.ERROR,
-                f"Endpoint migration failed: {e}",
+                _("Endpoint migration failed: %(error)s") % {"error": e},
                 extra_tags="alert-danger",
             )
 

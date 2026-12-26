@@ -445,8 +445,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // ---- Back-to-top button ----
     var toTop = document.createElement('a');
     toTop.id = 'toTop';
-    toTop.title = 'Back to Top';
-    toTop.setAttribute('aria-label', 'Back to Top');
+    var _backToTop = (window.DD_I18N && window.DD_I18N.backToTop) || 'Back to Top';
+    toTop.title = _backToTop;
+    toTop.setAttribute('aria-label', _backToTop);
     toTop.className = 'btn btn-primary btn-circle';
     toTop.innerHTML = '<i class="fa-solid fa-arrow-up fa-fw"></i>';
     toTop.style.display = 'none';
@@ -742,3 +743,37 @@ function clear_form(form){
         }
     });
 }
+
+/* ---- DataTables global localisation ---- */
+(function () {
+    if (typeof jQuery === 'undefined' || !jQuery.fn || !jQuery.fn.dataTable) return;
+    var T = window.DD_I18N || {};
+    var dt = jQuery.fn.dataTable;
+    dt.defaults.language = jQuery.extend({}, dt.defaults.language, {
+        search: T.dtSearch || 'Search:',
+        lengthMenu: T.dtLengthMenu || 'Show _MENU_ entries',
+        info: T.dtInfo || 'Showing _START_ to _END_ of _TOTAL_ entries',
+        infoEmpty: T.dtInfoEmpty || 'Showing 0 to 0 of 0 entries',
+        infoFiltered: T.dtInfoFiltered || '(filtered from _MAX_ total entries)',
+        zeroRecords: T.dtZeroRecords || 'No matching records found',
+        emptyTable: T.dtEmptyTable || 'No data available in table',
+        paginate: {
+            first: T.dtFirst || 'First',
+            previous: T.dtPrevious || 'Previous',
+            next: T.dtNext || 'Next',
+            last: T.dtLast || 'Last'
+        }
+    });
+    if (dt.ext && dt.ext.buttons) {
+        var b = dt.ext.buttons;
+        var setText = function (names, text) {
+            names.forEach(function (n) {
+                if (b[n]) b[n].text = text;
+            });
+        };
+        setText(['copy', 'copyHtml5', 'copyButton'], T.dtCopy || 'Copy');
+        setText(['pdf', 'pdfHtml5'], T.dtPdf || 'PDF');
+        setText(['print', 'printButton'], T.dtPrint || 'Print');
+        setText(['colvis', 'colVis'], T.dtColvis || 'Column visibility');
+    }
+})();

@@ -25,8 +25,8 @@
             {% endif %}
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
-                    <input type="submit" value="Add Another Finding"/>
-                    <input type="submit" value="Finished"/>
+                    <input type="submit" value="{% trans "Add Another Finding" %}"/>
+                    <input type="submit" value="{% trans "Finished" %}"/>
                 </div>
             </div>
         </form>
@@ -41,7 +41,7 @@
             {% endblock additional_forms %}
             <span id="original_finding" class="small">
                 {% if finding.duplicate_finding_in_product %}
-                    [original:
+                    [{% trans "original" %}:
                     <a href="{% url 'view_finding' finding.duplicate_finding.id %}">{{ finding.duplicate_finding.id }} : {{ finding.duplicate_finding.title }}</a>/
                     <a href="{% url 'view_product' finding.duplicate_finding.test.engagement.product.id %}">{{ finding.duplicate_finding.test.engagement.product.name }}</a>/
                     <a href="{% url 'view_engagement' finding.duplicate_finding.test.engagement.id %}">{{ finding.duplicate_finding.test.engagement.name }}</a>
@@ -73,13 +73,13 @@
                 <hr>
                 <div class="form-group">
                     <label class="col-sm-2 control-label" for="id_jira_issue">{% trans "JIRA URL" %}
-                        <i class="fa-solid fa-circle-question has-popover" data-content="JIRA URL connected to this findings product or engagement">
+                        <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "JIRA URL connected to this findings product or engagement" %}">
                         </i>
                     </label>
                     <div class="col-sm-10 form-control-static">
                         {% if finding.has_jira_group_issue %}
                             <a href="{{ finding.finding_group | jira_issue_url }}"
-                            target="_blank" title="{{ finding.finding_group | jira_issue_url }} (group)">{{ finding.finding_group | jira_issue_url }} (group)</a>
+                            target="_blank" title="{{ finding.finding_group | jira_issue_url }} {% trans "(group)" %}">{{ finding.finding_group | jira_issue_url }} {% trans "(group)" %}</a>
                         {% elif finding.has_jira_issue %}
                             <a href="{{ finding | jira_issue_url }}"
                             target="_blank"> {{ finding | jira_issue_url }} </a>
@@ -96,7 +96,7 @@
                 <hr>
                 <div class="form-group">
                     <label class="col-sm-2 control-label" for="id_github_issue">{% trans "GitHub issue" %}
-                        <i class="fa-solid fa-circle-question has-popover" data-content="Github issue connected to this finding">
+                        <i class="fa-solid fa-circle-question has-popover" data-content="{% trans "Github issue connected to this finding" %}">
                         </i>
                     </label>
                     <div class="col-sm-10 form-control-static">
@@ -111,7 +111,7 @@
             {% endif %}
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
-                    <input class="btn btn-primary" name="_Finished" type="submit" value="Finished"/>
+                    <input class="btn btn-primary" name="_Finished" type="submit" value="{% trans "Finished" %}"/>
                 </div>
             </div>
         </form>
@@ -200,7 +200,7 @@
             if ($("#id_duplicate").prop("checked")) {
                 $("#id_duplicate").parent().parent().append(original_finding)
             } else {
-                $("#id_duplicate").click(function(){ alert('findings can only be marked as duplicates from the view finding screen. Similar Findings must be enabled for this operation.'); return false; });
+                $("#id_duplicate").click(function(){ alert('{% trans "findings can only be marked as duplicates from the view finding screen. Similar Findings must be enabled for this operation." %}'); return false; });
             }
         };
 
@@ -217,7 +217,7 @@
                 }
             });
 
-            if (!isFormValid) alert("Please fill in all the required fields (indicated by *)");
+            if (!isFormValid) alert("{% trans "Please fill in all the required fields (indicated by *)" %}");
 
             return isFormValid;
         });

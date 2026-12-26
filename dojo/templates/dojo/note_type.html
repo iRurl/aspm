@@ -48,10 +48,10 @@
                         <tr>
                             {% comment %} The display field is translated in the function. No need to translate here as well{% endcomment %}
                             <th>{% dojo_sort request 'Note Type' 'name' 'asc' %}</th>
-                            <th> Description</th>
-                            <th> Single/Multiple</th>
-                            <th> Mandatory/Optional</th>
-                            <th> Active/Disabled</th>
+                            <th> {% trans "Description" %}</th>
+                            <th> {% trans "Single/Multiple" %}</th>
+                            <th> {% trans "Mandatory/Optional" %}</th>
+                            <th> {% trans "Active/Disabled" %}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -61,23 +61,23 @@
                               <td><a>{{ nt.description }}</a></td>
                               <td>
                                 {% if nt.is_single %}
-                                  <a>Single</a>
+                                  <a>{% trans "Single" %}</a>
                                 {% else %}
-                                  <a>Multiple</a>
+                                  <a>{% trans "Multiple" %}</a>
                                 {% endif %}
                               </td>
                               <td>
                                 {% if nt.is_mandatory %}
-                                  <a>Mandatory</a>
+                                  <a>{% trans "Mandatory" %}</a>
                                 {% else %}
-                                <a>Optional</a>
+                                <a>{% trans "Optional" %}</a>
                                 {% endif %}
                               </td>
                               <td>
                                 {% if nt.is_active %}
-                                  <a>Active</a>
+                                  <a>{% trans "Active" %}</a>
                                 {% else %}
-                                <a>Disabled</a>
+                                <a>{% trans "Disabled" %}</a>
                                 {% endif %}
                               </td>
                               {% if "dojo.change_note_type"|has_configuration_permission:request %}

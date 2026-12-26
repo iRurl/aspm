@@ -567,11 +567,13 @@ class CommonImportScanSerializer(serializers.Serializer):
         required=False,
         allow_null=True,
         choices=DEDUPLICATION_EXECUTION_MODE_CHOICES,
-        help_text="Override how import post-processing (deduplication, jira push, grading, ...) is executed for "
-        "this request. 'async' dispatches post-processing to the background and responds immediately (default). "
-        "'async_wait' dispatches to the background but waits for deduplication to finish before responding, so "
-        "notifications and the returned statistics reflect the deduplicated state. 'sync' runs everything inline. "
-        "If omitted, falls back to the user's profile setting (deduplication_execution_mode).",
+        help_text=_(
+            "Override how import post-processing (deduplication, jira push, grading, ...) is executed for "
+            "this request. 'async' dispatches post-processing to the background and responds immediately (default). "
+            "'async_wait' dispatches to the background but waits for deduplication to finish before responding, so "
+            "notifications and the returned statistics reflect the deduplicated state. 'sync' runs everything inline. "
+            "If omitted, falls back to the user's profile setting (deduplication_execution_mode)."
+        ),
     )
     environment = serializers.CharField(required=False)
     # allow_blank: on reimport an explicitly sent empty value clears the test's field, while
@@ -627,10 +629,10 @@ class CommonImportScanSerializer(serializers.Serializer):
     deduplication_complete = serializers.BooleanField(
         read_only=True,
         required=False,
-        help_text="Whether deduplication had finished by the time this response was produced. "
+        help_text=_("Whether deduplication had finished by the time this response was produced. "
         "True for 'sync' and for 'async_wait' when deduplication completed within the timeout; "
         "False for 'async' (deduplication is still running in the background) or when an "
-        "'async_wait' import timed out waiting for it.",
+        "'async_wait' import timed out waiting for it."),
     )
     pro = serializers.ListField(read_only=True, required=False)
     apply_tags_to_findings = serializers.BooleanField(
@@ -1172,7 +1174,7 @@ class ReportGenerateOptionSerializer(serializers.Serializer):
     report_type = serializers.ChoiceField(
         choices=REPORT_TYPE_CHOICES,
         default="JSON",
-        help_text="Format for the generated report.",
+        help_text=_("Format for the generated report."),
     )
 
 

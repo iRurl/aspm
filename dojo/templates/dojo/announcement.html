@@ -7,9 +7,9 @@
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
                 {% if remove %}
-                    <input aria-label="{% trans 'Remove' %}" class="btn btn-danger" type="submit" name="_Remove" value="Remove"/>
+                    <input aria-label="{% trans 'Remove' %}" class="btn btn-danger" type="submit" name="_Remove" value="{% trans "Remove" %}"/>
                 {% else %}
-                    <input aria-label="{% trans 'Create' %}" class="btn btn-primary" type="submit" name="_Create" value="Create"/>
+                    <input aria-label="{% trans 'Create' %}" class="btn btn-primary" type="submit" name="_Create" value="{% trans "Create" %}"/>
                 {% endif %}
             </div>
         </div>

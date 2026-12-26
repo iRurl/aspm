@@ -4,7 +4,7 @@ from django.core.files.base import ContentFile
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 # copy_model_util is defined early in dojo.models, before the re-export that loads this
 # module, so this resolves despite the partial circular load.

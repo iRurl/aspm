@@ -321,7 +321,7 @@ class Location(BaseModel):
         return [product for product in products if product.enable_product_tag_inheritance]
 
     class Meta:
-        verbose_name = "Locations - Location"
+        verbose_name = _("Locations - Location")
         verbose_name_plural = "Locations - Locations"
         indexes = [
             Index(fields=["location_type"]),
@@ -666,7 +666,7 @@ class LocationFindingReference(BaseModel, ReferenceDataMixin):
     unfiltered = LocationFindingReferenceManager().from_queryset(LocationFindingReferenceQueryset)()
 
     class Meta:
-        verbose_name = "Locations - FindingReference"
+        verbose_name = _("Locations - FindingReference")
         verbose_name_plural = "Locations - FindingReferences"
         constraints = [
             UniqueConstraint(
@@ -736,7 +736,7 @@ class LocationProductReference(BaseModel, ReferenceDataMixin):
     unfiltered = LocationProductReferenceManager().from_queryset(LocationProductReferenceQueryset)()
 
     class Meta:
-        verbose_name = "Locations - ProductReference"
+        verbose_name = _("Locations - ProductReference")
         verbose_name_plural = "Locations - ProductReferences"
         constraints = [
             UniqueConstraint(

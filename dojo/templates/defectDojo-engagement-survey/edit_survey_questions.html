@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     {{ block.super }}
-    <h3>Edit Questionnaire Questions ({{ survey.name }})</h3>
+    <h3>{% blocktrans with name=survey.name %}Edit Questionnaire Questions ({{ name }}){% endblocktrans %}</h3>
 
     <form class="" method="post">{% csrf_token %}
     </br>
@@ -9,7 +9,7 @@
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
                 <input class="btn btn-primary" type="submit" label="edit_questionnaire_questions" name="edit_questionnaire_questions"
-                       value="Update Questionnaire Questions"/>
+                       value="{% trans "Update Questionnaire Questions" %}"/>
             </div>
         </div>
     </form>
@@ -18,12 +18,12 @@
     {{ block.super }}
     <script type="application/javascript">
         $(document).ready(function() {
-            $(".filter-option-inner-inner").text('Select as many Questions as applicable')
+            $(".filter-option-inner-inner").text('{% trans "Select as many Questions as applicable" %}')
         });
 
         $(function () {
             $("#id_questions").change(function() {
-                $(".filter-option-inner-inner").text('Select as many Questions as applicable')
+                $(".filter-option-inner-inner").text('{% trans "Select as many Questions as applicable" %}')
             });
         });
     </script>
