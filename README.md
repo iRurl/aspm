@@ -1,5 +1,47 @@
 # BuQue（补阙）0.1.8 二次开发纯净源码工程
 
+## 新机器一键 Docker 部署（推荐）
+
+适用于全新 Linux 服务器（Ubuntu/Debian/CentOS/Rocky/Alma/Arch 等）。脚本会自动检测并安装 Docker 与 Docker Compose、生成随机数据库密码、从纯源码构建前后端、启动数据库和应用、初始化管理员并做登录自检。
+
+**方式一：一键下载脚本并执行（无需预先 clone）**
+```bash
+curl -fsSL https://raw.githubusercontent.com/iRurl/aspm/buque/deploy.sh -o deploy.sh
+bash deploy.sh
+```
+（若新机器还没有 `curl`，可先用系统包管理器安装 `curl` 与 `ca-certificates`，或用方式二。）
+
+**方式二：克隆仓库后在目录内执行**
+```bash
+git clone -b buque https://github.com/iRurl/aspm.git
+cd aspm
+bash deploy.sh
+```
+
+**初始账号与密码**
+- 用户名：`admin`
+- 初始密码：`Admin@2026`（首次部署自动写入 BCrypt 加密密码并关闭强制改密；脚本最后会调用登录接口自检，确认能登录才报告成功）
+- 重复执行 `bash deploy.sh` 属于升级重部署，**会保留你修改后的 admin 密码**；如需强制重置为 `Admin@2026`，执行 `RESET_ADMIN=1 bash deploy.sh`。
+
+**常用参数与运维**
+- 自定义端口：默认 `8080`（被占用会自动顺延并写入 `.env`）；指定端口执行 `HTTP_PORT=9000 bash deploy.sh`。
+- 可选启动 SonarQube（社区版较耗内存，默认关闭）：`WITH_SONARQUBE=1 bash deploy.sh`（映射宿主机 9000 端口）。
+- 非 root 用户执行时脚本会自动使用 `sudo`（可能需要输入 sudo 密码）。
+- 部署目录生成的文件：
+  - `docker-compose.buque.yml`：部署编排文件（PostgreSQL 只在 Docker 内网通信，不暴露宿主机端口）
+  - `.env`：随机生成的数据库密码、密钥与实际 HTTP 端口（权限 600）
+  - `data/`：PostgreSQL 数据与上传附件持久化目录（**请勿删除，否则业务数据丢失**）
+  - `.admin-initialized`：首次密码初始化标记
+
+常用运维命令（在部署目录执行）：
+```bash
+docker compose -f docker-compose.buque.yml logs -f app      # 查看实时日志
+docker compose -f docker-compose.buque.yml restart app      # 重启应用
+docker compose -f docker-compose.buque.yml down             # 停止服务（保留 data 数据）
+```
+
+---
+
 > 本分支（`buque`）为**纯净的源码工程**：后端是标准 Maven 工程（`pom.xml`），前端是标准 npm/Vite 工程（`package.json`），所有第三方依赖均从公共仓库在线下载，**构建时完全不需要任何原版的预编译 `vuln-platform.jar` 或 dist 产物**。
 > 仓库 `main` 分支为另一套 DefectDojo 汉化版本，互不影响。
 
