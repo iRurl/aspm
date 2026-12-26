@@ -1,0 +1,223 @@
+{
+  "posture": [
+    {
+      "path": "/workbench/posture",
+      "title": "漏洞态势",
+      "menuCode": "workbench.posture",
+      "asGroup": true
+    }
+  ],
+  "vuln": [
+    {
+      "path": "/vulnerabilities",
+      "title": "漏洞列表",
+      "menuCode": "vuln.list",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/vulnerabilities/baseline",
+      "title": "漏洞基线",
+      "menuCode": "vuln.baseline",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/vulnerabilities/whitelist",
+      "title": "漏洞白名单",
+      "menuCode": "vuln.whitelist",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/vulnerabilities/regulatory",
+      "title": "监管漏洞",
+      "menuCode": "vuln.regulatory",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/vulnerabilities/campaigns",
+      "title": "漏洞战役",
+      "menuCode": "vuln.campaign",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/vulnerabilities/risk",
+      "title": "风险排查",
+      "menuCode": "vuln.list",
+      "group": "漏洞数据"
+    },
+    {
+      "path": "/discovery/tasks",
+      "title": "任务列表",
+      "menuCode": "discovery.tasks",
+      "group": "扫描发现"
+    },
+    {
+      "path": "/discovery/compare",
+      "title": "扫描对比",
+      "menuCode": "discovery.compare",
+      "group": "扫描发现"
+    },
+    {
+      "path": "/discovery/gate",
+      "title": "任务门禁",
+      "menuCode": "discovery.gate",
+      "group": "扫描发现"
+    },
+    {
+      "path": "/vulnerabilities/reports",
+      "title": "报告列表",
+      "menuCode": "vuln.report",
+      "group": "报告中心"
+    }
+  ],
+  "workorder": [
+    {
+      "path": "/work-orders/todos",
+      "title": "我的待办",
+      "menuCode": "vuln.todo"
+    },
+    {
+      "path": "/work-orders/timing",
+      "title": "处理时效",
+      "menuCode": "vuln.todo"
+    },
+    {
+      "path": "/notifications",
+      "title": "消息",
+      "menuCode": "notify.inbox"
+    }
+  ],
+  "asset": [
+    {
+      "path": "/assets/projects",
+      "title": "项目资产",
+      "menuCode": "asset.projects",
+      "group": "项目"
+    },
+    {
+      "path": "/assets/app-systems",
+      "title": "应用系统",
+      "menuCode": "asset.app-systems",
+      "group": "应用"
+    },
+    {
+      "path": "/assets/app-subsystems",
+      "title": "系统模块",
+      "menuCode": "asset.app-subsystems",
+      "indent": true,
+      "childOf": "/assets/app-systems",
+      "group": "应用"
+    },
+    {
+      "path": "/assets/repos",
+      "title": "仓库地址管理",
+      "menuCode": "asset.repos",
+      "indent": true,
+      "childOf": "/assets/app-systems",
+      "group": "应用"
+    }
+  ],
+  "system": [
+    {
+      "path": "/system/org",
+      "title": "组织架构",
+      "menuCode": "system.org",
+      "group": "组织权限"
+    },
+    {
+      "path": "/system/users",
+      "title": "人员维护",
+      "menuCode": "system.users",
+      "group": "组织权限"
+    },
+    {
+      "path": "/system/roles",
+      "title": "角色权限",
+      "menuCode": "system.roles",
+      "group": "组织权限"
+    },
+    {
+      "path": "/system/account",
+      "title": "账号与改密",
+      "menuCode": "system.account",
+      "group": "组织权限"
+    },
+    {
+      "path": "/system/config",
+      "title": "系统信息配置",
+      "menuCode": "system.config",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/ai-config",
+      "title": "大模型配置",
+      "menuCode": "system.ai-config",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/vuln-config",
+      "title": "漏洞信息配置",
+      "menuCode": "system.vuln-config",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/field-catalog",
+      "title": "漏洞字段目录",
+      "menuCode": "system.field-catalog",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/vuln-tags",
+      "title": "漏洞标签",
+      "menuCode": "system.vuln-tags",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/password-policy",
+      "title": "密码策略管理",
+      "menuCode": "system.password-policy",
+      "group": "平台配置"
+    },
+    {
+      "path": "/system/notifications",
+      "title": "消息通知",
+      "menuCode": "system.notifications",
+      "group": "平台配置"
+    },
+    {
+      "path": "/discovery/tools",
+      "title": "工具实例",
+      "menuCode": "discovery.tools",
+      "group": "检测接入"
+    },
+    {
+      "path": "/discovery/cleansing",
+      "title": "清洗映射配置",
+      "menuCode": "discovery.cleansing",
+      "group": "检测接入"
+    },
+    {
+      "path": "/discovery/scripts",
+      "title": "接入脚本",
+      "menuCode": "discovery.tools",
+      "group": "检测接入"
+    },
+    {
+      "path": "/system/workflows",
+      "title": "流程管理",
+      "menuCode": "system.workflows",
+      "group": "流程"
+    },
+    {
+      "path": "/system/logs",
+      "title": "日志管理",
+      "menuCode": "system.logs",
+      "group": "审计"
+    },
+    {
+      "path": "/system/ops-logs",
+      "title": "运维日志",
+      "menuCode": "system.logs",
+      "group": "审计"
+    }
+  ]
+}
