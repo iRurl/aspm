@@ -25,7 +25,9 @@ HTTP_PORT=8080
 # 内置 PostgreSQL 开关：embedded 启动内置库；连接外部库时留空（COMPOSE_PROFILES=）
 COMPOSE_PROFILES=embedded
 
-# 数据库连接
+# 数据库连接（内置库：POSTGRES_DB/POSTGRES_USER/POSTGRES_PASSWORD 与下面保持一致）
+# DB_NAME 为内置 PostgreSQL 自动创建的库名，需与 DB_JDBC_URL 末尾库名一致
+DB_NAME=vuln_mgmt
 DB_JDBC_URL=jdbc:postgresql://postgres:5432/vuln_mgmt
 DB_USER=vuln
 DB_PASSWORD=buque_db_pass_2026
@@ -34,6 +36,8 @@ DB_DRIVER=org.postgresql.Driver
 # 首次部署写入的 admin 初始密码（只执行一次，后续重启不会覆盖你改过的密码）
 ADMIN_PASSWORD=Admin@2026
 ```
+
+内置 PostgreSQL 同样支持在 `.env` 自定义**数据库名（`DB_NAME` + `DB_JDBC_URL` 末尾库名同步改）、用户名（`DB_USER`）、密码（`DB_PASSWORD`）**。注意：内置库的库名/账号/密码只在 `./data/postgres` 目录为空（首次初始化）时写入数据库实例，修改 `.env` 后需重建 `./data/postgres`（仅全新部署或确认不要旧数据时）才会生效；若保留已有数据，请在库内用 SQL 修改密码并手动建库。
 
 ### 连接外部自建 PostgreSQL 或 GaussDB
 
